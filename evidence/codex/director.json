@@ -1,0 +1,7 @@
+{
+  "finding": "Incremental export exposure is USD 100m after accounting for prior guidance. Delivery delays and inventory redirection remain competing explanations. AMD shares policy exposure, while Intel may benefit from substitution.",
+  "check": "Policy specialists should verify shipment restrictions. Operations specialists should assess delays and alternative demand. Financial analysts should reconcile the USD 9,700m forecast. Competitive analysts should test AMD exposure and Intel substitution.",
+  "source": "fixture:policy-notice",
+  "decision": "pass",
+  "duration_s": 15.5
+}

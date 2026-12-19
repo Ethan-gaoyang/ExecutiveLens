@@ -1,0 +1,7 @@
+{
+  "finding": "Export restrictions create $100m incremental shipment exposure next quarter. Delivery delays remain anecdotal, and inventory redirection is uncertain. No direct evidence establishes workforce disruption or labor pressure.",
+  "check": "Verify staffing continuity, overtime, production schedules, delivery backlogs and confirmed alternate destinations to determine whether shipment restrictions translate into sustained operational or labor pressure.",
+  "source": "fixture:policy-notice",
+  "decision": "pass",
+  "duration_s": 16.1
+}

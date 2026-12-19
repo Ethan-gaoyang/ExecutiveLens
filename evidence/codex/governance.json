@@ -1,0 +1,7 @@
+{
+  "finding": "The notice identifies shipment risk but provides no evidence of decision-making concentration, executive succession arrangements, or board oversight of export compliance and inventory redirection.",
+  "check": "Review delegated decision authority, executive succession plans, and board or committee records covering export compliance, inventory redirection, and escalation procedures.",
+  "source": "fixture:policy-notice",
+  "decision": "insufficient",
+  "duration_s": 15.6
+}

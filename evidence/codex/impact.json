@@ -1,0 +1,7 @@
+{
+  "finding": "The $9.7bn forecast reconciles to the $10bn outlook after $100m incremental export exposure and $200m historical bias. The export loss remains uncertain, and historical bias lacks independent support.",
+  "check": "Verify alternate-market orders and delivery timing. Full recovery of the incremental $100m within next quarter would raise the forecast to $9.8bn, assuming the historical bias adjustment holds.",
+  "source": "fixture:policy-notice",
+  "decision": "pass",
+  "duration_s": 15.3
+}

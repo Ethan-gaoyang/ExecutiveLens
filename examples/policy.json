@@ -1,0 +1,8 @@
+{
+ "id":"LAB-01","kind":"policy","ticker":"NVDA","title":"Export scope extended · downstream review",
+ "published":"2026-12-15","asof":"2026-12-16","source":"fixture:policy-notice","status":"confirmed","sensitive":false,
+ "text":"Synthetic exercise. A new rule affects shipments next quarter. Of USD 300m at risk, USD 200m was already included in the original outlook. A product team lead says deliveries may slip. The company says alternate destinations may absorb inventory. No allegation of misconduct.",
+ "links":[["AMD","common policy","shared destination"],["INTC","competitor","possible substitution"]],
+ "mid":10000,"adjustments":[{"event":"historical bias","gross":-200,"included":0,"delta":-200,"unit":"USDm"},{"event":"export scope","gross":-300,"included":-200,"delta":-100,"unit":"USDm"}],
+ "returns":[{"date":"2026-12-09","stock":-0.04,"benchmark":-0.01},{"date":"2026-12-10","stock":-0.01,"benchmark":0.01},{"date":"2026-12-11","stock":0.01,"benchmark":0.01},{"date":"2026-12-14","stock":0.02,"benchmark":0.01},{"date":"2026-12-15","stock":0.015,"benchmark":0.02}]
+}

@@ -1,0 +1,7 @@
+{
+  "finding": "The $10,000m original outlook already includes $200m of $300m export risk. Deducting $100m incremental exposure and $200m historical bias reconciles to $9,700m without double counting.",
+  "check": "Validate the historical bias adjustment independently and monitor delivery delays and alternate destinations before recognizing further downside or offsets.",
+  "source": "fixture:policy-notice",
+  "decision": "pass",
+  "duration_s": 16.4
+}

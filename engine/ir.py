@@ -1,5 +1,5 @@
 """Turn archived official releases into dated, numeric snapshots. No page copies in Git."""
-import re,datetime,json,time,urllib.request
+import re,datetime,json,time,requests
 from bs4 import BeautifulSoup
 from .finance import ROOT,require
 MONTH=r'[A-Z][a-z]+ \d{1,2}, 20\d\d'
@@ -23,7 +23,9 @@ def parse(page,symbol,url):
                 width=float(g[2]) if g[2] else round(m*float(g[3])/100,3),url=url)
 def get(url):
     require(url.startswith(('https://ir.amd.com/','https://nvidianews.nvidia.com/')),'Unknown source')
-    with urllib.request.urlopen(url,timeout=18) as r:return r.read(4_000_000)
+    r=requests.get(url,timeout=18)
+    r.raise_for_status()
+    return r.content
 def pair(items):
     rows=[]
     for x,y in zip(items,items[1:]):

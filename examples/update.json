@@ -1,0 +1,7 @@
+{
+ "id":"LAB-02","kind":"guidance","ticker":"NVDA","title":"New orders recover part of export loss",
+ "published":"2026-12-17","asof":"2026-12-17","source":"fixture:orders","status":"confirmed","sensitive":false,
+ "text":"Synthetic update. Initial outlook USD 10000m. After the original USD 200m bias haircut and USD 100m incremental export deduction, confirmed replacement orders add USD 65m. Do not extrapolate these orders to other companies. No change to the portfolio stress scenario.",
+ "links":[], "mid":10000,
+ "adjustments":[{"event":"historical bias","gross":-200,"included":0,"delta":-200,"unit":"USDm"},{"event":"export scope","gross":-300,"included":-200,"delta":-100,"unit":"USDm"},{"event":"new orders","gross":65,"included":0,"delta":65,"unit":"USDm"}]
+}

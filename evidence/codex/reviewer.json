@@ -1,0 +1,7 @@
+{
+  "finding": "The confirmed synthetic notice supports $100m incremental export exposure. The $9,700m forecast reconciles correctly in USD millions. Independent support for historical bias is missing, but no material inconsistency exists.",
+  "check": "Validate the $200m historical bias adjustment and check for overlap with export exposure. Verify delivery timing and alternate-market orders before recognizing additional losses or offsets.",
+  "source": "fixture:policy-notice",
+  "decision": "pass",
+  "duration_s": 15.0
+}

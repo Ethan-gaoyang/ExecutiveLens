@@ -1,0 +1,7 @@
+{
+  "finding": "All assessments rely on one notice. The $100m incremental exposure is arithmetic, not confirmed loss. Management\u2019s redirection claim could offset delays, while the $200m historical bias adjustment lacks independent support.",
+  "check": "Independently verify historical forecast errors, shipment restrictions, delivery schedules and confirmed alternate orders. Test whether redirection preserves quarterly revenue and whether historical bias overlaps with export exposure.",
+  "source": "fixture:policy-notice",
+  "decision": "repair",
+  "duration_s": 15.6
+}

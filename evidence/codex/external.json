@@ -1,0 +1,7 @@
+{
+  "finding": "Export restrictions leave $100m incremental exposure after $200m already reflected in guidance. Alternate destinations may mitigate delivery delays. This is policy exposure, with no evidence of management misconduct.",
+  "check": "Verify alternate-market demand, shipment eligibility and delivery timing. Confirm the $9.7bn forecast incorporates the $100m incremental policy impact and separate $200m historical bias adjustment without double counting.",
+  "source": "fixture:policy-notice",
+  "decision": "pass",
+  "duration_s": 15.8
+}
