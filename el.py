@@ -1,0 +1,32 @@
+import argparse,json
+from pathlib import Path
+from engine.desk import *
+p=argparse.ArgumentParser(description='ExecutiveLens local workbench')
+p.add_argument('operation',choices=['init','research','monitor','guidance','stress','review','evo','ask','resume','state','brief','demo'])
+p.add_argument('value',nargs='?',default='')
+p.add_argument('--codex',action='store_true')
+p.add_argument('--full',action='store_true')
+p.add_argument('--pause-after',type=int)
+a=p.parse_args()
+d=Desk();op=a.operation;x=a.value
+if op=='init':
+    if x:
+        rows=read_book(Path(x).read_bytes(),x.lower().endswith('xlsx'))
+        b=d.summary()['portfolio'];b['rows']=rows;d.set_book(b)
+    r=d.summary()['portfolio']
+elif op=='research':
+    if x.isalpha() and x not in ('policy','update'):
+        x=next(e['id'] for e in d.summary()['feed'] if e['ticker']==x.upper())
+    r=d.start(x or 'policy','codex' if a.codex else 'rules',a.full,a.pause_after)
+elif op=='demo':
+    r=[d.start('policy','recorded',True),d.start('policy',full=True),d.start('update')]
+elif op=='monitor':r=d.refresh()
+elif op=='review':r=d.summary()['runs']
+elif op=='brief':r=d.brief(x=='week')
+elif op=='stress':r=d.summary()['portfolio']
+elif op=='evo':r=d.evo(x or 'evaluate')
+elif op=='ask':r=answer(d.summary(),x)
+elif op=='resume':r=d.resume(x)
+elif op=='guidance':r=d.summary()['guidance'].get(x.upper(),{}) if x else d.summary()['metrics']
+else:r=d.summary()
+print(json.dumps(r,indent=2,ensure_ascii=False))

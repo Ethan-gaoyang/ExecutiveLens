@@ -1,0 +1,266 @@
+"""Single-writer controller. SQLite transactions are the authoritative checkpoints."""
+import os,sqlite3,hashlib,contextlib,time,uuid,datetime as dt,json,concurrent.futures,threading
+from .finance import ROOT,require,read_book,stress,bridge,event_study,history,evaluate
+from .agents import ROLES,act,route
+from . import feed
+
+def dump(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,allow_nan=False)
+def digest(x):return hashlib.sha256(dump(x).encode()).hexdigest()[:20]
+def now():return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+def load(f):return json.loads((ROOT/f).read_text())
+def default():
+    return dict(rows=read_book((ROOT/'examples/book.csv').read_bytes()),nav=1e9,budget=100)
+def snapshot():
+    return digest({p.name:p.read_text() for p in sorted((ROOT/'engine').glob('*.py'))}|{'roles':ROLES})
+def fact(event,claim='observation'):
+    require(event.get('source') and event.get('text') and event.get('id'),'Source missing')
+    require(dt.date.fromisoformat(event['published'])<=dt.date.fromisoformat(event['asof']),'Future evidence')
+    if event.get('accepted'):
+        require(event['accepted'][:10]<=event['asof'],'Not yet published')
+    require(event['status']=='confirmed' or claim!='confirmed','Allegation is not a finding')
+    require(not event.get('sensitive') or claim!='publish','Human review required')
+def permission(actor,op):
+    require(op in {'controller':['write_state'],'pm':['book','approve'],'founder':['release'],'agent':['candidate']}.get(actor,[]),'Permission denied')
+def check_amounts(numbers,book):
+    expected=stress(book)
+    require(expected['bp']==numbers['bp'] and expected['rows']==numbers['rows'],'Financial recomputation mismatch')
+def notify(c,key,body):
+    c.execute('insert or ignore into notes values(?,?,?)',(key,now(),body))
+def get(c,k):
+    r=c.execute('select body from settings where k=?',(k,)).fetchone()
+    return json.loads(r[0]) if r else None
+def put(c,k,v):
+    c.execute('insert or replace into settings values(?,?)',(k,dump(v)))
+def active(c):return get(c,'release') or 4
+def book(c):return get(c,'book') or default()
+def fileval(e):
+    return (e['ticker'],e['id'],dump(e))
+
+class Desk:
+    def __init__(self,base=None):
+        self.home=ROOT/'.runtime' if base is None else base
+        self.home.mkdir(exist_ok=True,parents=True)
+        self.path=self.home/'desk.sqlite'
+        self.mutex=threading.Lock()
+        with self.db() as c:
+            c.executescript('''
+             create table if not exists settings(k text primary key,body text);
+             create table if not exists filings(t text,id text primary key,body text);
+             create table if not exists runs(id text primary key,rev integer,body text);
+             create table if not exists notes(k text primary key,ts text,body text);
+             create table if not exists trace(id integer primary key,ts text,rid text,action text,body text);
+             ''')
+            if not get(c,'seeded'):
+                for rows in load('examples/filings.json').values():
+                    c.executemany('insert or ignore into filings values(?,?,?)',map(fileval,rows))
+                put(c,'seeded',True)
+    @contextlib.contextmanager
+    def db(self):
+        c=sqlite3.connect(self.path,timeout=12)
+        try:
+            c.execute('begin immediate')
+            yield c
+            c.commit()
+        except BaseException:
+            c.rollback();raise
+        finally:c.close()
+    @staticmethod
+    def log(c,key,action,data):
+        c.execute('insert into trace(ts,rid,action,body) values (?,?,?,?)',(now(),key,action,dump(data)))
+    def set_book(self,b,actor='pm'):
+        permission(actor,'book')
+        clean=stress(b)
+        for row in clean['rows']:
+            for k in ['cap','bp']:row.pop(k)
+        value=dict(rows=clean['rows'],nav=clean['nav'],budget=clean['budget'])
+        with self.db() as c:
+            prev=book(c)
+            if digest(prev)!=digest(value):
+                self.log(c,'PM','mandate',{'prior':prev,'new':value})
+                put(c,'book',value)
+    def refresh(self):
+        if not self.mutex.acquire(False):return 'scan in progress'
+        try:
+            with self.db() as c:tickers=[r['ticker'] for r in book(c)['rows']]
+            def record(t,rows,error):
+                with self.db() as c:
+                    last=get(c,'feed.'+t) or {}
+                    put(c,'feed.'+t,dict(attempt=now(),last=last.get('last') if error else now(),error=error))
+                    for e in rows:
+                        new=c.execute('insert or ignore into filings values(?,?,?)',fileval(e)).rowcount
+                        if new:
+                            notify(c,e['id'],t+' · '+e['title']+' · index only')
+                            self.log(c,e['id'],'new-index',dict(published=e['published']))
+                for e in rows:
+                    if e['kind']!='full' and e['id'] not in old:
+                        self.start(e['id'],mode='rules')
+            with self.db() as c:old={r[0] for r in c.execute('select id from filings')}
+            feed.scan(tickers,record)
+            return 'scan finished'
+        finally:self.mutex.release()
+
+    def packet(self,c,key):
+        if key in ('policy','update'):
+            e=load('examples/'+key+'.json')
+        else:
+            row=c.execute('select body from filings where id=?',(key,)).fetchone()
+            require(row,'Source not in filing registry')
+            e=json.loads(row[0]);e['asof']=now()[:10]
+        fact(e)
+        return e
+    def start(self,key='policy',mode='rules',full=False,pause_after=None,limit=None):
+        require(mode in ('rules','codex','recorded'),'Invalid run mode')
+        require(mode!='recorded' or (key=='policy' and full),'Recording only for full LAB-01')
+        with self.db() as c:
+            e=self.packet(c,key);b=book(c);n=stress(b)
+            if 'mid'in e:n['forecast']=bridge(e['mid'],e['adjustments'])
+            if 'returns'in e:n['car']=event_study(e['returns'])
+            kind='full' if full else e['kind']
+            base=dict(key=key,mode=mode,kind=kind,event=e,portfolio=b,release=active(c),code=snapshot())
+            rid=digest(base)
+            if c.execute('select 1 from runs where id=?',(rid,)).fetchone():return self.read(c,rid)
+            run=dict(**base,id=rid,created=now(),rev=0,stage='ready',numbers=n,roles=route(kind),results={},
+                     calls=0,spent=0,round=1,attempt={},limit=limit if limit is not None else (40 if full else 12))
+            if not e.get('sensitive'):notify(c,e['id'],e['ticker']+' · '+e['title']+' · '+('simulation' if key in ('policy','update') else 'index only'))
+            c.execute('insert into runs values(?,?,?)',(rid,0,dump(run)))
+            self.log(c,rid,'start',dict(key=key,mode=mode,release=run['release']))
+        return self.resume(rid,pause_after)
+    @staticmethod
+    def read(c,rid):
+        r=c.execute('select body from runs where id=?',(rid,)).fetchone()
+        require(r,'Missing run')
+        return json.loads(r[0])
+    def write(self,c,r,what,info):
+        old=r['rev'];r['rev']+=1
+        ok=c.execute('update runs set rev=?,body=? where id=? and rev=?',(old+1,dump(r),r['id'],old)).rowcount
+        require(ok,'Stale state revision')
+        self.log(c,r['id'],what,info)
+    def command(self,rid,cmd,actor='pm'):
+        permission(actor,'approve')
+        with self.db() as c:
+            r=self.read(c,rid)
+            if cmd=='approve':
+                require(r['stage']=='review' and r['event']['status']=='confirmed','No eligible research')
+                require(r['mode']!='recorded' and all(o['decision']=='pass' for o in r['results'].values()),'Resolve findings')
+                require(digest(book(c))==digest(r['portfolio']) and r['code']==snapshot(),'Stale inputs')
+                require(self.packet(c,r['key'])==r['event'],'Revalidate changed source')
+                r['stage']='approved';r['approved_by']=actor;r['approved_at']=now()
+                notify(c,'approved'+rid,'Approved simulation · '+r['event']['id'])
+            elif cmd in ('cancel','pause'):
+                require(r['stage'] in ('ready','running','paused','blocked'),'Terminal or reviewed')
+                r['stage']='cancelled' if cmd=='cancel' else 'paused'
+            else:raise ValueError('Invalid transition')
+            self.write(c,r,cmd,dict(actor=actor))
+        return r
+
+    def resume(self,rid,pause_after=None):
+        token=uuid.uuid4().hex
+        with self.db() as c:
+            r=self.read(c,rid)
+            if r['stage'] in ('review','approved','exhausted','cancelled','indexed','escalated'):return r
+            require(r['stage']!='running' or time.time()>r.get('lease',0),'Worker lease active')
+            require(snapshot()==r['code'] and self.packet(c,r['key'])==r['event'],'Source or package changed')
+            require(digest(book(c))==digest(r['portfolio']),'Mandate changed, fork a new case')
+            if r.get('saved'):require(digest(r['results'])==r['saved'],'Checkpoint mismatch')
+            r.update(token=token,lease=time.time()+180,stage='running')
+            self.write(c,r,'lease',{'done':list(r['results'])})
+        while True:
+            with self.db() as c:
+                r=self.read(c,rid)
+                if r['stage']!='running' or r['token']!=token:return r
+                pending=[role for role in r['roles'] if role not in r['results']]
+                if not pending:
+                    check_amounts(r['numbers'],r['portfolio'])
+                    failures=[k for k,v in r['results'].items() if v['decision']!='pass']
+                    if failures and r['round']<3 and r['mode']=='codex':
+                        r['round']+=1
+                        r['feedback']={k:r['results'][k] for k in failures}
+                        self.log(c,rid,'revision',r['results'])
+                        r['results']={k:v for k,v in r['results'].items() if k not in failures+['cross','impact','reviewer']}
+                        r['saved']=digest(r['results'])
+                        self.write(c,r,'repair',failures)
+                        continue
+                    r['stage']='escalated' if failures else 'indexed' if r['event']['status']=='index' else 'review'
+                    r['issues']=failures
+                    r['manifest']=digest([r['code'],r['portfolio'],r['event'],r['results'],r['numbers']])
+                    self.write(c,r,'delivery',{'stage':r['stage'],'issues':failures,'manifest':r['manifest']})
+                    return r
+                role=pending[0];attempt=str(r['round'])+role
+                if r['calls']>=r['limit'] or r['spent']>=1800 or r['attempt'].get(attempt,0)>=3:
+                    r['stage']='exhausted';self.write(c,r,'limit',role);return r
+                r['attempt'][attempt]=r['attempt'].get(attempt,0)+1
+                if r['mode']=='codex':r['calls']+=1
+                r['lease']=time.time()+180
+                self.write(c,r,'dispatch',[role,r['round'],r['attempt'][attempt]])
+            started=time.monotonic()
+            try:
+                ctx=dict(r['results'])
+                if r.get('feedback'):ctx['review_notes']=r['feedback']
+                if r['mode']=='recorded':o=load('evidence/codex/'+role+'.json')
+                else:o=act(role,r['event'],r['numbers'],ctx,r['mode'],min(150,1800-r['spent']))
+                require(o['source']==r['event']['source'] and o['finding'],'Artifact mismatch')
+            except Exception as exc:
+                r.update(stage='blocked',problem=type(exc).__name__+' · retry when service is available')
+                r['spent']+=time.monotonic()-started
+                with self.db() as c:self.write(c,r,'blocked',role)
+                return r
+            r['spent']+=time.monotonic()-started
+            r['results'][role]=o
+            r.pop('problem',None)
+            r['saved']=digest(r['results'])
+            if pause_after==len(r['results']):r['stage']='paused'
+            with self.db() as c:self.write(c,r,'checkpoint',[role,o['decision'],r['saved']])
+            if r['stage']=='paused':return r
+
+    def summary(self):
+        with self.db() as c:
+            b=book(c);n=stress(b);w=active(c)
+            statuses={r['ticker']:get(c,'feed.'+r['ticker']) for r in n['rows']}
+            events=[json.loads(x[0]) for x in c.execute('select body from filings where t in ('+','.join('?'*len(statuses))+')',list(statuses))]
+            events.sort(key=lambda e:e['accepted'],reverse=True)
+            runs=[json.loads(x[0]) for x in c.execute('select body from runs order by rowid desc limit 40')]
+            for r in runs:
+                r['stale']=digest(r['portfolio'])!=digest(b) or snapshot()!=r['code']
+                r.pop('token',None)
+            notes=[dict(time=t,body=m) for t,m in c.execute('select ts,body from notes order by rowid desc limit 40')]
+            logs=[dict(ts=t,id=i,action=a) for t,i,a in c.execute('select ts,rid,action from trace order by id desc limit 60')]
+            change=get(c,'candidate')
+        weights={p['ticker']:p['weight'] for p in n['rows']}
+        sources=sum(abs(weights[t]) for t,v in statuses.items() if v and v['last'] and not v['error'] and
+                    time.time()-dt.datetime.fromisoformat(v['last']).timestamp()<7200)
+        direct=sorted([p for p in n['rows'] if p['bp'] is not None],key=lambda p:p['bp'])
+        headline=', '.join(f"{p['ticker']} {p['bp']:+g} bp" for p in direct if p['bp']<0) or 'No adverse input'
+        report=f"Scenario {n['bp']:+g} bp · covered gross {n['coverage']:.1f}% · {headline}."
+        return dict(portfolio=n,feed=events,health=statuses,runs=runs,notes=notes,trace=logs,
+                    coverage=round(sources/n['gross']*100,1),guidance=history(w),metrics=evaluate(w),
+                    brief=report,candidate=change,version=snapshot(),recording={k:load('evidence/codex/'+k+'.json') for k in ROLES})
+    def brief(self,weekly=False):
+        s=self.summary();d=dt.datetime.now(dt.timezone.utc)
+        k=d.strftime('week %G-%V' if weekly else 'morning %F')
+        line=k+' · '+s['brief']+' SEC checks '+str(s['coverage'])+'% · '
+        line+=str(len(s['runs']))+' recent runs · '+str(sum(r['stage']=='escalated' for r in s['runs']))+' escalations' if weekly else 'Inspect '+', '.join(x['ticker'] for x in s['feed'][:3])
+        with self.db() as c:notify(c,k,line)
+        return line
+    def evo(self,action='evaluate',actor='founder'):
+        with self.db() as c:
+            w=active(c);old=get(c,'candidate')
+            if action=='evaluate':
+                candidate=8 if w==4 else 4
+                a,b=evaluate(w),evaluate(candidate)
+                win=all(b[part]['m1']['mape']<a[part]['m1']['mape'] for part in ('development','holdout'))
+                release=digest([snapshot(),load('examples/guidance.json'),candidate])
+                old=dict(prior=a,next=b,stage='pending' if win else 'retain',candidate=release)
+            elif action=='adopt':
+                permission(actor,'release')
+                require(old and old['stage']=='pending','No eligible candidate')
+                candidate=old['next']['window']
+                require(old['candidate']==digest([snapshot(),load('examples/guidance.json'),candidate]),'Invalidated candidate')
+                put(c,'release',candidate);old['stage']='adopted'
+            elif action=='rollback':
+                permission(actor,'release')
+                require(old and old['stage']=='adopted','No adopted candidate')
+                put(c,'release',old['prior']['window']);old['stage']='rolled back'
+            else:raise ValueError('Unknown action')
+            put(c,'candidate',old)
+            self.log(c,'Evo',action,old)
+            return old
