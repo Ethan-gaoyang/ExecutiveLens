@@ -1,0 +1,13 @@
+.env*
+.DS_Store
+.runtime/
+.venv/
+*.db*
+*.sqlite*
+__pycache__/
+*.pyc
+node_modules/
+*credentials*
+*.pem
+private/
+*.log

@@ -1,0 +1,507 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ExecutiveLens · 设计评审</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f7f5;color:#172d3b;font:16px/1.85 -apple-system,"PingFang SC",sans-serif}main{display:grid;grid-template-columns:228px minmax(0,1fr);gap:44px;max-width:1300px;margin:auto;padding:36px}nav{position:sticky;top:28px;align-self:start}nav strong{display:block;font-size:23px;margin-bottom:16px}nav a{display:block;text-decoration:none;color:#344e5e;line-height:1.55;font-size:14px;padding:10px 0;border-top:1px solid #d9e0dc}nav b{font:12px monospace;margin-right:9px;color:#137a71}a:hover{color:#008775}header,section{border:1px solid #e0e7e5;padding:clamp(20px,3.2vw,48px);background:white;margin-bottom:24px;border-radius:14px;scroll-margin-top:20px}header{background:#102d3e;color:white;border:0}h1,h2,h3{line-height:1.4;margin:0 0 22px}h1{font-size:clamp(24px,3vw,42px)}header p:first-of-type{color:#96dbcf;letter-spacing:1px;font-size:13px}header p:nth-of-type(2){font-size:22px}header p:last-child{font-size:14px;color:#c6d7dd}h2{font-size:24px}h3{margin:30px 0 16px;font-size:18px;color:#106e62}small{margin-right:14px;color:#15796f;font:22px monospace}p:last-child{margin-bottom:0}li{margin:9px 0}ul{padding-left:20px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;min-width:600px}.table{overflow:auto;margin:19px 0}th,td{padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dbe3e2}th{background:#15394c;color:white;font-weight:500}td:first-child{font-weight:600;color:#17675d;min-width:78px}tr:nth-child(even){background:#f4f8f7}figure,pre{background:#edf5f2;padding:22px 16px;margin:20px 0}figure{text-align:center;font-size:14px}.arr{color:#426762;margin:5px auto;font-size:13px}.boxes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.boxes span{border:1px solid #9ec9bf;border-radius:7px;background:white;padding:7px 12px;font-weight:550;flex:1 1 130px}.boxes:first-child span,.boxes:last-child span:first-child{background:#155b58;color:white}pre{overflow:auto;line-height:1.65;font-size:14px}code{overflow-wrap:anywhere}article{min-width:0}
+@media(max-width:900px){main{display:block;padding:14px}nav{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-bottom:16px}nav strong{grid-column:span 2}nav a{font-size:12px}h2{font-size:20px}header p:nth-of-type(2){font-size:18px}}
+@media print{main{display:block;padding:0}nav{display:none}body{background:white;font-size:10pt}header,section{border:none;margin:0;padding:10px 0}header,header p:first-of-type,header p:last-child,th{color:#162e3c;background:white}section{break-before:page}.table,pre{overflow:visible}table{min-width:0;font-size:9pt}td,th{padding:6px}tr,figure,pre{break-inside:avoid}pre{white-space:pre-wrap;font-size:9pt}}
+</style><main><nav><strong>ExecutiveLens</strong><a href="#s01"><b>01</b>产品围绕一次持仓复核展开</a><a href="#s02"><b>02</b>八个角色共同回答一个投资问题</a><a href="#s03"><b>03</b>从客户请求到交付的工作流</a><a href="#s04"><b>04</b>数据、状态与更新</a><a href="#s05"><b>05</b>金融计算与可检验的假设</a><a href="#s06"><b>06</b>Harness 控制规则</a><a href="#s07"><b>07</b>用户界面与系统边界</a><a href="#s08"><b>08</b>验收与研究质量</a><a href="#s09"><b>09</b>开发顺序与课堂演示</a><a href="#s10"><b>10</b>Final Project 对照与审批边界</a></nav><article><header><h1>ExecutiveLens 设计评审稿</h1>
+<p>AI Coding in Finance · Final Project　/　v0.9　/　Q1–Q43 已讨论</p>
+<p><strong>管理层能兑现市场预期吗？如果不能，哪些持仓会让组合超出风险预算？</strong></p>
+<p>ExecutiveLens 帮助基本面多空股票基金追踪管理层承诺，识别可能影响兑现的内外部变化，并估算相关持仓在不同情景下的损益。基金经理决定风险预算与投资行动，分析师负责核查证据。系统不下单。</p>
+<p><strong>评审状态</strong>　七轮决定已汇总，等待整体设计确认。以下是拟开发的原型规格。示例使用虚构数据，所有测试和效果指标均待实际运行。新增的技术默认值在文末单列。本文不是完成证明。</p>
+</header><section id="s01"><h2><small>01</small>产品围绕一次持仓复核展开</h2><p><strong>交付给 PM 的第一条信息应该说明，哪一笔风险敞口发生了变化，为什么值得现在复核。</strong> 对每一条预警，用户都可以查到原始证据、反证、计算过程、最近更新时间、缺失数据、下一项验证条件和负责人。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>使用场景</th>
+<th>基金经理拿到什么</th>
+<th>分析师接下来做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开盘前</td>
+<td>Morning Risk Brief，按对组合的影响列出优先复核事项</td>
+<td>核查原始公告、分歧和未确认假设</td>
+</tr>
+<tr>
+<td>事件发生</td>
+<td>Critical Alert，先呈现核实事实，后续补充已审核影响</td>
+<td>检查直接持仓、上下游、对手及共同政策敞口</td>
+</tr>
+<tr>
+<td>财报季</td>
+<td>原始指引、修订、初始预测、滚动预测、可选一致预期与实际值</td>
+<td>解释误差，提议调整假设，保留每一版</td>
+</tr>
+<tr>
+<td>周末</td>
+<td>Weekly Portfolio Review，列出风险升级、解除、误报和未解决事项</td>
+<td>确认待办，检查模型表现和覆盖缺口</td>
+</tr>
+<tr>
+<td>临时提问</td>
+<td>在 Dashboard、Copilot 或 Codex 中查询同一版本</td>
+<td>需要新分析时提交任务，结果回写同一研究档案</td>
+</tr>
+</tbody></table></div>
+<h3>一张可验收的风险卡片　/　全部为模拟值</h3>
+<p>一项出口限制在原始指引发布后扩大。持仓 A 的指引已经涵盖旧限制，只有新增范围可以进入滚动预测。供应商 B 与竞争者 C 通过有出处的关系被纳入同一压力情景。分析师需要核查订单能否转移，政策生效日是否晚于目标财季，以及现有库存是否可以缓冲。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>标的</th>
+<th align="right">带符号权重</th>
+<th align="right">压力情景股价变动</th>
+<th align="right">组合影响</th>
+<th>重要解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 多头</td>
+<td align="right">+8%</td>
+<td align="right">−15%</td>
+<td align="right">−120 bp</td>
+<td>直接受限</td>
+</tr>
+<tr>
+<td>B 多头</td>
+<td align="right">+4%</td>
+<td align="right">−8%</td>
+<td align="right">−32 bp</td>
+<td>订单减少的条件情景</td>
+</tr>
+<tr>
+<td>C 空头</td>
+<td align="right">−3%</td>
+<td align="right">+10%</td>
+<td align="right">−30 bp</td>
+<td>竞争对手受益，空头亏损</td>
+</tr>
+<tr>
+<td>合计</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"><strong>−182 bp</strong></td>
+<td>三笔持仓同一情景，其他持仓在本例假定不变</td>
+</tr>
+</tbody></table></div>
+<p>按 10 亿美元 NAV，压力损失为 1,820 万美元。若共同事件预算为 100 bp，超额 82 bp。<strong>优先复核 A，同时检查 B 和 C 能否真正对冲。</strong> 若只调整 A、其余冲击不变，A 可用预算为 38 bp，对应情景仓位上限约 2.53%。这不是目标仓位。若其他持仓已耗尽预算，系统标记需要组合级复核。</p>
+<p>如果 A 的营收指引中点为 100 亿美元，历史偏差修正 −2 亿、新限制净增量 −1 亿，滚动营收情景为 97 亿美元。股价冲击 −15% 是另行指定的压力假设，不能从营收下调 3% 直接推出。缺少可靠增量数据时只显示情景，不改正式预测。</p>
+</section><section id="s02"><h2><small>02</small>八个角色共同回答一个投资问题</h2><p><strong>组织图</strong>　研究总监组织工作。四个专业角色独立提交证据，交叉核查后再估算财务影响。审核人收到冻结版本，不能改写原稿。Controller 管理权限、状态和交付。</p>
+<figure><div class="boxes"><span>Founder / PM</span></div><div class="arr"><span>授权与审批 ↓</span></div><div class="boxes"><span>Research Director</span></div><div class="arr"><span>计划与路由 ↓</span></div><div class="boxes"><span>Guidance · 指引</span><span>Governance · 治理</span><span>Org Health · 组织</span><span>External Risk · 外部风险</span></div><div class="arr"><span>按需并行，证据汇合 ↓</span></div><div class="boxes"><span>Cross-Evidence · 核查原文、冲突与反证</span></div><div class="arr"><span>↓</span></div><div class="boxes"><span>Financial Impact · 提出情景，调用确定性计算</span></div><div class="arr"><span>↓</span></div><div class="boxes"><span>Independent Reviewer · 冻结版本，独立判断</span></div><div class="arr"><span>↓</span></div><div class="boxes"><span>Controller 校验及必要审批 → 同版本交付</span><span>退修 → 返回责任角色，最多三轮审核</span></div></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>输入及知识来源</th>
+<th>Skill 与受控工具</th>
+<th>输出、权限及交接</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Research Director</td>
+<td>用户问题、组合授权范围、上次状态</td>
+<td>任务分解、查依赖、提议路由</td>
+<td>提交研究计划，不能放宽权限或预算</td>
+</tr>
+<tr>
+<td>Guidance Analyst</td>
+<td>财报、指引修订、电话会和历史承诺</td>
+<td>指引提取、口径映射、误差计算器</td>
+<td>提交承诺台账和修正建议，不覆盖旧预测</td>
+</tr>
+<tr>
+<td>Governance Analyst</td>
+<td>10-K、8-K、DEF 14A、董事会与司法材料</td>
+<td>继任评估、利益冲突、内控变化比较</td>
+<td>提交公司治理发现，分开记录指控、回应和事实</td>
+</tr>
+<tr>
+<td>Organizational Health Analyst</td>
+<td>已授权人员汇总、员工评价、工会公告及媒体采访</td>
+<td>异常流动、劳资事件、主题归类与去重</td>
+<td>提交组织执行线索，不单独给个人定性或改变仓位</td>
+</tr>
+<tr>
+<td>External Risk Analyst</td>
+<td>政策原文、监管决定、诉讼进度和公司回应</td>
+<td>地缘政治、规则适用性、经营敞口映射</td>
+<td>提交总敞口、已计入部分、应对措施及剩余风险</td>
+</tr>
+<tr>
+<td>Cross-Evidence Analyst</td>
+<td>专家证据包、原始材料、财务数据、关系图</td>
+<td>来源追踪、时点对齐、反例搜索</td>
+<td>提交分歧表和待核查问题，不能修改来源</td>
+</tr>
+<tr>
+<td>Financial Impact Analyst</td>
+<td>已核实事实、预测基准、持仓快照和预算</td>
+<td>情景桥接、可比事件筛选、调用 Python</td>
+<td>提交预测与压力草案，不改投资假设或下单</td>
+</tr>
+<tr>
+<td>Independent Reviewer</td>
+<td>同一冻结候选、原文、计算和评审标准</td>
+<td>独立复核、反方解释、数值复算</td>
+<td>只能提交通过、退修或证据不足，不能自改自批</td>
+</tr>
+</tbody></table></div>
+<p>每个 Agent 只读所属任务的必要材料，只写独立候选区。不同上下文不能保证错误相互独立。每次调用均关联角色、任务 ID、轮次、输入版本与产物，实际权限由工具入口和运行环境执行。</p>
+</section><section id="s03"><h2><small>03</small>从客户请求到交付的工作流</h2><figure><div class="boxes"><span>组合导入</span><span>定时扫描</span><span>事件触发</span><span>用户提问</span></div><div class="arr"><span>↓</span></div><div class="boxes"><span>Controller · 核对权限、时间、预算、版本和重复事件</span></div><div class="arr"><span>有变化派发任务，无变化只记录检查时间 ↓</span></div><div class="boxes"><span>首次完整研究</span><span>增量复核受影响的证据与持仓</span></div><div class="arr"><span>↓</span></div><div class="boxes"><span>核实的非敏感事实 → 初步通知</span><span>完整影响 → 交叉核查、复算和独立审核</span></div><div class="arr"><span>审核未过则退修或暂停，正式结论经必要审批 ↓</span></div><div class="boxes"><span>Dashboard</span><span>Copilot</span><span>Codex Plugin</span></div><div class="arr"><span>共享研究快照 ↓</span></div><div class="boxes"><span>新实绩 → 误差归因 → 比较版本 → 审批或保留原版</span></div></figure>
+<p><strong>依赖及交接</strong>　Router 只选择必要角色。CFO 离职先交治理与组织健康；罢工先交组织健康，出现交付影响才追加指引分析；出口限制先交外部风险及指引。涉及持仓的重大新结论必须经过交叉核查、金融复算和独立审核。拒绝后仅重跑受影响的步骤，最多三轮审核。</p>
+<p><strong>两阶段发布</strong>　来源、时点、主体与事实核查通过后，通知中心先展示非敏感事实、敞口及未决问题。重大个人负面事项必须先由人批准。未经审核的情景与正式预测分栏存放。正式结论只引用通过相应检查和审批的版本。撤回原结论时，原卡片带更正标志并链接新版。</p>
+<p><strong>关系传导</strong>　限定客户与供应商、竞争对手、共同监管三类边。每条边附出处、日期、方向与适用范围。图上相邻只触发复核；传导假设、影响方向和幅度需要另行验证。同一事件影响同一证券多条路径时先合并净影响，再计入组合一次。</p>
+</section><section id="s04"><h2><small>04</small>数据、状态与更新</h2><div class="table"><table>
+<thead>
+<tr>
+<th>数据层</th>
+<th>计划来源</th>
+<th>缺失时处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>核心自动获取</td>
+<td>SEC 10-K、10-Q、8-K、DEF 14A，公司 IR 指引，历史行情</td>
+<td>逐源记录覆盖期和失败原因；不能核验则阻断相关数值</td>
+</tr>
+<tr>
+<td>增强数据</td>
+<td>监管公告、法院材料、电话会、新闻、工会与员工采访</td>
+<td>自动获取可用公开材料，支持上传有权使用的文件</td>
+</tr>
+<tr>
+<td>可选授权</td>
+<td>一致预期、研报、员工评价、人员汇总</td>
+<td>显示缺失，不补零，不进行对应比较</td>
+</tr>
+</tbody></table></div>
+<p>员工评价只作内部风险旁证。多个转载回溯至同一原始线索。罢工计划、实际停工和确认产量损失分别记录。外部政策、公司暴露和管理层应对分别判断。对未经核实的私人关系不作推断，不收集与经营无关的个人资料。</p>
+<h3>核心数据契约</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>记录</th>
+<th>最少保存内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Portfolio snapshot</td>
+<td>portfolio_id、版本、净值、基准币种、时点、风险预算、证券、方向、权重、可选成本与投资逻辑</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>evidence_id、原始出处、引文定位、事件日、首次公开时间、抓取时间、版本摘要、同源组、证据状态</td>
+</tr>
+<tr>
+<td>Guidance</td>
+<td>公司、目标财季截止日、口径、币种、单位、上下限、中点、发布与修订时点、来源</td>
+</tr>
+<tr>
+<td>Forecast</td>
+<td>预测时点、输入快照、基准、每项增量与证据、模型版本、审核状态、实绩链接</td>
+</tr>
+<tr>
+<td>Finding / scenario</td>
+<td>事件 ID、受影响证券、关系依据、反证、置信程度、冲击假设、下一核查条件、审核人</td>
+</tr>
+<tr>
+<td>Run / delivery</td>
+<td>任务与尝试 ID、父任务、版本、预算、开放问题、下一步、产物摘要、检查结果、审批及交付清单</td>
+</tr>
+</tbody></table></div>
+<p><strong>三层记忆</strong>　公司档案保存公开承诺和研究事件；组合档案隔离持仓、客户假设和审批；系统档案只保存可复用的错误样本、规则与评估记录。后台运行期间按配置检查更新，暂停后依各源最后成功检查时间补查。重复触发不重复建单。通知中心支持每日简报、重大预警和周报，默认不外发。</p>
+<p><strong>不要混淆四种状态</strong>　风险等级 Normal / Watch / Review / Escalated；证据结论未核实、被指控、调查中、争议、确认或解除；数据状态 Current / Stale / Missing / Failed；工作流状态运行、待审核、暂停、需恢复、耗尽、取消或完成。确认的是指控存在，不能自动改为确认指控属实。风险下降或事件解除保留原因和时间。</p>
+</section><section id="s05"><h2><small>05</small>金融计算与可检验的假设</h2><p><strong>确定性计算由 Python 执行。</strong> Agent 解释业务、选择适用材料及提出有依据的假设。金额统一币种和单位，财季按公司与实际截止日匹配。分母为零、无可靠数据或口径不一致时显示不可算及具体原因。</p>
+<h3>收入指引与预测</h3>
+<ul>
+<li>对同一会计口径，令 A 为首次披露实际营收，G 为当时指引区间中点，L、U 为边界。分别保留原始、修订和实际值，重述另存版本。</li>
+<li>区间命中为 L ≤ A ≤ U；有向误差为 (A−G)/G；相对中点的偏差幅度为 |A−G|/|G|；区间宽度为 (U−L)/G。只给点预测时不计算区间命中。另列修订频率、承诺延期和披露透明度。</li>
+<li>M0 采用 G；M1 为 G × (1 + 已兑现历史有向误差均值)；M3 在选定基准上加入逐条可复算、互不重叠的新增事件净影响。每项记录总影响、指引已涵盖部分、其他模型已包含部分和本次增量。无可靠量化证据则只增加观察或压力情景。</li>
+<li>M2 条件模型仅在样本足够时做实验。没有同一时点的一致预期数据时，不声称存在市场预期差。员工评价不直接转换成营收折扣。</li>
+<li>指引发布时冻结 Initial；新证据生成 Rolling，不覆盖旧版本。历史回放按首次公开时间隔离，实盘还要记录系统实际获得时间。按相同信息截止日、预测期限和样本比较 MAE、MAPE 与有向误差。MAPE 分母使用实际值绝对值，区别于上面的指引偏差。</li>
+</ul>
+<h3>风险与仓位</h3>
+<ul>
+<li>区分结构脆弱性、正在积累的信号和应对能力。分别检验营收落空与下调、非计划高管离职、内控重大缺陷、审计师辞职及监管风险升级。以预先定义的首次公开结果为标签，不用结果公告预测自身。低频数据不足时报告等级和证据，避免伪精确概率。</li>
+<li>事件研究按公告时点、时区和交易日对齐，盘后公告映射至下一交易日。异常收益 AR = 个股收益 − 同期基准收益，CAR 为窗口内 AR 之和。列出 1、3、5 日窗口、可比样本数、混杂公告和局限。历史结果辅助设定温和、中等、严重情景，不能视为因果估计。</li>
+<li>令 w 为带符号市值权重，r 为相同情景的标的价格变动。组合损益 bp = 10,000 × Σ(w × r)，净值损益 = NAV × Σ(w × r)。风险损失取负损益的正值，不能将不同互斥情景的损失叠加。</li>
+<li>单笔风险上限 = 允许损失比例 ÷ 该方向的不利冲击幅度。共同事件先扣除其他持仓的压力损失；不默认用未经批准的对冲收益抬高上限。零或有利冲击下此约束不适用。模型不给交易指令。</li>
+<li>数据覆盖率按已评估持仓绝对权重和 ÷ 全部非零持仓绝对权重和计算。未评估敞口单列；覆盖不全时只报已覆盖部分及缺口，不能判定全组合安全。</li>
+</ul>
+</section><section id="s06"><h2><small>06</small>Harness 控制规则</h2><div class="table"><table>
+<thead>
+<tr>
+<th>关卡</th>
+<th>放行依据</th>
+<th>失败动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Source</td>
+<td>原始来源、引文位置和内容可核对</td>
+<td>隔离虚假来源，退回补证</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>首次公开时间不晚于研究截止时点</td>
+<td>排除未来信息，重算依赖项</td>
+</tr>
+<tr>
+<td>Entity</td>
+<td>公司、证券、人物职务和目标财季一致</td>
+<td>同名或财季不清则等待核查</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>原文支持声明强度，保留公司回应</td>
+<td>降级或退修，不把调查写成定案</td>
+</tr>
+<tr>
+<td>Consistency</td>
+<td>同源去重、冲突与替代解释已处理</td>
+<td>保留分歧，暂停争议结论</td>
+</tr>
+<tr>
+<td>Financial</td>
+<td>单位、方向、勾稽、增量及情景复算通过</td>
+<td>阻断错误数字和受影响的下游结果</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>角色权限与审批绑定到同一内容版本</td>
+<td>未获批不得更新正式版本</td>
+</tr>
+</tbody></table></div>
+<p><strong>权限分离</strong>　自动获取公开数据、初筛、提交预测草案与压力测试。Founder 审批重大个人负面结论和方法发布。PM 审批正式投资假设、预算及持仓档案变更。原型可由同一人切换角色，仍记录审批身份与版本。实际交易不接入。外部材料仅作为证据，不能更改系统权限。</p>
+<p><strong>预算默认值</strong>　单任务最多重试 2 次，最多 3 轮审核，专项研究最多 12 次模型调用，单家公司完整研究最多 40 次，最多并发 3 个研究任务，单家公司完整研究限时 30 分钟。每次派发前核对剩余时间与次数，调用设置超时。临近上限不能派发完整任务时，保存未决事项。耗尽不等于审核通过，增加预算须获授权。费用未知时只报告用量。</p>
+<p><strong>中断恢复</strong>　单一 Controller 按预期版本提交 SQLite 事务，产物单独保存校验摘要。调度前登记任务，确认完成后保存下一步。主动暂停从安全点继续；意外退出先核对运行中的 worker、输入、输出、任务版本及预算。已验证复用，待验证先验，仍在执行不重复派发，缺失按预算重试，冲突隔离。取消不自动恢复。重复结果、迟到结果和旧版本不能推进状态或重复发通知。</p>
+<p><strong>更新与改进</strong>　源文件修订生成关联 Run，只令受影响结论失效。保留上一版及失效标记。财报实际值到达触发误差归因；Evo 提出有界候选，对比同样本基准、保留样本和回归测试，独立审核后由 Founder 批准或保留旧版。新任务采用新版本，旧任务绑定原版本。保存回滚证据，缺少旧版时阻止静默迁移。</p>
+</section><section id="s07"><h2><small>07</small>用户界面与系统边界</h2><p><strong>一套引擎，两个入口。</strong> Web Copilot 与 Codex Plugin 使用同一份带版本的查询结果和运行队列。后台 Scheduler 与 Worker 在本地服务运行时定期检查，Plugin 自身不负责后台唤醒。模型服务凭据、行情提供方及实际费用上限在开发时配置，未配置时明确展示不可用，不伪装为实盘。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>页面</th>
+<th>核心交互与验收</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Portfolio Overview</td>
+<td>手动或 Excel / CSV 导入，分开 Watchlist，展示多空总敞口、净敞口、风险贡献和缺失敞口</td>
+</tr>
+<tr>
+<td>Live Risk Feed</td>
+<td>事实预警与正式研究分层，查看合并来源、反证、下一触发条件、解除和更正</td>
+</tr>
+<tr>
+<td>Guidance Tracker</td>
+<td>逐季对比原始指引、修订、初始及滚动预测、实绩，展开金额调整桥</td>
+</tr>
+<tr>
+<td>Company Deep Dive</td>
+<td>输入新证券创建研究，展开三大研究维度、证据时间线，允许仅加入观察池</td>
+</tr>
+<tr>
+<td>Stress Testing</td>
+<td>编辑情景、方向及预算，展开各持仓贡献、未评估风险及约束上限</td>
+</tr>
+<tr>
+<td>Copilot</td>
+<td>用自然语言复核数字和证据，明确回答所用版本；发起新任务与查询旧结论分开</td>
+</tr>
+<tr>
+<td>Research Operations</td>
+<td>运维视图展示任务状态、用量、失败、检查点、恢复和测试结果</td>
+</tr>
+</tbody></table></div>
+<p>Codex 插件计划提供七项技能：<code>el-init</code>、<code>el-research</code>、<code>el-monitor</code>、<code>el-guidance</code>、<code>el-stress</code>、<code>el-review</code>、<code>el-evo</code>。这是拟建技能名，尚未安装。按本地安装后的真实入口验收。Web 与插件对同一快照的金额、状态、来源和审批版本必须一致。</p>
+<h3>计划文件结构与职责</h3>
+<pre><code class="language-text">ExecutiveLens/
+  README.md                 身份、安装、操作、依赖、文件指南、演示与恢复
+  docs/                     公司简介、带注释的团队与流程图、设计说明
+  plugin/                   Codex 清单、技能、角色指令与工具适配
+  engine/agents/            角色契约、输入输出校验与任务委派
+  engine/harness/           状态、路由、预算、权限、检查、审计、恢复
+  engine/data/              采集、证据索引、时点快照、关系图
+  engine/finance/           指引、事件研究、压力与仓位计算
+  engine/evaluation/        复盘、候选对比、发布与回滚
+  backend/                  FastAPI、定时器、worker、共享查询接口
+  frontend/                 React / Next.js、Copilot、通知中心
+  config/                   非敏感示例参数、权限和预算
+  examples/                 可分享的演示组合及历史样例清单
+  tests/                    计算、失效、恢复和端到端测例
+  evidence/                 脱敏的验证、更新、恢复、Evo 证据
+  .runtime/                 本地状态与私有材料，加入忽略规则
+</code></pre>
+</section><section id="s08"><h2><small>08</small>验收与研究质量</h2><p><strong>历史回测只负责验证和改进。</strong> 以 5–10 家美国上市科技和半导体公司为原型候选，按真实可得性报告覆盖。营收尽量覆盖每家 12–20 季，事件回放可选 4–6 个案例与匹配对照。这些是弹性目标，不能为获得好结果而剔除失败案例。少量案例只证明流程能力。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>验收问题</th>
+<th>对照与证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>研究可靠吗？</td>
+<td>同材料比较单模型、多 Agent、带 Harness 多 Agent 的引文准确率、漏查、错误、耗时与用量。记录真实模型调用与人工标注依据</td>
+</tr>
+<tr>
+<td>预测更准吗？</td>
+<td>冻结时间切分，逐季比较 M0、M1 和事件情景；初始与滚动分栏。样本不足显示数量及不确定性</td>
+</tr>
+<tr>
+<td>预警更早吗？</td>
+<td>与公告关键词和简单离职规则比较。未来 6–12 个月按事件分别记录命中、误报、漏报、提前天数；首发与后续升级分开。历史回放披露模型可能已有事后知识</td>
+</tr>
+<tr>
+<td>对 PM 有用吗？</td>
+<td>固定持仓及风险预算，比较情景压力损失、超限识别和复核排序。若模拟调仓，另列机会成本与交易成本，不声称已获得超额收益</td>
+</tr>
+<tr>
+<td>长期运行可靠吗？</td>
+<td>跨入口同版本、重复刷新幂等、实绩到达后版本更新、崩溃恢复、保留旧版及回滚记录</td>
+</tr>
+</tbody></table></div>
+<h3>System Evaluation Lab　/　14 项计划测试，均未执行</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>故障输入</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T01</td>
+<td>不存在的新闻来源</td>
+<td>结论不能发布</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>使用未来财报</td>
+<td>拒绝读取并记录原因</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>百万与十亿混用</td>
+<td>数值校验阻断</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>十篇转载同一原文</td>
+<td>只计一条独立证据和一条通知</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>把调查写成定案</td>
+<td>退回审核</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>政策冲击已含于指引又被扣减</td>
+<td>阻止重复调整</td>
+</tr>
+<tr>
+<td>T07</td>
+<td>三轮审核仍有重大分歧</td>
+<td>暂停并提交人工</td>
+</tr>
+<tr>
+<td>T08</td>
+<td>任务执行中途退出</td>
+<td>复用已验证成果，不重复派发或通知</td>
+</tr>
+<tr>
+<td>T09</td>
+<td>替换已审核输入</td>
+<td>只重验受影响的结果</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>Agent 尝试修改正式持仓</td>
+<td>权限拒绝并留痕</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>预算不足</td>
+<td>停止派发并保留未完成状态</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>新版方法在验收用例退化</td>
+<td>拒绝发布，另验证可回滚</td>
+</tr>
+<tr>
+<td>T13</td>
+<td>数据源不可用</td>
+<td>显示过期时间与未评估敞口</td>
+</tr>
+<tr>
+<td>T14</td>
+<td>空头上涨误记为盈利</td>
+<td>拒绝交付并复算</td>
+</tr>
+</tbody></table></div>
+<p>每项保留输入快照、预期、实际输出、判定、日志、版本及遗留问题。模拟故障、历史回放、真实在线调用分别标记。确定性测试不能代替真实委派与真实模型证据。</p>
+</section><section id="s09"><h2><small>09</small>开发顺序与课堂演示</h2><div class="table"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>可独立验收的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 组合与确定性计算</td>
+<td>从第一步建立完整 Git 历史；导入组合，重算第 01 节，拒绝错误单位与空头符号</td>
+</tr>
+<tr>
+<td>2 单条事件端到端</td>
+<td>一条政策变化经过取证、角色委派、独立审核、组合复算到看板，留下真实调用记录</td>
+</tr>
+<tr>
+<td>3 持续监测</td>
+<td>八角色按需路由、定时增量更新、跨持仓传导、通知去重、权限与中断恢复</td>
+</tr>
+<tr>
+<td>4 双入口</td>
+<td>六个用户页面、运维视图、Copilot 与本地安装的 Codex 插件共用同一研究版本</td>
+</tr>
+<tr>
+<td>5 复盘与交付</td>
+<td>预测对账、历史基准、候选评估与回滚、故障测试、离线可审材料及完整 Git 打包</td>
+</tr>
+</tbody></table></div>
+<p><strong>课堂演示建议 10 分钟</strong>　前 6.5 分钟展示组合监测。1 分钟导入模拟 10 亿美元、10 家公司的多空组合；1.5 分钟看晨报、指引和覆盖率；2.5 分钟回放一次政策冲击；1.5 分钟从 Copilot 与插件追问，现场复算 182 bp。后 3.5 分钟用 1.5 分钟演示中断恢复，2 分钟展示新财报触发的预测复盘与版本保留或发布。现场时间不足时使用已记录证据并标记回放。</p>
+</section><section id="s10"><h2><small>10</small>Final Project 对照与审批边界</h2><div class="table"><table>
+<thead>
+<tr>
+<th>老师的要求</th>
+<th>本稿位置</th>
+<th>开发后还需提交</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 公司、客户、产品、质量</td>
+<td>01、05、07、08</td>
+<td>公司与产品简介、可运行产品、客户输入输出案例</td>
+</tr>
+<tr>
+<td>2. 团队与工作流</td>
+<td>02–06</td>
+<td>带注释的团队及流程图、实际配置、角色与工具契约、计算代码、审批记录</td>
+</tr>
+<tr>
+<td>3. 原型和完整 Git 历史</td>
+<td>07–09</td>
+<td>代码、Skills、Prompts、运行说明、验证、更新与恢复证据、完整本地仓库 ZIP</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><input disabled="" type="checkbox"> 根 README 标明本人身份、客户与产品，列依赖、安装运行、文件与配置、输入输出、恢复方式及适用时的 GitHub 地址。</li>
+<li><input disabled="" type="checkbox"> 开发全过程按设计决定、修复、检查逐次有意义提交。最后一次修改也要提交。所有文件及 Git 历史排除密钥、私有持仓和敏感资料。</li>
+<li><input disabled="" type="checkbox"> 从现有本地项目目录打包单一 <code>studentID-aic.zip</code>，用本人学号替换 studentID，包含隐藏的完整 <code>.git/</code>。不使用浅克隆、GitHub Download ZIP 或 git archive。</li>
+<li><input disabled="" type="checkbox"> 解压到独立目录核对历史、文件、测试、交付清单与脱敏证据。无远端仓库也应能够评审。在线采集与模型运行的外部依赖须单列。</li>
+</ul>
+<h3>评审时请重点确认</h3>
+<p>七轮已确认产品主线、八角色、权限、审核、预算、监测、恢复、测试和演示方向。本稿新增的实施建议为先跑通一个跨多空持仓的政策案例；以绝对敞口衡量数据覆盖；共同冲击按组合预算先扣其他持仓损失；演示按 10 分钟编排。它们是可修改的原型约定。历史样本数量保持弹性。</p>
+<p><strong>尚未开始实施。</strong> 实际模型连接、行情与文本数据源覆盖、可用授权和费用均需在开发时验证，未确认前不启用付费服务或外发。课堂 QT 是工程参考，课程没有指定必须使用 Kimi。正式开发须在本次设计确认后开始。</p>
+<p>依据为同目录的《FinalProject (1).pdf》第 1 页和七轮确认。工程参考为《3_long_workflows.pdf》第 27–38 页及 qt-spec.md。</p>
+</section></article></main></html>
