@@ -11,3 +11,5 @@ node_modules/
 *.pem
 private/
 *.log
+output/playwright/
+.playwright-cli/
