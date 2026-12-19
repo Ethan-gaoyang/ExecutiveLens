@@ -3,6 +3,7 @@ import os,sqlite3,hashlib,contextlib,time,uuid,datetime as dt,json,concurrent.fu
 from .finance import ROOT,require,read_book,stress,bridge,event_study,history,evaluate
 from .agents import ROLES,act,route
 from . import feed
+from .signals import enrich,intake
 
 def dump(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,allow_nan=False)
 def digest(x):return hashlib.sha256(dump(x).encode()).hexdigest()[:20]
@@ -24,6 +25,14 @@ def permission(actor,op):
 def check_amounts(numbers,book):
     expected=stress(book)
     require(expected['bp']==numbers['bp'] and expected['rows']==numbers['rows'],'Financial recomputation mismatch')
+def manifest(r):
+    return digest([r[k] for k in ('code','portfolio','event','results','numbers','release','mode','roles')])
+def verify(r):
+    check_amounts(r['numbers'],r['portfolio'])
+    n=r['numbers'];e=r['event']
+    if 'mid' in e:require(n.get('forecast')==bridge(e['mid'],e['adjustments']),'Forecast mismatch')
+    if 'returns' in e:require(n.get('car')==event_study(e['returns']),'Return mismatch')
+    require(set(r['results'])==set(r['roles']) and digest(r['results'])==r['saved'],'Artifact set changed')
 def notify(c,key,body):
     c.execute('insert or ignore into notes values(?,?,?)',(key,now(),body))
 def get(c,k):
@@ -68,7 +77,10 @@ class Desk:
     def log(c,key,action,data):
         c.execute('insert into trace(ts,rid,action,body) values (?,?,?,?)',(now(),key,action,dump(data)))
     def set_book(self,b,actor='pm'):
-        permission(actor,'book')
+        try:permission(actor,'book')
+        except ValueError:
+            with self.db() as c:self.log(c,actor,'denied',{'action':'book'})
+            raise
         clean=stress(b)
         for row in clean['rows']:
             for k in ['cap','bp']:row.pop(k)
@@ -92,27 +104,44 @@ class Desk:
                             notify(c,e['id'],t+' · '+e['title']+' · index only')
                             self.log(c,e['id'],'new-index',dict(published=e['published']))
                 for e in rows:
-                    if e['kind']!='full' and e['id'] not in old:
+                    if (e['kind']!='full' or enrich(e)['priority']=='Review') and e['id'] not in old:
                         self.start(e['id'],mode='rules')
             with self.db() as c:old={r[0] for r in c.execute('select id from filings')}
             feed.scan(tickers,record)
             return 'scan finished'
         finally:self.mutex.release()
 
+    def add_note(self,x):
+        with self.db() as c:
+            e=intake(x,[r['ticker'] for r in book(c)['rows']],now()[:10])
+            e['id']='note-'+digest([e['ticker'],e['source'],e['text'],e['published'],e['kind']])
+            if c.execute('insert or ignore into filings values(?,?,?)',fileval(e)).rowcount:
+                self.log(c,e['id'],'private-intake',{'kind':e['kind']})
+        return self.start(e['id'])
     def packet(self,c,key):
         if key in ('policy','update'):
             e=load('examples/'+key+'.json')
         else:
             row=c.execute('select body from filings where id=?',(key,)).fetchone()
             require(row,'Source not in filing registry')
-            e=json.loads(row[0]);e['asof']=now()[:10]
+            e=json.loads(row[0])
+            require(e['id']==key,'Source mismatch')
+            day=now()[:10]
+            e['asof']=max(e['published'],e['accepted'][:10],e.get('received',''))
+            require(e['asof']<=day,'Future evidence')
         fact(e)
         return e
     def start(self,key='policy',mode='rules',full=False,pause_after=None,limit=None):
         require(mode in ('rules','codex','recorded'),'Invalid run mode')
         require(mode!='recorded' or (key=='policy' and full),'Recording only for full LAB-01')
+        try:
+            with self.db() as c:e=self.packet(c,key)
+        except ValueError as exc:
+            with self.db() as c:self.log(c,key,'source-rejected',str(exc))
+            raise
+        require(not e.get('sensitive') or mode=='rules','Private material stays local')
         with self.db() as c:
-            e=self.packet(c,key);b=book(c);n=stress(b)
+            b=book(c);n=stress(b)
             if 'mid'in e:n['forecast']=bridge(e['mid'],e['adjustments'])
             if 'returns'in e:n['car']=event_study(e['returns'])
             kind='full' if full else e['kind']
@@ -121,6 +150,9 @@ class Desk:
             if c.execute('select 1 from runs where id=?',(rid,)).fetchone():return self.read(c,rid)
             run=dict(**base,id=rid,created=now(),rev=0,stage='ready',numbers=n,roles=route(kind),results={},
                      calls=0,spent=0,round=1,attempt={},limit=limit if limit is not None else (40 if full else 12))
+            if key=='update':
+                runs=[json.loads(t[0]) for t in c.execute('select body from runs order by rowid desc')]
+                run['parent']=next((z['id'] for z in runs if z['key']=='policy' and z['mode']==mode and z['portfolio']==b),None)
             if not e.get('sensitive'):notify(c,e['id'],e['ticker']+' · '+e['title']+' · '+('simulation' if key in ('policy','update') else 'index only'))
             c.execute('insert into runs values(?,?,?)',(rid,0,dump(run)))
             self.log(c,rid,'start',dict(key=key,mode=mode,release=run['release']))
@@ -141,8 +173,10 @@ class Desk:
             r=self.read(c,rid)
             if cmd=='approve':
                 require(r['stage']=='review' and r['event']['status']=='confirmed','No eligible research')
+                verify(r)
+                require(manifest(r)==r['manifest'],'Changed research')
                 require(r['mode']!='recorded' and all(o['decision']=='pass' for o in r['results'].values()),'Resolve findings')
-                require(digest(book(c))==digest(r['portfolio']) and r['code']==snapshot(),'Stale inputs')
+                require(digest(book(c))==digest(r['portfolio']) and r['code']==snapshot() and r['release']==active(c),'Stale inputs')
                 require(self.packet(c,r['key'])==r['event'],'Revalidate changed source')
                 r['stage']='approved';r['approved_by']=actor;r['approved_at']=now()
                 notify(c,'approved'+rid,'Approved simulation · '+r['event']['id'])
@@ -170,7 +204,7 @@ class Desk:
                 if r['stage']!='running' or r['token']!=token:return r
                 pending=[role for role in r['roles'] if role not in r['results']]
                 if not pending:
-                    check_amounts(r['numbers'],r['portfolio'])
+                    verify(r)
                     failures=[k for k,v in r['results'].items() if v['decision']!='pass']
                     if failures and r['round']<3 and r['mode']=='codex':
                         r['round']+=1
@@ -180,9 +214,9 @@ class Desk:
                         r['saved']=digest(r['results'])
                         self.write(c,r,'repair',failures)
                         continue
-                    r['stage']='escalated' if failures else 'indexed' if r['event']['status']=='index' else 'review'
+                    r['stage']='escalated' if failures or r['event']['status']=='unverified' else 'indexed' if r['event']['status']=='index' else 'review'
                     r['issues']=failures
-                    r['manifest']=digest([r['code'],r['portfolio'],r['event'],r['results'],r['numbers']])
+                    r['manifest']=manifest(r)
                     self.write(c,r,'delivery',{'stage':r['stage'],'issues':failures,'manifest':r['manifest']})
                     return r
                 role=pending[0];attempt=str(r['round'])+role
@@ -217,10 +251,11 @@ class Desk:
             b=book(c);n=stress(b);w=active(c)
             statuses={r['ticker']:get(c,'feed.'+r['ticker']) for r in n['rows']}
             events=[json.loads(x[0]) for x in c.execute('select body from filings where t in ('+','.join('?'*len(statuses))+')',list(statuses))]
-            events.sort(key=lambda e:e['accepted'],reverse=True)
+            events=sorted(map(enrich,events),key=lambda e:e['accepted'],reverse=True)
+            code=snapshot()
             runs=[json.loads(x[0]) for x in c.execute('select body from runs order by rowid desc limit 40')]
             for r in runs:
-                r['stale']=digest(r['portfolio'])!=digest(b) or snapshot()!=r['code']
+                r['stale']=digest(r['portfolio'])!=digest(b) or code!=r['code'] or r['release']!=w
                 r.pop('token',None)
             notes=[dict(time=t,body=m) for t,m in c.execute('select ts,body from notes order by rowid desc limit 40')]
             logs=[dict(ts=t,id=i,action=a) for t,i,a in c.execute('select ts,rid,action from trace order by id desc limit 60')]

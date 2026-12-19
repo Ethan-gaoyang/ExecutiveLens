@@ -6,7 +6,7 @@ SCHEMA={'type':'object','properties':{k:{'type':'string'} for k in ('finding','c
         'required':['finding','check','source','decision'],'additionalProperties':False}
 SCHEMA['properties']['decision']={'type':'string','enum':['pass','repair','insufficient']}
 ROUTES={'full':['guidance','governance','organization','external'],
-        'guidance':['guidance'],'workforce':['organization','guidance'],
+        'controls':['governance','guidance'],'guidance':['guidance'],'workforce':['organization','guidance'],
         'leadership':['governance','organization'],'policy':['external','guidance']}
 def route(kind):
     return ['director',*ROUTES.get(kind,ROUTES['full']),'cross','impact','reviewer']
@@ -23,6 +23,12 @@ def offline(role,event,numbers,prior):
       'impact':(f"Scenario {numbers['bp']:+.2f} bp across covered exposures",'Price shocks are PM assumptions, not implied from sales'),
       'reviewer':('Rule checks only · human sign-off still required','Verify scenario, sensitivity, source version and residual risk')
     }
+    if event['status']!='confirmed':
+        from .signals import enrich
+        item=enrich(event)
+        if role in ROUTES.get(event['kind'],[]) or role=='director':
+            data[role]=(item['question'],item['trigger'])
+        if role=='impact':data[role]=('No event-specific shock inferred.','Separate the portfolio stress scenario from this source.')
     return dict(finding=data[role][0],check=data[role][1],source=s,decision='pass')
 
 def act(role,event,numbers,prior,mode,timeout=150):

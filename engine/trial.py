@@ -2,11 +2,12 @@
 from .agents import *
 from .finance import stress,read_book,bridge
 import concurrent.futures
+from .harness import digest,snapshot
 if __name__=='__main__':
     e=json.loads((ROOT/'examples/policy.json').read_text())
     n=stress(dict(nav=1e9,budget=100,rows=read_book((ROOT/'examples/book.csv').read_bytes())))
     n['forecast']=bridge(e['mid'],e['adjustments'])
-    result={};out=ROOT/'.runtime/trial'
+    result={};out=ROOT/'.runtime/trial'/digest([e,n,snapshot()])
     out.mkdir(parents=True,exist_ok=True)
     def call(role):
         f=out/(role+'.json')
