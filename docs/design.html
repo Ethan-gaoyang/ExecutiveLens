@@ -1,12 +1,12 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ExecutiveLens · 设计评审</title><style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ExecutiveLens · 团队与工作流</title><style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f7f5;color:#172d3b;font:16px/1.85 -apple-system,"PingFang SC",sans-serif}main{display:grid;grid-template-columns:228px minmax(0,1fr);gap:44px;max-width:1300px;margin:auto;padding:36px}nav{position:sticky;top:28px;align-self:start}nav strong{display:block;font-size:23px;margin-bottom:16px}nav a{display:block;text-decoration:none;color:#344e5e;line-height:1.55;font-size:14px;padding:10px 0;border-top:1px solid #d9e0dc}nav b{font:12px monospace;margin-right:9px;color:#137a71}a:hover{color:#008775}header,section{border:1px solid #e0e7e5;padding:clamp(20px,3.2vw,48px);background:white;margin-bottom:24px;border-radius:14px;scroll-margin-top:20px}header{background:#102d3e;color:white;border:0}h1,h2,h3{line-height:1.4;margin:0 0 22px}h1{font-size:clamp(24px,3vw,42px)}header p:first-of-type{color:#96dbcf;letter-spacing:1px;font-size:13px}header p:nth-of-type(2){font-size:22px}header p:last-child{font-size:14px;color:#c6d7dd}h2{font-size:24px}h3{margin:30px 0 16px;font-size:18px;color:#106e62}small{margin-right:14px;color:#15796f;font:22px monospace}p:last-child{margin-bottom:0}li{margin:9px 0}ul{padding-left:20px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;min-width:600px}.table{overflow:auto;margin:19px 0}th,td{padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dbe3e2}th{background:#15394c;color:white;font-weight:500}td:first-child{font-weight:600;color:#17675d;min-width:78px}tr:nth-child(even){background:#f4f8f7}figure,pre{background:#edf5f2;padding:22px 16px;margin:20px 0}figure{text-align:center;font-size:14px}.arr{color:#426762;margin:5px auto;font-size:13px}.boxes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.boxes span{border:1px solid #9ec9bf;border-radius:7px;background:white;padding:7px 12px;font-weight:550;flex:1 1 130px}.boxes:first-child span,.boxes:last-child span:first-child{background:#155b58;color:white}pre{overflow:auto;line-height:1.65;font-size:14px}code{overflow-wrap:anywhere}article{min-width:0}
 @media(max-width:900px){main{display:block;padding:14px}nav{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-bottom:16px}nav strong{grid-column:span 2}nav a{font-size:12px}h2{font-size:20px}header p:nth-of-type(2){font-size:18px}}
 @media print{main{display:block;padding:0}nav{display:none}body{background:white;font-size:10pt}header,section{border:none;margin:0;padding:10px 0}header,header p:first-of-type,header p:last-child,th{color:#162e3c;background:white}section{break-before:page}.table,pre{overflow:visible}table{min-width:0;font-size:9pt}td,th{padding:6px}tr,figure,pre{break-inside:avoid}pre{white-space:pre-wrap;font-size:9pt}}
-</style><main><nav><strong>ExecutiveLens</strong><a href="#s01"><b>01</b>产品围绕一次持仓复核展开</a><a href="#s02"><b>02</b>八个角色共同回答一个投资问题</a><a href="#s03"><b>03</b>从客户请求到交付的工作流</a><a href="#s04"><b>04</b>数据、状态与更新</a><a href="#s05"><b>05</b>金融计算与可检验的假设</a><a href="#s06"><b>06</b>Harness 控制规则</a><a href="#s07"><b>07</b>用户界面与系统边界</a><a href="#s08"><b>08</b>验收与研究质量</a><a href="#s09"><b>09</b>开发顺序与课堂演示</a><a href="#s10"><b>10</b>Final Project 对照与审批边界</a></nav><article><header><h1>ExecutiveLens 设计评审稿</h1>
-<p>AI Coding in Finance · Final Project　/　v0.9　/　Q1–Q43 已讨论</p>
+</style><main><nav><strong>ExecutiveLens</strong><a href="#s01"><b>01</b>产品围绕一次持仓复核展开</a><a href="#s02"><b>02</b>八个角色共同回答一个投资问题</a><a href="#s03"><b>03</b>从客户请求到交付的工作流</a><a href="#s04"><b>04</b>数据、状态与更新</a><a href="#s05"><b>05</b>金融计算与可检验的假设</a><a href="#s06"><b>06</b>Harness 控制规则</a><a href="#s07"><b>07</b>用户界面与系统边界</a><a href="#s08"><b>08</b>验收与研究质量</a><a href="#s09"><b>09</b>开发顺序与课堂演示</a><a href="#s10"><b>10</b>Final Project 对照与审批边界</a></nav><article><header><h1>ExecutiveLens 团队与工作流</h1>
+<p>AI Coding in Finance · Final Project　/　设计与实施对照　/　2026.12.20</p>
 <p><strong>管理层能兑现市场预期吗？如果不能，哪些持仓会让组合超出风险预算？</strong></p>
 <p>ExecutiveLens 帮助基本面多空股票基金追踪管理层承诺，识别可能影响兑现的内外部变化，并估算相关持仓在不同情景下的损益。基金经理决定风险预算与投资行动，分析师负责核查证据。系统不下单。</p>
-<p><strong>评审状态</strong>　七轮决定已汇总，等待整体设计确认。以下是拟开发的原型规格。示例使用虚构数据，所有测试和效果指标均待实际运行。新增的技术默认值在文末单列。本文不是完成证明。</p>
+<p><strong>阅读顺序</strong>　<a href="../evidence/Walkthrough.html">打开离线演示</a> · <a href="../README.md">安装与运行</a> · <a href="../evidence/README.md">验收记录</a></p><p>下文保留初始设计的目标范围。第 02、03 节是团队与流程图，角色表描述可用的研究渠道。原型在单机上用 Python 与 SQLite 管理派发、状态和审批。课程演示使用公开的 SEC 索引、两家公司业绩披露、单个 SMCI 历史案例和虚构组合。员工及监管材料由研究人员录入，尚未接通商业数据源。</p>
 </header><section id="s01"><h2><small>01</small>产品围绕一次持仓复核展开</h2><p><strong>交付给 PM 的第一条信息应该说明，哪一笔风险敞口发生了变化，为什么值得现在复核。</strong> 对每一条预警，用户都可以查到原始证据、反证、计算过程、最近更新时间、缺失数据、下一项验证条件和负责人。</p>
 <div class="table"><table>
 <thead>
@@ -312,7 +312,7 @@
 <td>运维视图展示任务状态、用量、失败、检查点、恢复和测试结果</td>
 </tr>
 </tbody></table></div>
-<p>Codex 插件计划提供七项技能：<code>el-init</code>、<code>el-research</code>、<code>el-monitor</code>、<code>el-guidance</code>、<code>el-stress</code>、<code>el-review</code>、<code>el-evo</code>。这是拟建技能名，尚未安装。按本地安装后的真实入口验收。Web 与插件对同一快照的金额、状态、来源和审批版本必须一致。</p>
+<p>Codex 插件提供七项技能：<code>el-init</code>、<code>el-research</code>、<code>el-monitor</code>、<code>el-guidance</code>、<code>el-stress</code>、<code>el-review</code>、<code>el-evo</code>。七项技能已通过独立测试目录的安装检查。Web 与插件对同一快照的金额、状态、来源和审批版本必须一致。</p>
 <h3>计划文件结构与职责</h3>
 <pre><code class="language-text">ExecutiveLens/
   README.md                 身份、安装、操作、依赖、文件指南、演示与恢复
@@ -360,7 +360,7 @@
 <td>跨入口同版本、重复刷新幂等、实绩到达后版本更新、崩溃恢复、保留旧版及回滚记录</td>
 </tr>
 </tbody></table></div>
-<h3>System Evaluation Lab　/　14 项计划测试，均未执行</h3>
+<h3>System Evaluation Lab　/　14 项设计用例，实施范围与结果见验收记录</h3>
 <div class="table"><table>
 <thead>
 <tr>
@@ -475,7 +475,7 @@
 <tr>
 <th>老师的要求</th>
 <th>本稿位置</th>
-<th>开发后还需提交</th>
+<th>交付要求</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -495,13 +495,13 @@
 </tr>
 </tbody></table></div>
 <ul>
-<li><input disabled="" type="checkbox"> 根 README 标明本人身份、客户与产品，列依赖、安装运行、文件与配置、输入输出、恢复方式及适用时的 GitHub 地址。</li>
-<li><input disabled="" type="checkbox"> 开发全过程按设计决定、修复、检查逐次有意义提交。最后一次修改也要提交。所有文件及 Git 历史排除密钥、私有持仓和敏感资料。</li>
-<li><input disabled="" type="checkbox"> 从现有本地项目目录打包单一 <code>studentID-aic.zip</code>，用本人学号替换 studentID，包含隐藏的完整 <code>.git/</code>。不使用浅克隆、GitHub Download ZIP 或 git archive。</li>
-<li><input disabled="" type="checkbox"> 解压到独立目录核对历史、文件、测试、交付清单与脱敏证据。无远端仓库也应能够评审。在线采集与模型运行的外部依赖须单列。</li>
+<li>· 根 README 标明本人身份、客户与产品，列依赖、安装运行、文件与配置、输入输出、恢复方式及适用时的 GitHub 地址。</li>
+<li>· 开发全过程按设计决定、修复、检查逐次有意义提交。最后一次修改也要提交。所有文件及 Git 历史排除密钥、私有持仓和敏感资料。</li>
+<li>· 从现有本地项目目录打包单一 <code>studentID-aic.zip</code>，用本人学号替换 studentID，包含隐藏的完整 <code>.git/</code>。不使用浅克隆、GitHub Download ZIP 或 git archive。</li>
+<li>· 解压到独立目录核对历史、文件、测试、交付清单与脱敏证据。无远端仓库也应能够评审。在线采集与模型运行的外部依赖须单列。</li>
 </ul>
-<h3>评审时请重点确认</h3>
-<p>七轮已确认产品主线、八角色、权限、审核、预算、监测、恢复、测试和演示方向。本稿新增的实施建议为先跑通一个跨多空持仓的政策案例；以绝对敞口衡量数据覆盖；共同冲击按组合预算先扣其他持仓损失；演示按 10 分钟编排。它们是可修改的原型约定。历史样本数量保持弹性。</p>
-<p><strong>尚未开始实施。</strong> 实际模型连接、行情与文本数据源覆盖、可用授权和费用均需在开发时验证，未确认前不启用付费服务或外发。课堂 QT 是工程参考，课程没有指定必须使用 Kimi。正式开发须在本次设计确认后开始。</p>
+<h3>设计说明</h3>
+<p>七轮已确认产品主线、八角色、权限、审核、预算、监测、恢复、测试和演示方向。实施时优先先跑通一个跨多空持仓的政策案例；以绝对敞口衡量数据覆盖；共同冲击按组合预算先扣其他持仓损失；演示按 10 分钟编排。它们是可修改的原型约定。历史样本数量保持弹性。</p>
+<p><strong>实施边界</strong>　八个角色已经在合成材料上真实调用并保留记录。默认使用离线规则和原始调用回放。规则模式只验证流程与计算，模型对证据的判断需要单独审查。组合收益、行情与员工线索未自动采集。方法评估使用历史小样本，具有教学用途。</p>
 <p>依据为同目录的《FinalProject (1).pdf》第 1 页和七轮确认。工程参考为《3_long_workflows.pdf》第 27–38 页及 qt-spec.md。</p>
 </section></article></main></html>
