@@ -1,0 +1,10 @@
+{
+  "name": "lens-course",
+  "interface": {"displayName": "ExecutiveLens local"},
+  "plugins": [{
+    "name":"executivelens",
+    "source":{"source":"local","path":"./plugin"},
+    "policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},
+    "category":"Productivity"
+  }]
+}
