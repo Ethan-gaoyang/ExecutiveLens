@@ -1,0 +1,201 @@
+"""Fault injections are synthetic. No API, model, network or real positions are used."""
+import io,os,sys,subprocess,unittest,tempfile,json,copy,datetime,time
+from pathlib import Path
+from unittest.mock import patch
+from engine.harness import Desk,load,default,check_amounts,put,book,fact,digest,ROOT
+from engine.finance import stress,bridge,read_book,history,evaluate,event_study
+from engine.agents import offline,ROLES
+from engine.desk import answer
+
+class Controls(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path=Path(self.tmp.name)
+        self.d=Desk(self.path)
+        self.e=load('examples/policy.json')
+        self.b=default()
+
+    def read(self,r):
+        with self.d.db() as c:return self.d.read(c,r['id'])
+
+    def test_01_unregistered_source(self):
+        with self.assertRaisesRegex(ValueError,'registry'):self.d.start('nonexistent-news')
+        self.assertFalse(self.d.summary()['runs'])
+
+    def test_02_exclude_future(self):
+        self.e['published']='2099-01-01'
+        with patch('engine.harness.load',return_value=self.e),self.assertRaisesRegex(ValueError,'Future'):
+            self.d.start()
+        self.assertEqual(self.d.summary()['trace'][0]['action'],'source-rejected')
+
+    def test_03_units(self):
+        self.e['adjustments'][0]['unit']='USDb'
+        with self.assertRaisesRegex(ValueError,'USDm'):bridge(10000,self.e['adjustments'])
+
+    def test_04_same_origin_ten_repeats(self):
+        item=dict(self.d.summary()['feed'][0],id='test-filing',kind='guidance')
+        def repeat(tickers,f):
+            for n in range(10):f(item['ticker'],[item],None)
+        with patch('engine.feed.scan',side_effect=repeat):self.d.refresh()
+        s=self.d.summary()
+        self.assertEqual([len([e for e in s['feed'] if e['id']==item['id']]),len(s['notes']),len(s['runs'])],[1,1,1])
+        with self.assertRaises(ValueError):self.d.command(s['runs'][0]['id'],'approve')
+
+    def test_05_no_conviction_from_investigation(self):
+        self.e['status']='investigation'
+        with self.assertRaisesRegex(ValueError,'Allegation'):fact(self.e,'confirmed')
+
+    def test_06_exclude_already_included(self):
+        a=self.e['adjustments']
+        self.assertEqual(bridge(10000,a),9700)
+        with self.assertRaisesRegex(ValueError,'Duplicate'):bridge(10000,a+a)
+        a[1]['delta']=-300
+        with self.assertRaisesRegex(ValueError,'included'):bridge(10000,a)
+
+    def test_07_three_rounds_unresolved_stub(self):
+        def dissent(role,e,n,prior,*unused):
+            o=offline(role,e,n,prior)
+            if role=='cross':o['decision']='repair'
+            return o
+        with patch('engine.harness.act',side_effect=dissent):
+            r=self.d.start('policy','codex',True)
+        self.assertEqual((r['stage'],r['round'],r['issues'],r['calls']),('escalated',3,['cross'],14))
+        self.assertEqual(r['attempt']['1director'],1)
+        with self.assertRaises(ValueError):self.d.command(r['id'],'approve')
+
+    def test_08_process_loss_after_checkpoint(self):
+        code="""from engine.harness import Desk
+import sys,os
+from pathlib import Path
+d=Desk(Path(sys.argv[1]))
+r=d.start('policy',full=True,pause_after=3)
+os._exit(31 if len(r['results'])==3 else 2)"""
+        result=subprocess.run([sys.executable,'-c',code,str(self.path)],cwd=ROOT)
+        self.assertEqual(result.returncode,31)
+        s=self.d.summary();r=s['runs'][0]
+        self.assertEqual(r['stage'],'paused')
+        r2=Desk(self.path).resume(r['id'])
+        self.assertEqual((len(r2['results']),sum(r2['attempt'].values())),(8,8))
+        self.assertTrue(all(r2['results'][k]==v for k,v in r['results'].items()))
+        self.d.start('policy',full=True)
+        self.assertEqual(len(self.d.summary()['notes']),1)
+
+    def test_09_linked_update_rechecks_guidance(self):
+        r=self.d.start('policy',full=True);self.d.command(r['id'],'approve')
+        u=self.d.start('update')
+        self.assertEqual(u['parent'],r['id'])
+        self.assertEqual((self.read(r)['numbers']['forecast'],u['numbers']['forecast']),(9700,9765))
+        self.assertEqual(u['roles'],['director','guidance','cross','impact','reviewer'])
+        self.assertEqual(self.read(r)['stage'],'approved')
+        self.b['nav']*=2;self.d.set_book(self.b)
+        with self.assertRaisesRegex(ValueError,'Stale'):self.d.command(u['id'],'approve')
+        self.assertNotEqual(u['id'],self.d.start('update')['id'])
+
+    def test_10_permission_log(self):
+        self.b['nav']=2
+        with self.assertRaisesRegex(ValueError,'Permission'):self.d.set_book(self.b,'agent')
+        s=self.d.summary()
+        self.assertEqual((s['trace'][0]['action'],s['portfolio']['nav']),('denied',1e9))
+
+    def test_11_budget_stop(self):
+        r=self.d.start('policy','codex',True,limit=0)
+        self.assertEqual((r['stage'],r['calls'],r['results']),('exhausted',0,{}))
+
+    def test_12_no_regression_and_rollback(self):
+        self.assertEqual(self.d.evo()['stage'],'retain')
+        with self.assertRaises(ValueError):self.d.evo('adopt')
+        with self.d.db() as c:put(c,'release',8)
+        self.assertEqual(self.d.evo()['stage'],'pending')
+        with self.assertRaises(ValueError):self.d.evo('adopt','agent')
+        self.d.evo('adopt')
+        self.assertEqual(self.d.summary()['metrics']['window'],4)
+        self.d.evo('rollback')
+        self.assertEqual(self.d.summary()['metrics']['window'],8)
+
+    def test_13_unavailable_feed_and_missing_shock(self):
+        def scan(t,f):f('NVDA',[],None);f('NVDA',[],'Timeout')
+        with patch('engine.feed.scan',side_effect=scan):self.d.refresh()
+        self.b['rows'][0]['shock']=None
+        self.d.set_book(self.b)
+        s=self.d.summary();h=s['health']['NVDA'];p=s['portfolio']
+        self.assertEqual((h['error'],s['coverage'],p['breach']),('Timeout',0,None))
+        self.assertTrue(h['last']);self.assertLess(p['coverage'],100)
+        self.assertTrue(all(x['cap'] is None for x in p['rows']))
+
+    def test_14_short_squeeze_is_loss(self):
+        n=stress(self.b)
+        self.assertEqual((n['bp'],n['dollar'],n['rows'][0]['cap'],n['rows'][2]['bp']),(-182,-18200000,2.5333,-30))
+        n['rows'][2]['bp']=30
+        with self.assertRaisesRegex(ValueError,'recomputation'):check_amounts(n,self.b)
+
+    def test_15_unverified_intake_stays_local(self):
+        x=dict(source='https://example.org/story',ticker='NVDA',text='Illustrative unverified labor report p.2',kind='workforce',published='2024-01-01')
+        r=self.d.add_note(x)
+        self.assertEqual((r['stage'],len(self.d.summary()['notes'])),('escalated',0))
+        self.assertEqual(self.d.add_note(x)['id'],r['id'])
+        with self.assertRaisesRegex(ValueError,'Private'):self.d.start(r['key'],'codex')
+        with self.assertRaises(ValueError):self.d.add_note(dict(x,source='javascript:alert(1)'))
+
+    def test_16_tamper_approval_and_checkpoint(self):
+        r=self.d.start('policy',full=True,pause_after=3)
+        with self.d.db() as c:
+            r['results']['director']['finding']='replaced'
+            self.d.write(c,r,'fault',{})
+        with self.assertRaisesRegex(ValueError,'Checkpoint'):self.d.resume(r['id'])
+        u=self.d.start('update')
+        with self.d.db() as c:
+            u['numbers']['forecast']=12000
+            self.d.write(c,u,'fault',{})
+        with self.assertRaisesRegex(ValueError,'Forecast'):self.d.command(u['id'],'approve')
+
+    def test_17_provider_failure_and_resume(self):
+        with patch('engine.harness.act',side_effect=TimeoutError):
+            r=self.d.start()
+        self.assertEqual(r['stage'],'blocked')
+        self.assertEqual(self.d.resume(r['id'])['stage'],'review')
+
+    def test_18_live_lease_and_terminal_cancel(self):
+        r=self.d.start(pause_after=1)
+        with self.d.db() as c:
+            r.update(stage='running',lease=time.time()+10)
+            self.d.write(c,r,'fault',{})
+        with self.assertRaisesRegex(ValueError,'lease'):self.d.resume(r['id'])
+        self.d.command(r['id'],'cancel')
+        self.assertEqual(self.d.resume(r['id'])['stage'],'cancelled')
+
+    def test_19_recorded_dissent(self):
+        r=self.d.start('policy','recorded',True)
+        self.assertEqual((r['stage'],r['calls'],r['issues']),('escalated',0,['cross','governance']))
+        self.assertEqual(set(ROLES),set(r['results']))
+
+    def test_20_xlsx_roundtrip_and_duplicate(self):
+        from openpyxl import Workbook
+        w=Workbook();b=io.BytesIO()
+        w.active.append(['ticker','weight','shock']);w.active.append(['ABC',-2,12])
+        w.save(b)
+        self.assertEqual(read_book(b.getvalue(),True)[0]['weight'],-2)
+        with self.assertRaisesRegex(ValueError,'duplicate'):read_book(b'ticker,weight\nXYZ,1\nXYZ,2\n')
+
+    def test_21_point_in_time(self):
+        raw=load('examples/guidance.json')
+        a=history(4,raw)['NVDA']
+        raw['NVDA'][10]['actual']*=2
+        b=history(4,raw)['NVDA']
+        self.assertEqual([x['m1'] for x in a[:11]],[x['m1'] for x in b[:11]])
+        self.assertNotEqual(a[11]['m1'],b[11]['m1'])
+        self.assertEqual((len(a),evaluate()['holdout']['n']),(17,8))
+
+    def test_22_cross_entry_queries_and_brief(self):
+        s=self.d.summary()
+        self.assertIn('-182',answer(s,'NVDA 仓位风险'))
+        self.assertIn('https://',answer(s,'AMD 营收指引'))
+        self.d.brief();self.d.brief()
+        self.assertEqual(len(self.d.summary()['notes']),1)
+
+    def test_23_daily_excess_returns(self):
+        rows=self.e['returns']
+        self.assertEqual(event_study(rows),{'1':-3.0,'3':-5.0,'5':-4.5})
+        with self.assertRaises(ValueError):event_study(rows[::-1])
+
+if __name__=='__main__':unittest.main()
