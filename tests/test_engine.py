@@ -313,6 +313,30 @@ os._exit(31 if len(r['results'])==3 else 2)"""
         raw["NVDA"][0]["width"] = 0
         self.assertIsNone(history(4, raw)["NVDA"][0]["hit"])
 
+    def test_28_close_reopen_and_late_filing(self):
+        from engine.signals import triage, enrich
+
+        events = [
+            dict(
+                ticker="NVDA",
+                id=k,
+                kind="full",
+                title=f,
+                published=d,
+                accepted=d + "T09:00:00Z",
+            )
+            for k, f, d in [("a", "NT 10-Q", "2024-03-03"), ("b", "10-Q", "2024-03-10")]
+        ]
+        queue = triage([enrich(e) for e in events], self.b["rows"], "2024-03-11", {})
+        self.assertEqual((len(queue), queue[0]["followup"]), (1, "b"))
+        key = self.d.summary()["feed"][0]["id"]
+        self.d.decide(key, "Checked for the exercise")
+        self.d.decide(key, None)
+        self.assertEqual(
+            [t["action"] for t in self.d.summary()["trace"][:2]],
+            ["reopen", "close-review"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

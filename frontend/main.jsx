@@ -371,6 +371,82 @@ function Replay({ s }) {
     </Panel>
   );
 }
+function ReviewQueue({ s, post, review }) {
+  const [closed, setClosed] = state(false);
+  const active = s.queue.filter((x) => !!x.decision === closed);
+  return (
+    <Panel
+      title={"PM review queue · " + active.length}
+      action={
+        <button className="text" onClick={() => setClosed(!closed)}>
+          {closed ? "Open items" : "Closed items"} →
+        </button>
+      }
+    >
+      <p>
+        Last 45 days · ordered by issue type, absolute position and recency.
+        Review flags request verification. They do not estimate event
+        probabilities.
+      </p>
+      {active.length === 0 && <p>No items in this view.</p>}
+      {active.slice(0, 8).map((x) => {
+        const e = s.feed.find((f) => f.id === x.id),
+          later = s.feed.find((f) => f.id === x.followup);
+        return (
+          <details key={x.id}>
+            <summary>
+              <b>{x.ticker}</b>　
+              {x.weight === 0 ? "Watchlist" : sign(x.weight) + "%"}　
+              <Stamp hot={e.priority === "Review"}>{x.channel}</Stamp>　
+              {e.title}　<time>{e.published}</time>
+            </summary>
+            <p>
+              {e.question} {e.trigger}
+            </p>
+            {later && (
+              <p>
+                {link(later.source, "A subsequent filing is available")} · Check
+                whether it covers the same period and issue.
+              </p>
+            )}
+            {x.decision && (
+              <p>
+                PM reviewed · {clock(x.decision.time)} · {x.decision.reason}
+              </p>
+            )}
+            <div className="actions">
+              {link(e.source, "Source")}
+              {!sample && (
+                <>
+                  <button onClick={() => review({ key: e.id })}>
+                    Route review
+                  </button>
+                  <button
+                    className="text"
+                    onClick={() => {
+                      let reason = closed
+                        ? null
+                        : window.prompt(
+                            "Why can this review close? The source and decision stay in the audit log.",
+                          );
+                      if (closed || reason !== null)
+                        post("decide", { id: x.id, reason });
+                    }}
+                  >
+                    {closed ? "Reopen" : "Close with reason"}
+                  </button>
+                </>
+              )}
+            </div>
+          </details>
+        );
+      })}
+      {active.length > 8 && (
+        <p>Top eight shown. The register below contains all sources.</p>
+      )}
+    </Panel>
+  );
+}
 function Feed(a) {
   const { s, post } = a,
     [filter, F] = state("All issuers"),
@@ -382,6 +458,7 @@ function Feed(a) {
   );
   return (
     <>
+      <ReviewQueue {...a} />
       <Replay s={s} />
       <div className="grid">
         <Panel title={"Source register · " + entries.length}>

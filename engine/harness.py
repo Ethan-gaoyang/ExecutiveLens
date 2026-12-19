@@ -21,7 +21,7 @@ from .finance import (
     require,
     stress,
 )
-from .signals import enrich, intake, replay
+from .signals import enrich, intake, replay, triage
 
 
 def dump(x):
@@ -254,6 +254,27 @@ class Desk:
             return "scan finished"
         finally:
             self.mutex.release()
+
+    def decide(self, key, reason, actor="pm"):
+        permission(actor, "approve")
+        with self.db() as c:
+            self.packet(c, key)
+            decisions = get(c, "decisions") or {}
+            if reason is None:
+                decisions.pop(key, None)
+            else:
+                require(
+                    isinstance(reason, str) and 5 <= len(reason.strip()) <= 220,
+                    "Give a reason (5–220 characters)",
+                )
+                decisions[key] = dict(reason=reason.strip(), by=actor, time=now())
+            put(c, "decisions", decisions)
+            self.log(
+                c,
+                key,
+                "close-review" if reason else "reopen",
+                dict(reason=reason, by=actor),
+            )
 
     def add_note(self, x):
         with self.db() as c:
@@ -593,6 +614,7 @@ class Desk:
             events = sorted(
                 map(enrich, events), key=lambda e: e["accepted"], reverse=True
             )
+            queue = triage(events, n["rows"], now()[:10], get(c, "decisions") or {})
             code = snapshot()
             runs = [
                 json.loads(x[0])
@@ -638,19 +660,20 @@ class Desk:
         report = f"Scenario {n['bp']:+g} bp · covered gross {n['coverage']:.1f}% · {headline}."
         return dict(
             replay=[replay(day) for day in ("2024-08-28", "2024-10-30", "2025-02-25")],
+            queue=queue,
             portfolio=n,
             feed=events,
             health=statuses,
             runs=runs,
             notes=notes,
             trace=logs,
-            coverage=round(sources / n["gross"] * 100, 1),
+            coverage=round(sources / sum(abs(w) for w in weights.values()) * 100, 1),
             guidance=history(w),
             metrics=evaluate(w),
             brief=report,
             canRollback=can_rollback,
             candidate=change,
-            version=snapshot(),
+            version=code,
             recording={k: load("evidence/codex/" + k + ".json") for k in ROLES},
         )
 
@@ -665,7 +688,17 @@ class Desk:
             + str(sum(r["stage"] == "escalated" for r in s["runs"]))
             + " escalations"
             if weekly
-            else "Inspect " + ", ".join(x["ticker"] for x in s["feed"][:3])
+            else "Open checks · "
+            + (
+                ", ".join(
+                    dict.fromkeys(
+                        x["ticker"] + " " + x["channel"]
+                        for x in s["queue"]
+                        if not x["decision"]
+                    )
+                )[:220]
+                or "no current queue items"
+            )
         )
         with self.db() as c:
             notify(c, k, line)

@@ -117,3 +117,55 @@ def replay(day):
         first, second = [dt.date.fromisoformat(v["published"]) for v in visible[:2]]
         days = (second - first).days
     return dict(cutoff=day, events=visible, days=days)
+
+
+def triage(events, rows, day, decisions):
+    """Create a 45-day analyst queue. No stock reaction is inferred from a form."""
+    weights = {p["ticker"]: p["weight"] for p in rows}
+    today = dt.date.fromisoformat(day)
+    queue = []
+    for e in events:
+        date = max(e["published"], e["accepted"][:10])
+        age = (today - dt.date.fromisoformat(date)).days
+        if not 0 <= age <= 45 or e["priority"] == "Monitor":
+            continue
+        weight = weights[e["ticker"]]
+        priority = {
+            "controls": 0,
+            "policy": 1,
+            "leadership": 2,
+            "workforce": 3,
+            "guidance": 4,
+            "oversight": 5,
+        }.get(e["channel"], 6)
+        # A later filing does not prove the issue was resolved. Ask for comparison.
+        followup = None
+        if e["title"].startswith("NT "):
+            form = e["title"].split()[1]
+            followup = next(
+                (
+                    z["id"]
+                    for z in events
+                    if z["ticker"] == e["ticker"]
+                    and z["title"].strip() == form
+                    and e["accepted"] < z["accepted"]
+                    and max(z["published"], z["accepted"][:10]) <= day
+                ),
+                None,
+            )
+        queue.append(
+            dict(
+                id=e["id"],
+                ticker=e["ticker"],
+                channel=e["channel"],
+                age=age,
+                weight=weight,
+                decision=decisions.get(e["id"]),
+                followup=followup,
+                priority=priority,
+            )
+        )
+    return sorted(
+        queue,
+        key=lambda x: (bool(x["decision"]), x["priority"], -abs(x["weight"]), x["age"]),
+    )

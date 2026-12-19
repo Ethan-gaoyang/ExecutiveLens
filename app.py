@@ -104,6 +104,8 @@ def action(verb: str, x: dict):
     try:
         if verb == "book":
             desk.set_book(x)
+        elif verb == "decide":
+            desk.decide(x["id"], x["reason"])
         elif verb == "note":
             return desk.add_note(x)
         elif verb == "reset":
