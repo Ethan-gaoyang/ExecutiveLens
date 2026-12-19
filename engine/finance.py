@@ -25,7 +25,7 @@ def normalize(raw):
     require(0<len(raw)<=250,'1–250 rows required')
     rows=[];seen=set()
     for r in raw:
-        t=str(r['ticker']).strip().upper()
+        t=str(r.get('ticker') or '').strip().upper()
         require(t not in seen and re.fullmatch('[A-Z][A-Z0-9.-]{0,10}',t),'Invalid or duplicate ticker')
         seen.add(t)
         watch=str(r.get('watch',0)).lower() in ('1','true','yes')
@@ -91,7 +91,7 @@ def history(window=4,records=None):
             bias=statistics.mean(observed[-window:]) if observed else 0
             forecast=g*(1+bias)
             signed=(a-g)/g
-            points.append(dict(p,bias=round(signed*100,3),widthPct=round(200*h/g,3),hit=abs(a-g)<=h,
+            points.append(dict(p,bias=round(signed*100,3),widthPct=round(200*h/g,3),hit=abs(a-g)<=h if h else None,
                                m1=round(forecast,3),m0error=abs(g-a),m1error=round(abs(forecast-a),4)))
             past.append((p['reported'],signed))
         out[t]=points

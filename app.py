@@ -7,7 +7,8 @@ from fastapi import FastAPI,Request,HTTPException
 from fastapi.responses import FileResponse,JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from contextlib import asynccontextmanager
-from engine.desk import *
+from engine.desk import answer
+from engine.harness import Desk,default,require,ROOT,read_book
 
 desk=Desk(Path(os.environ.get('EL_HOME',ROOT/'.runtime')))
 pool=ThreadPoolExecutor(3)
@@ -42,7 +43,7 @@ async def local(request:Request,call_next):
         origin=request.headers.get('origin','')
         if request.headers.get('x-lens')!='desk' or (origin and origin!='http://'+request.headers.get('host','')):
             return JSONResponse({'detail':'Local dashboard only'},403)
-        if int(request.headers.get('content-length','0'))>2_000_000:return JSONResponse({'detail':'Upload exceeds 2 MB'},413)
+        if not request.headers.get('content-length','').isdigit() or int(request.headers.get('content-length','0'))>2_000_000:return JSONResponse({'detail':'Upload exceeds 2 MB'},413)
     response=await call_next(request)
     response.headers['Cache-Control']='no-store'
     response.headers['X-Frame-Options']='DENY'
@@ -80,7 +81,9 @@ def action(verb:str,x:dict):
     except (ValueError,KeyError,TypeError,StopIteration) as e:raise HTTPException(422,str(e))
 @app.post('/upload/{kind}')
 async def upload(kind:str,request:Request):
-    try:return read_book(await request.body(),kind=='xlsx')
+    try:
+        require(kind in ('xlsx','csv'),'Expected csv or xlsx')
+        return read_book(await request.body(),kind=='xlsx')
     except Exception as e:raise HTTPException(422,'Check columns: ticker,weight,shock,watch,thesis. '+str(e)[:90])
 if __name__=='__main__':
     import uvicorn

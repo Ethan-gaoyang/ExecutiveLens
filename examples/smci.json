@@ -1,0 +1,32 @@
+[
+  {
+    "published":"2024-08-28",
+    "ticker":"SMCI",
+    "kind":"controls",
+    "title":"10-K delay expected",
+    "text":"The issuer says it needs more time to assess financial reporting controls. The notice alone does not resolve whether controls failed.",
+    "source":"https://ir.supermicro.com/news/news-details/2024/Super-Micro-Computer-Inc.-to-Delay-Form-10-K-Filing-for-Fiscal-Year-2024/default.aspx",
+    "check":"Request a filing timetable, read the delay explanation and monitor the audit committee. A timing issue could still clear.",
+    "locator":"Issuer press release, opening paragraphs"
+  },
+  {
+    "published":"2024-10-30",
+    "ticker":"SMCI",
+    "kind":"controls",
+    "title":"Auditor resignation disclosed",
+    "text":"The 8-K disclosed EY’s October 24 resignation. SMCI disagreed with the decision and said the committee’s review remained open.",
+    "source":"https://www.sec.gov/Archives/edgar/data/1375365/000137536524000036/smci-20241024.htm",
+    "check":"Follow the replacement auditor, any restatement and the committee’s conclusion. The parties’ disagreement is material.",
+    "locator":"Form 8-K, Item 4.01"
+  },
+  {
+    "published":"2025-02-25",
+    "ticker":"SMCI",
+    "kind":"controls",
+    "title":"Annual report available",
+    "text":"The annual report records the special committee’s challenge to EY’s conclusions and separately discusses material weaknesses. Keep both facts.",
+    "source":"https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm",
+    "check":"Review remediation and subsequent controls testing before closing the watch.",
+    "locator":"FY2024 Form 10-K, Explanatory Note and Item 9A"
+  }
+]

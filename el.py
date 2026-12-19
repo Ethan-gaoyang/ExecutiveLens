@@ -1,6 +1,7 @@
-import argparse,json
+import argparse,json,os
 from pathlib import Path
-from engine.desk import *
+from engine.desk import answer
+from engine.harness import Desk,ROOT,read_book
 p=argparse.ArgumentParser(description='ExecutiveLens local workbench')
 p.add_argument('operation',choices=['init','research','monitor','guidance','stress','review','evo','ask','resume','state','brief','demo'])
 p.add_argument('value',nargs='?',default='')
@@ -8,15 +9,18 @@ p.add_argument('--codex',action='store_true')
 p.add_argument('--full',action='store_true')
 p.add_argument('--pause-after',type=int)
 a=p.parse_args()
-d=Desk();op=a.operation;x=a.value
+d=Desk(Path(os.environ.get('EL_HOME',ROOT/'.runtime')));op=a.operation;x=a.value
 if op=='init':
     if x:
         rows=read_book(Path(x).read_bytes(),x.lower().endswith('xlsx'))
         b=d.summary()['portfolio'];b['rows']=rows;d.set_book(b)
     r=d.summary()['portfolio']
 elif op=='research':
-    if x.isalpha() and x not in ('policy','update'):
-        x=next(e['id'] for e in d.summary()['feed'] if e['ticker']==x.upper())
+    if x and x not in ('policy','update'):
+        feed=d.summary()['feed']
+        if not any(e['id']==x for e in feed):
+            x=next((e['id'] for e in feed if e['ticker']==x.upper() and e['status']=='index'),None)
+            if not x:p.error('No matching source. Add the ticker and refresh the feed first.')
     r=d.start(x or 'policy','codex' if a.codex else 'rules',a.full,a.pause_after)
 elif op=='demo':
     r=[d.start('policy','recorded',True),d.start('policy',full=True),d.start('update')]

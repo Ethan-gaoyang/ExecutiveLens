@@ -3,7 +3,7 @@ import os,sqlite3,hashlib,contextlib,time,uuid,datetime as dt,json,concurrent.fu
 from .finance import ROOT,require,read_book,stress,bridge,event_study,history,evaluate
 from .agents import ROLES,act,route
 from . import feed
-from .signals import enrich,intake
+from .signals import enrich,intake,replay
 
 def dump(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,allow_nan=False)
 def digest(x):return hashlib.sha256(dump(x).encode()).hexdigest()[:20]
@@ -12,7 +12,8 @@ def load(f):return json.loads((ROOT/f).read_text())
 def default():
     return dict(rows=read_book((ROOT/'examples/book.csv').read_bytes()),nav=1e9,budget=100)
 def snapshot():
-    return digest({p.name:p.read_text() for p in sorted((ROOT/'engine').glob('*.py'))}|{'roles':ROLES})
+    paths=[*(ROOT/'engine').glob('*.py'),ROOT/'engine/roles.json',ROOT/'examples/guidance.json',ROOT/'examples/smci.json']
+    return digest({p.name:p.read_text() for p in paths})
 def fact(event,claim='observation'):
     require(event.get('source') and event.get('text') and event.get('id'),'Source missing')
     require(dt.date.fromisoformat(event['published'])<=dt.date.fromisoformat(event['asof']),'Future evidence')
@@ -142,6 +143,7 @@ class Desk:
         require(not e.get('sensitive') or mode=='rules','Private material stays local')
         with self.db() as c:
             b=book(c);n=stress(b)
+            require(key in ('policy','update') or e['ticker'] in [x['ticker'] for x in b['rows']],'Issuer outside mandate')
             if 'mid'in e:n['forecast']=bridge(e['mid'],e['adjustments'])
             if 'returns'in e:n['car']=event_study(e['returns'])
             kind='full' if full else e['kind']
@@ -149,7 +151,7 @@ class Desk:
             rid=digest(base)
             if c.execute('select 1 from runs where id=?',(rid,)).fetchone():return self.read(c,rid)
             run=dict(**base,id=rid,created=now(),rev=0,stage='ready',numbers=n,roles=route(kind),results={},
-                     calls=0,spent=0,round=1,attempt={},limit=limit if limit is not None else (40 if full else 12))
+                     calls=0,spent=0,round=1,attempt={},limit=limit if limit is not None else (40 if kind=='full' else 12))
             if key=='update':
                 runs=[json.loads(t[0]) for t in c.execute('select body from runs order by rowid desc')]
                 run['parent']=next((z['id'] for z in runs if z['key']=='policy' and z['mode']==mode and z['portfolio']==b),None)
@@ -195,6 +197,7 @@ class Desk:
             require(r['stage']!='running' or time.time()>r.get('lease',0),'Worker lease active')
             require(snapshot()==r['code'] and self.packet(c,r['key'])==r['event'],'Source or package changed')
             require(digest(book(c))==digest(r['portfolio']),'Mandate changed, fork a new case')
+            require(r['id']==digest({k:r[k] for k in ('key','mode','kind','event','portfolio','release','code')}),'Input checkpoint mismatch')
             if r.get('saved'):require(digest(r['results'])==r['saved'],'Checkpoint mismatch')
             r.update(token=token,lease=time.time()+180,stage='running')
             self.write(c,r,'lease',{'done':list(r['results'])})
@@ -236,14 +239,20 @@ class Desk:
             except Exception as exc:
                 r.update(stage='blocked',problem=type(exc).__name__+' · retry when service is available')
                 r['spent']+=time.monotonic()-started
-                with self.db() as c:self.write(c,r,'blocked',role)
+                with self.db() as c:
+                    current=self.read(c,rid)
+                    if current['rev']!=r['rev']:return current
+                    self.write(c,r,'blocked',role)
                 return r
             r['spent']+=time.monotonic()-started
             r['results'][role]=o
             r.pop('problem',None)
             r['saved']=digest(r['results'])
             if pause_after==len(r['results']):r['stage']='paused'
-            with self.db() as c:self.write(c,r,'checkpoint',[role,o['decision'],r['saved']])
+            with self.db() as c:
+                current=self.read(c,rid)
+                if current['rev']!=r['rev']:return current
+                self.write(c,r,'checkpoint',[role,o['decision'],r['saved']])
             if r['stage']=='paused':return r
 
     def summary(self):
@@ -259,16 +268,16 @@ class Desk:
                 r.pop('token',None)
             notes=[dict(time=t,body=m) for t,m in c.execute('select ts,body from notes order by rowid desc limit 40')]
             logs=[dict(ts=t,id=i,action=a) for t,i,a in c.execute('select ts,rid,action from trace order by id desc limit 60')]
-            change=get(c,'candidate')
+            change=get(c,'candidate');can_rollback=bool(get(c,'rollback'))
         weights={p['ticker']:p['weight'] for p in n['rows']}
         sources=sum(abs(weights[t]) for t,v in statuses.items() if v and v['last'] and not v['error'] and
                     time.time()-dt.datetime.fromisoformat(v['last']).timestamp()<7200)
         direct=sorted([p for p in n['rows'] if p['bp'] is not None],key=lambda p:p['bp'])
         headline=', '.join(f"{p['ticker']} {p['bp']:+g} bp" for p in direct if p['bp']<0) or 'No adverse input'
         report=f"Scenario {n['bp']:+g} bp · covered gross {n['coverage']:.1f}% · {headline}."
-        return dict(portfolio=n,feed=events,health=statuses,runs=runs,notes=notes,trace=logs,
+        return dict(replay=[replay(day) for day in ('2024-08-28','2024-10-30','2025-02-25')],portfolio=n,feed=events,health=statuses,runs=runs,notes=notes,trace=logs,
                     coverage=round(sources/n['gross']*100,1),guidance=history(w),metrics=evaluate(w),
-                    brief=report,candidate=change,version=snapshot(),recording={k:load('evidence/codex/'+k+'.json') for k in ROLES})
+                    brief=report,canRollback=can_rollback,candidate=change,version=snapshot(),recording={k:load('evidence/codex/'+k+'.json') for k in ROLES})
     def brief(self,weekly=False):
         s=self.summary();d=dt.datetime.now(dt.timezone.utc)
         k=d.strftime('week %G-%V' if weekly else 'morning %F')
@@ -290,10 +299,12 @@ class Desk:
                 require(old and old['stage']=='pending','No eligible candidate')
                 candidate=old['next']['window']
                 require(old['candidate']==digest([snapshot(),load('examples/guidance.json'),candidate]),'Invalidated candidate')
-                put(c,'release',candidate);old['stage']='adopted'
+                put(c,'release',candidate);put(c,'rollback',old);old['stage']='adopted'
             elif action=='rollback':
                 permission(actor,'release')
-                require(old and old['stage']=='adopted','No adopted candidate')
+                old=get(c,'rollback')
+                require(old and old['next']['window']==w,'No adopted candidate')
+                put(c,'rollback',None)
                 put(c,'release',old['prior']['window']);old['stage']='rolled back'
             else:raise ValueError('Unknown action')
             put(c,'candidate',old)

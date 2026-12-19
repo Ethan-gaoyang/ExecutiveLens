@@ -36,3 +36,16 @@ def intake(x,tickers,day):
     require(15<=len(text)<=1800,'Enter 15–1800 characters including document location')
     return dict(ticker=t,source=source,kind=x['kind'],title='Analyst note · '+x['kind'],published=x['published'],
                 accepted=x['published']+'T00:00:00.000Z',received=day,status='unverified',sensitive=True,text=text)
+
+def replay(day):
+    """Curated chronology. Filter on publication date before producing the research view."""
+    import json
+    from .finance import ROOT
+    dt.date.fromisoformat(day)
+    records=json.loads((ROOT/'examples/smci.json').read_text())
+    visible=[enrich(e) for e in records if e['published']<=day]
+    days=None
+    if len(visible)>=2:
+        first,second=[dt.date.fromisoformat(v['published']) for v in visible[:2]]
+        days=(second-first).days
+    return dict(cutoff=day,events=visible,days=days)

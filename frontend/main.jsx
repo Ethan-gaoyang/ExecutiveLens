@@ -48,16 +48,24 @@ function Entry({e,review,s,company}){
  <div className="actions">{link(e.source,'Original source')}<button className="text" onClick={()=>company(e.ticker)}>Company</button>
  {!sample&&<><button onClick={()=>review({key:e.id})}>Route review</button>{s.codex&&!e.sensitive&&<button onClick={()=>review({key:e.id,mode:'codex'})}>Use Codex quota</button>}</>}</div></details>
 }
+function Replay({s}){
+ const [step,M]=state(0),frame=s.replay[step],e=frame.events.at(-1)
+ return <Panel title="What could we know then?" action={<Stamp>SMCI · Historical replay</Stamp>}>
+ <div className="actions">{s.replay.map((f,i)=><button className={step===i?'':'text'} key={i} onClick={()=>M(i)}>{f.cutoff}</button>)}</div>
+ <div className="three"><div><small>Public record</small><h4>{e.title}</h4><p>{e.text}</p>{link(e.source,e.locator)}</div>
+ <div><small>Next check · {e.priority}</small><p>{e.check}</p></div>
+ <div><small>What this tests</small><p>{frame.days?frame.days+' calendar days separated the delay notice and public resignation disclosure. One selected example cannot establish predictive accuracy.':'A controls warning triggers research. There is no verified loss estimate or conclusion about intent.'}</p><div className="foot">Curated sources · publication dates · no live prediction</div></div></div></Panel>
+}
 function Feed(a){
  const {s,post}=a,[filter,F]=state('All issuers'),[kind,K]=state('All signals')
  let entries=s.feed.filter(e=>(filter==='All issuers'||filter===e.ticker)&&(kind==='All signals'||kind===e.channel))
- return <div className="grid"><Panel title={'Source register · '+entries.length}>
+ return <><Replay s={s}/><div className="grid"><Panel title={'Source register · '+entries.length}>
  <div className="actions"><Options items={['All issuers',...Object.keys(s.health)]} value={filter} set={F}/><Options items={['All signals',...new Set(s.feed.map(e=>e.channel))]} value={kind} set={K}/></div>
  <p>SEC index items flag questions to investigate. Analyst notes stay unverified. Expand for source and next check.</p>
  {entries.map(e=><Entry {...a} key={e.id} e={e}/>)}</Panel>
  <div><Panel title="SEC freshness"><p>Successful checks within 2h cover {num(s.coverage)}% of gross. Seed records do not count.</p>
  {Object.entries(s.health).map(([k,v])=><div className="line" key={k}><b>{k}</b><time>{clock(v?.last)}</time>{v?.error&&<span className="down">{v.error}</span>}</div>)}</Panel>
- <Panel title="Local inbox">{!sample&&<div className="actions">{['Morning','Weekly'].map((x,i)=><button key={x} onClick={()=>post('brief',{weekly:!!i})}>{x} brief</button>)}</div>}{s.notes.map((n,i)=><p key={i}><time>{clock(n.time)}</time><br/>{n.body}</p>)}</Panel></div></div>
+ <Panel title="Local inbox">{!sample&&<div className="actions">{['Morning','Weekly'].map((x,i)=><button key={x} onClick={()=>post('brief',{weekly:!!i})}>{x} brief</button>)}</div>}{s.notes.map((n,i)=><p key={i}><time>{clock(n.time)}</time><br/>{n.body}</p>)}</Panel></div></div></>
 }
 function Guidance({s}){
  const [t,T]=state('NVDA'),rows=s.guidance[t],h=s.metrics.holdout
@@ -109,7 +117,7 @@ function Ops({s,post,review,id,I}){
  {s.errors?.map((e,i)=><p className="down" key={i}>{e}</p>)}</Panel>
  <div className="grid"><div>{r?<Panel title={r.event.ticker+' · '+r.event.title} action={<Stamp hot={r.stage==='escalated'}>{r.stage}</Stamp>}>
  <small>{r.mode} · {r.event.status} · {r.kind}</small><p>{r.event.text}</p>
- <div className="line"><b>{Object.keys(r.results).length} / {r.roles.length} verified outputs</b><span>Round {r.round} · {r.calls} calls</span></div>
+ <div className="line"><b>{Object.keys(r.results).length} / {r.roles.length} saved outputs</b><span>Round {r.round} · {r.calls} calls</span></div>
  {r.numbers.forecast&&<p>Scenario sales <b>{num(r.numbers.forecast)} USDm</b> · Portfolio stress {sign(r.numbers.bp)} bp</p>}
  {r.event.links?.map(([t,k,q])=><div className="line" key={t}><b>{t}</b>{k} · {q}</div>)}
  {r.stale&&<p className="down">Stale inputs. Start a fresh review.</p>}{r.problem&&<p className="down">{r.problem}</p>}
@@ -122,7 +130,7 @@ function Ops({s,post,review,id,I}){
  <div><Panel title="Recent runs">{s.runs.map(v=><button className={'run '+(r?.id===v.id?'sel':'')} key={v.id} onClick={()=>I(v.id)}>{v.event.ticker} · {v.key} / {v.mode} <b>{v.stage}</b><br/><time>{clock(v.created)} · {v.id.slice(0,7)}</time></button>)}</Panel>
  <Panel title="Method review"><p>Compare {s.metrics.window} quarters with the alternate window on the same observations. Both development and holdout MAPE must improve.</p>
  {c&&<p><b>{c.stage}</b> · {c.prior.window} → {c.next.window} quarters<br/>Holdout {c.prior.holdout.m1.mape}% → {c.next.holdout.m1.mape}%</p>}
- {!sample&&<div className="actions">{['evaluate',...c?.stage==='pending'?['adopt']:c?.stage==='adopted'?['rollback']:[]].map(cmd=><button key={cmd} onClick={()=>post('evo',{cmd})}>{cmd==='evaluate'?cmd:'Founder · '+cmd}</button>)}</div>}</Panel>
+ {!sample&&<div className="actions">{['evaluate',...(c?.stage==='pending'?['adopt']:[]),...(s.canRollback?['rollback']:[])].map(cmd=><button key={cmd} onClick={()=>post('evo',{cmd})}>{cmd==='evaluate'?cmd:'Founder · '+cmd}</button>)}</div>}</Panel>
  <Panel title="Audit trail">{s.trace.slice(0,16).map((x,i)=><div className="line" key={i}><time>{x.ts.slice(11,19)}</time><code>{x.id.slice(0,7)}</code><b>{x.action}</b></div>)}</Panel></div></div></>
 }
 async function request(url,body){

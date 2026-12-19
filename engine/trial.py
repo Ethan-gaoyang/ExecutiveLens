@@ -1,5 +1,7 @@
 """Run the eight specialists against the shareable policy fixture. Stores no account data."""
-from .agents import *
+import time,json
+from .agents import act,ROUTES
+from .finance import ROOT
 from .finance import stress,read_book,bridge
 import concurrent.futures
 from .harness import digest,snapshot

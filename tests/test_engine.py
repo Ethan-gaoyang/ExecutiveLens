@@ -198,4 +198,33 @@ os._exit(31 if len(r['results'])==3 else 2)"""
         self.assertEqual(event_study(rows),{'1':-3.0,'3':-5.0,'5':-4.5})
         with self.assertRaises(ValueError):event_study(rows[::-1])
 
+    def test_24_publication_cutoff(self):
+        from engine.signals import replay
+        self.assertEqual(replay('2024-08-27')['events'],[])
+        early=replay('2024-10-24')
+        self.assertIsNone(early['days'])
+        self.assertEqual([e['title'] for e in early['events']],['10-K delay expected'])
+        later=replay('2024-10-30')
+        self.assertEqual((len(later['events']),later['days']),(2,63))
+
+    def test_25_late_worker_result_after_cancel(self):
+        def cancel(role,e,n,prior,*args):
+            run=self.d.summary()['runs'][0]
+            self.d.command(run['id'],'cancel')
+            return offline(role,e,n,prior)
+        with patch('engine.harness.act',side_effect=cancel):
+            r=self.d.start()
+        self.assertEqual((r['stage'],r['results']),('cancelled',{}))
+
+    def test_26_pending_performance_does_not_erase_rollback(self):
+        with self.d.db() as c:put(c,'release',8)
+        self.d.evo();self.d.evo('adopt');self.d.evo()
+        self.d.evo('rollback')
+        self.assertEqual(self.d.summary()['metrics']['window'],8)
+
+    def test_27_unrendered_point_estimates(self):
+        raw=load('examples/guidance.json')
+        raw['NVDA'][0]['width']=0
+        self.assertIsNone(history(4,raw)['NVDA'][0]['hit'])
+
 if __name__=='__main__':unittest.main()
