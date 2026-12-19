@@ -1,0 +1,168 @@
+{
+  "fixture": "Separate sandbox seeded with an 8-quarter incumbent. Simulated founder click.",
+  "actions": [
+    {
+      "prior": {
+        "window": 8,
+        "development": {
+          "n": 18,
+          "m0": {
+            "mae": 1130.72,
+            "mape": 4.6512
+          },
+          "m1": {
+            "mae": 733.66,
+            "mape": 3.1206
+          }
+        },
+        "holdout": {
+          "n": 8,
+          "m0": {
+            "mae": 2705.38,
+            "mape": 4.7362
+          },
+          "m1": {
+            "mae": 694.13,
+            "mape": 1.5112
+          }
+        }
+      },
+      "next": {
+        "window": 4,
+        "development": {
+          "n": 18,
+          "m0": {
+            "mae": 1130.72,
+            "mape": 4.6512
+          },
+          "m1": {
+            "mae": 578.87,
+            "mape": 2.3677
+          }
+        },
+        "holdout": {
+          "n": 8,
+          "m0": {
+            "mae": 2705.38,
+            "mape": 4.7362
+          },
+          "m1": {
+            "mae": 604.72,
+            "mape": 1.4862
+          }
+        }
+      },
+      "stage": "pending",
+      "candidate": "25b60ec26bb5e8ef5268"
+    },
+    {
+      "candidate": "25b60ec26bb5e8ef5268",
+      "next": {
+        "development": {
+          "m0": {
+            "mae": 1130.72,
+            "mape": 4.6512
+          },
+          "m1": {
+            "mae": 578.87,
+            "mape": 2.3677
+          },
+          "n": 18
+        },
+        "holdout": {
+          "m0": {
+            "mae": 2705.38,
+            "mape": 4.7362
+          },
+          "m1": {
+            "mae": 604.72,
+            "mape": 1.4862
+          },
+          "n": 8
+        },
+        "window": 4
+      },
+      "prior": {
+        "development": {
+          "m0": {
+            "mae": 1130.72,
+            "mape": 4.6512
+          },
+          "m1": {
+            "mae": 733.66,
+            "mape": 3.1206
+          },
+          "n": 18
+        },
+        "holdout": {
+          "m0": {
+            "mae": 2705.38,
+            "mape": 4.7362
+          },
+          "m1": {
+            "mae": 694.13,
+            "mape": 1.5112
+          },
+          "n": 8
+        },
+        "window": 8
+      },
+      "stage": "adopted"
+    },
+    {
+      "candidate": "25b60ec26bb5e8ef5268",
+      "next": {
+        "development": {
+          "m0": {
+            "mae": 1130.72,
+            "mape": 4.6512
+          },
+          "m1": {
+            "mae": 578.87,
+            "mape": 2.3677
+          },
+          "n": 18
+        },
+        "holdout": {
+          "m0": {
+            "mae": 2705.38,
+            "mape": 4.7362
+          },
+          "m1": {
+            "mae": 604.72,
+            "mape": 1.4862
+          },
+          "n": 8
+        },
+        "window": 4
+      },
+      "prior": {
+        "development": {
+          "m0": {
+            "mae": 1130.72,
+            "mape": 4.6512
+          },
+          "m1": {
+            "mae": 733.66,
+            "mape": 3.1206
+          },
+          "n": 18
+        },
+        "holdout": {
+          "m0": {
+            "mae": 2705.38,
+            "mape": 4.7362
+          },
+          "m1": {
+            "mae": 694.13,
+            "mape": 1.5112
+          },
+          "n": 8
+        },
+        "window": 8
+      },
+      "stage": "rolled back"
+    }
+  ],
+  "final_window": 8
+}

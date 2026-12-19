@@ -1,0 +1,511 @@
+{
+  "engine": "f369e0d4ec5aa33a9bed",
+  "utc": "2026-12-19T19:12:44+00:00",
+  "data": "synthetic exercise. Real child exit. Simulated +181 seconds. No model calls during replay.",
+  "child_exit": 42,
+  "interrupted": {
+    "id": "7edb4c0342fa3320f6f1",
+    "key": "policy",
+    "mode": "rules",
+    "stage": "running",
+    "round": 1,
+    "roles": [
+      "director",
+      "guidance",
+      "governance",
+      "organization",
+      "external",
+      "cross",
+      "impact",
+      "reviewer"
+    ],
+    "saved": "6177a4b1bd8d76a92e4a",
+    "attempt": {
+      "1director": 1,
+      "1governance": 1,
+      "1guidance": 1,
+      "1organization": 1
+    },
+    "sales_USDm": 9700.0,
+    "bp": -182.0,
+    "saved_count": 3
+  },
+  "premature_retry": "Worker lease active",
+  "recovered": {
+    "id": "7edb4c0342fa3320f6f1",
+    "key": "policy",
+    "mode": "rules",
+    "stage": "review",
+    "round": 1,
+    "roles": [
+      "director",
+      "guidance",
+      "governance",
+      "organization",
+      "external",
+      "cross",
+      "impact",
+      "reviewer"
+    ],
+    "saved": "d1759d33adb83a65a0d1",
+    "manifest": "fcb3c0036c7dc8949e9e",
+    "attempt": {
+      "1cross": 1,
+      "1director": 1,
+      "1external": 1,
+      "1governance": 1,
+      "1guidance": 1,
+      "1impact": 1,
+      "1organization": 2,
+      "1reviewer": 1
+    },
+    "issues": [],
+    "sales_USDm": 9700.0,
+    "bp": -182.0,
+    "saved_count": 8
+  },
+  "unchanged_outputs": [
+    "director",
+    "governance",
+    "guidance"
+  ],
+  "dispatches": 9,
+  "PM_simulation": {
+    "id": "7edb4c0342fa3320f6f1",
+    "key": "policy",
+    "mode": "rules",
+    "stage": "approved",
+    "round": 1,
+    "roles": [
+      "director",
+      "guidance",
+      "governance",
+      "organization",
+      "external",
+      "cross",
+      "impact",
+      "reviewer"
+    ],
+    "saved": "d1759d33adb83a65a0d1",
+    "manifest": "fcb3c0036c7dc8949e9e",
+    "attempt": {
+      "1cross": 1,
+      "1director": 1,
+      "1external": 1,
+      "1governance": 1,
+      "1guidance": 1,
+      "1impact": 1,
+      "1organization": 2,
+      "1reviewer": 1
+    },
+    "issues": [],
+    "approved_by": "pm",
+    "sales_USDm": 9700.0,
+    "bp": -182.0,
+    "saved_count": 8
+  },
+  "new_evidence": {
+    "id": "c57390d24825691795a7",
+    "parent": "7edb4c0342fa3320f6f1",
+    "key": "update",
+    "mode": "rules",
+    "stage": "review",
+    "round": 1,
+    "roles": [
+      "director",
+      "guidance",
+      "cross",
+      "impact",
+      "reviewer"
+    ],
+    "saved": "076592b777beb3dbb3c8",
+    "manifest": "28d54efa0d695916b4e4",
+    "attempt": {
+      "1cross": 1,
+      "1director": 1,
+      "1guidance": 1,
+      "1impact": 1,
+      "1reviewer": 1
+    },
+    "issues": [],
+    "sales_USDm": 9765.0,
+    "bp": -182.0,
+    "saved_count": 5
+  },
+  "recorded_model_case": {
+    "id": "1b0c79e42ae5cfbecff5",
+    "key": "policy",
+    "mode": "recorded",
+    "stage": "escalated",
+    "round": 1,
+    "roles": [
+      "director",
+      "guidance",
+      "governance",
+      "organization",
+      "external",
+      "cross",
+      "impact",
+      "reviewer"
+    ],
+    "saved": "157e07789b1266d68de3",
+    "manifest": "0eaf2abd90b50a2a10fb",
+    "attempt": {
+      "1cross": 1,
+      "1director": 1,
+      "1external": 1,
+      "1governance": 1,
+      "1guidance": 1,
+      "1impact": 1,
+      "1organization": 1,
+      "1reviewer": 1
+    },
+    "issues": [
+      "cross",
+      "governance"
+    ],
+    "sales_USDm": 9700.0,
+    "bp": -182.0,
+    "saved_count": 8
+  },
+  "notifications": [
+    {
+      "time": "2026-12-19T19:12:44+00:00",
+      "body": "NVDA · New orders recover part of export loss · simulation"
+    },
+    {
+      "time": "2026-12-19T19:12:44+00:00",
+      "body": "Approved simulation · LAB-01"
+    },
+    {
+      "time": "2026-12-19T19:12:44+00:00",
+      "body": "NVDA · Export scope extended · downstream review · simulation"
+    }
+  ],
+  "variant_comparison": {
+    "prior": {
+      "window": 4,
+      "development": {
+        "n": 18,
+        "m0": {
+          "mae": 1130.72,
+          "mape": 4.6512
+        },
+        "m1": {
+          "mae": 578.87,
+          "mape": 2.3677
+        }
+      },
+      "holdout": {
+        "n": 8,
+        "m0": {
+          "mae": 2705.38,
+          "mape": 4.7362
+        },
+        "m1": {
+          "mae": 604.72,
+          "mape": 1.4862
+        }
+      }
+    },
+    "next": {
+      "window": 8,
+      "development": {
+        "n": 18,
+        "m0": {
+          "mae": 1130.72,
+          "mape": 4.6512
+        },
+        "m1": {
+          "mae": 733.66,
+          "mape": 3.1206
+        }
+      },
+      "holdout": {
+        "n": 8,
+        "m0": {
+          "mae": 2705.38,
+          "mape": 4.7362
+        },
+        "m1": {
+          "mae": 694.13,
+          "mape": 1.5112
+        }
+      }
+    },
+    "stage": "retain",
+    "candidate": "0dea40ed40450a1e24e1"
+  },
+  "trace_oldest_first": [
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "start"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "lease"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "lease"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "delivery"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "7edb4c0342fa3320f6f1",
+      "action": "approve"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "c57390d24825691795a7",
+      "action": "start"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "c57390d24825691795a7",
+      "action": "lease"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "c57390d24825691795a7",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "c57390d24825691795a7",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "c57390d24825691795a7",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "c57390d24825691795a7",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "c57390d24825691795a7",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "c57390d24825691795a7",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "c57390d24825691795a7",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "c57390d24825691795a7",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "c57390d24825691795a7",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "c57390d24825691795a7",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "c57390d24825691795a7",
+      "action": "delivery"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "start"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "lease"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "dispatch"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "checkpoint"
+    },
+    {
+      "ts": "2026-12-19T19:12:44+00:00",
+      "id": "1b0c79e42ae5cfbecff5",
+      "action": "delivery"
+    }
+  ]
+}

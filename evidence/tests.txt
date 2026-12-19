@@ -1,0 +1,33 @@
+test_01_unregistered_source (tests.test_engine.Controls.test_01_unregistered_source) ... ok
+test_02_exclude_future (tests.test_engine.Controls.test_02_exclude_future) ... ok
+test_03_units (tests.test_engine.Controls.test_03_units) ... ok
+test_04_same_origin_ten_repeats (tests.test_engine.Controls.test_04_same_origin_ten_repeats) ... ok
+test_05_no_conviction_from_investigation (tests.test_engine.Controls.test_05_no_conviction_from_investigation) ... ok
+test_06_exclude_already_included (tests.test_engine.Controls.test_06_exclude_already_included) ... ok
+test_07_three_rounds_unresolved_stub (tests.test_engine.Controls.test_07_three_rounds_unresolved_stub) ... ok
+test_08_process_loss_after_checkpoint (tests.test_engine.Controls.test_08_process_loss_after_checkpoint) ... ok
+test_09_linked_update_rechecks_guidance (tests.test_engine.Controls.test_09_linked_update_rechecks_guidance) ... ok
+test_10_permission_log (tests.test_engine.Controls.test_10_permission_log) ... ok
+test_11_budget_stop (tests.test_engine.Controls.test_11_budget_stop) ... ok
+test_12_no_regression_and_rollback (tests.test_engine.Controls.test_12_no_regression_and_rollback) ... ok
+test_13_unavailable_feed_and_missing_shock (tests.test_engine.Controls.test_13_unavailable_feed_and_missing_shock) ... ok
+test_14_short_squeeze_is_loss (tests.test_engine.Controls.test_14_short_squeeze_is_loss) ... ok
+test_15_unverified_intake_stays_local (tests.test_engine.Controls.test_15_unverified_intake_stays_local) ... ok
+test_16_tamper_approval_and_checkpoint (tests.test_engine.Controls.test_16_tamper_approval_and_checkpoint) ... ok
+test_17_provider_failure_and_resume (tests.test_engine.Controls.test_17_provider_failure_and_resume) ... ok
+test_18_live_lease_and_terminal_cancel (tests.test_engine.Controls.test_18_live_lease_and_terminal_cancel) ... ok
+test_19_recorded_dissent (tests.test_engine.Controls.test_19_recorded_dissent) ... ok
+test_20_xlsx_roundtrip_and_duplicate (tests.test_engine.Controls.test_20_xlsx_roundtrip_and_duplicate) ... ok
+test_21_point_in_time (tests.test_engine.Controls.test_21_point_in_time) ... ok
+test_22_cross_entry_queries_and_brief (tests.test_engine.Controls.test_22_cross_entry_queries_and_brief) ... ok
+test_23_daily_excess_returns (tests.test_engine.Controls.test_23_daily_excess_returns) ... ok
+test_24_publication_cutoff (tests.test_engine.Controls.test_24_publication_cutoff) ... ok
+test_25_late_worker_result_after_cancel (tests.test_engine.Controls.test_25_late_worker_result_after_cancel) ... ok
+test_26_pending_performance_does_not_erase_rollback (tests.test_engine.Controls.test_26_pending_performance_does_not_erase_rollback) ... ok
+test_27_unrendered_point_estimates (tests.test_engine.Controls.test_27_unrendered_point_estimates) ... ok
+test_28_close_reopen_and_late_filing (tests.test_engine.Controls.test_28_close_reopen_and_late_filing) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.382s
+
+OK

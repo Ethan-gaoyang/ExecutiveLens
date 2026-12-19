@@ -314,7 +314,7 @@ os._exit(31 if len(r['results'])==3 else 2)"""
         self.assertIsNone(history(4, raw)["NVDA"][0]["hit"])
 
     def test_28_close_reopen_and_late_filing(self):
-        from engine.signals import triage, enrich
+        from engine.signals import enrich, triage
 
         events = [
             dict(

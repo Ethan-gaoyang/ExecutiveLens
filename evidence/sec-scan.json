@@ -1,0 +1,64 @@
+{
+  "scope": "One on-demand SEC submissions check from a new local demo. Only index metadata. Weights are fictional.",
+  "coverage_pct_gross": 100.0,
+  "checks": {
+    "NVDA": {
+      "attempt": "2026-12-19T19:12:33+00:00",
+      "error": null,
+      "last": "2026-12-19T19:12:33+00:00"
+    },
+    "AMD": {
+      "attempt": "2026-12-19T19:12:25+00:00",
+      "error": null,
+      "last": "2026-12-19T19:12:25+00:00"
+    },
+    "INTC": {
+      "attempt": "2026-12-19T19:12:28+00:00",
+      "error": null,
+      "last": "2026-12-19T19:12:28+00:00"
+    },
+    "MU": {
+      "attempt": "2026-12-19T19:12:31+00:00",
+      "error": null,
+      "last": "2026-12-19T19:12:31+00:00"
+    },
+    "AVGO": {
+      "attempt": "2026-12-19T19:12:26+00:00",
+      "error": null,
+      "last": "2026-12-19T19:12:26+00:00"
+    },
+    "QCOM": {
+      "attempt": "2026-12-19T19:12:34+00:00",
+      "error": null,
+      "last": "2026-12-19T19:12:34+00:00"
+    },
+    "MRVL": {
+      "attempt": "2026-12-19T19:12:29+00:00",
+      "error": null,
+      "last": "2026-12-19T19:12:29+00:00"
+    },
+    "AAPL": {
+      "attempt": "2026-12-19T19:12:24+00:00",
+      "error": null,
+      "last": "2026-12-19T19:12:24+00:00"
+    },
+    "MSFT": {
+      "attempt": "2026-12-19T19:12:30+00:00",
+      "error": null,
+      "last": "2026-12-19T19:12:30+00:00"
+    },
+    "GOOGL": {
+      "attempt": "2026-12-19T19:12:27+00:00",
+      "error": null,
+      "last": "2026-12-19T19:12:27+00:00"
+    },
+    "SMCI": {
+      "attempt": "2026-12-19T19:12:35+00:00",
+      "error": null,
+      "last": "2026-12-19T19:12:35+00:00"
+    }
+  },
+  "registry_size": 110,
+  "priority_queue_size": 15,
+  "new_runs": 0
+}
