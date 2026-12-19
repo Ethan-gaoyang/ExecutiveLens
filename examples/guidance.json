@@ -1,0 +1,380 @@
+{
+  "NVDA": [
+    {
+      "issued": "2022-08-24",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2023",
+      "mid": 5900,
+      "width": 118.0,
+      "unit": "USDm",
+      "end": "2022-10-30",
+      "actual": 5931,
+      "reported": "2022-11-16",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2023"
+    },
+    {
+      "issued": "2022-11-16",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2023",
+      "mid": 6000,
+      "width": 120.0,
+      "unit": "USDm",
+      "end": "2023-01-29",
+      "actual": 6051,
+      "reported": "2023-02-22",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2023"
+    },
+    {
+      "issued": "2023-02-22",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2023",
+      "mid": 6500,
+      "width": 130.0,
+      "unit": "USDm",
+      "end": "2023-04-30",
+      "actual": 7192,
+      "reported": "2023-05-24",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2024"
+    },
+    {
+      "issued": "2023-05-24",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2024",
+      "mid": 11000,
+      "width": 220.0,
+      "unit": "USDm",
+      "end": "2023-07-30",
+      "actual": 13507,
+      "reported": "2023-08-23",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2024"
+    },
+    {
+      "issued": "2023-08-23",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2024",
+      "mid": 16000,
+      "width": 320.0,
+      "unit": "USDm",
+      "end": "2023-10-29",
+      "actual": 18120,
+      "reported": "2023-11-21",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2024"
+    },
+    {
+      "issued": "2023-11-21",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2024",
+      "mid": 20000,
+      "width": 400.0,
+      "unit": "USDm",
+      "end": "2024-01-28",
+      "actual": 22103,
+      "reported": "2024-02-21",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2024"
+    },
+    {
+      "issued": "2024-02-21",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2024",
+      "mid": 24000,
+      "width": 480.0,
+      "unit": "USDm",
+      "end": "2024-04-28",
+      "actual": 26044,
+      "reported": "2024-05-22",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025"
+    },
+    {
+      "issued": "2024-05-22",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025",
+      "mid": 28000,
+      "width": 560.0,
+      "unit": "USDm",
+      "end": "2024-07-28",
+      "actual": 30040,
+      "reported": "2024-08-28",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025"
+    },
+    {
+      "issued": "2024-08-28",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025",
+      "mid": 32500,
+      "width": 650.0,
+      "unit": "USDm",
+      "end": "2024-10-27",
+      "actual": 35082,
+      "reported": "2024-11-20",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2025"
+    },
+    {
+      "issued": "2024-11-20",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2025",
+      "mid": 37500,
+      "width": 750.0,
+      "unit": "USDm",
+      "end": "2025-01-26",
+      "actual": 39331,
+      "reported": "2025-02-26",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025"
+    },
+    {
+      "issued": "2025-02-26",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025",
+      "mid": 43000,
+      "width": 860.0,
+      "unit": "USDm",
+      "end": "2025-04-27",
+      "actual": 44062,
+      "reported": "2025-05-28",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026"
+    },
+    {
+      "issued": "2025-05-28",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026",
+      "mid": 45000,
+      "width": 900.0,
+      "unit": "USDm",
+      "end": "2025-07-27",
+      "actual": 46743,
+      "reported": "2025-08-27",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026"
+    },
+    {
+      "issued": "2025-08-27",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026",
+      "mid": 54000,
+      "width": 1080.0,
+      "unit": "USDm",
+      "end": "2025-10-26",
+      "actual": 57006,
+      "reported": "2025-11-19",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026"
+    },
+    {
+      "issued": "2025-11-19",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026",
+      "mid": 65000,
+      "width": 1300.0,
+      "unit": "USDm",
+      "end": "2026-01-25",
+      "actual": 68127,
+      "reported": "2026-02-25",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026"
+    },
+    {
+      "issued": "2026-02-25",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
+      "mid": 78000,
+      "width": 1560.0,
+      "unit": "USDm",
+      "end": "2026-04-26",
+      "actual": 81615,
+      "reported": "2026-05-20",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2027"
+    },
+    {
+      "issued": "2026-05-20",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2027",
+      "mid": 91000,
+      "width": 1820.0,
+      "unit": "USDm",
+      "end": "2026-07-26",
+      "actual": 96221,
+      "reported": "2026-08-26",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027"
+    },
+    {
+      "issued": "2026-08-26",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027",
+      "mid": 108000,
+      "width": 2160.0,
+      "unit": "USDm",
+      "end": "2026-10-25",
+      "actual": 115844,
+      "reported": "2026-11-17",
+      "result": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+    }
+  ],
+  "AMD": [
+    {
+      "issued": "2022-08-02",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1084/amd-reports-second-quarter-2022-financial-results",
+      "mid": 6700,
+      "width": 200.0,
+      "unit": "USDm",
+      "end": "2022-09-24",
+      "actual": 5565,
+      "reported": "2022-11-01",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1098/amd-reports-third-quarter-2022-financial-results"
+    },
+    {
+      "issued": "2022-11-01",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1098/amd-reports-third-quarter-2022-financial-results",
+      "mid": 5500,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2022-12-31",
+      "actual": 5599,
+      "reported": "2023-01-31",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1115/amd-reports-fourth-quarter-and-full-year-2022-financial-results"
+    },
+    {
+      "issued": "2023-01-31",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1115/amd-reports-fourth-quarter-and-full-year-2022-financial-results",
+      "mid": 5300,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2023-04-01",
+      "actual": 5353,
+      "reported": "2023-05-02",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1128/amd-reports-first-quarter-2023-financial-results"
+    },
+    {
+      "issued": "2023-05-02",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1128/amd-reports-first-quarter-2023-financial-results",
+      "mid": 5300,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2023-07-01",
+      "actual": 5359,
+      "reported": "2023-08-01",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1146/amd-reports-second-quarter-2023-financial-results"
+    },
+    {
+      "issued": "2023-08-01",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1146/amd-reports-second-quarter-2023-financial-results",
+      "mid": 5700,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2023-09-30",
+      "actual": 5800,
+      "reported": "2023-10-31",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1163/amd-reports-third-quarter-2023-financial-results"
+    },
+    {
+      "issued": "2023-10-31",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1163/amd-reports-third-quarter-2023-financial-results",
+      "mid": 6100,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2023-12-30",
+      "actual": 6168,
+      "reported": "2024-01-30",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1180/amd-reports-fourth-quarter-and-full-year-2023-financial-results"
+    },
+    {
+      "issued": "2024-01-30",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1180/amd-reports-fourth-quarter-and-full-year-2023-financial-results",
+      "mid": 5400,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2024-03-30",
+      "actual": 5473,
+      "reported": "2024-04-30",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1192/amd-reports-first-quarter-2024-financial-results"
+    },
+    {
+      "issued": "2024-04-30",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1192/amd-reports-first-quarter-2024-financial-results",
+      "mid": 5700,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2024-06-29",
+      "actual": 5835,
+      "reported": "2024-07-30",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1209/amd-reports-second-quarter-2024-financial-results"
+    },
+    {
+      "issued": "2024-07-30",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1209/amd-reports-second-quarter-2024-financial-results",
+      "mid": 6700,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2024-09-28",
+      "actual": 6819,
+      "reported": "2024-10-29",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1224/amd-reports-third-quarter-2024-financial-results"
+    },
+    {
+      "issued": "2024-10-29",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1224/amd-reports-third-quarter-2024-financial-results",
+      "mid": 7500,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2024-12-28",
+      "actual": 7658,
+      "reported": "2025-02-04",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1236/amd-reports-fourth-quarter-and-full-year-2024-financial-results"
+    },
+    {
+      "issued": "2025-02-04",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1236/amd-reports-fourth-quarter-and-full-year-2024-financial-results",
+      "mid": 7100,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2025-03-29",
+      "actual": 7438,
+      "reported": "2025-05-06",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1247/amd-reports-first-quarter-2025-financial-results"
+    },
+    {
+      "issued": "2025-05-06",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1247/amd-reports-first-quarter-2025-financial-results",
+      "mid": 7400,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2025-06-28",
+      "actual": 7685,
+      "reported": "2025-08-05",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1257/amd-reports-second-quarter-2025-financial-results"
+    },
+    {
+      "issued": "2025-08-05",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1257/amd-reports-second-quarter-2025-financial-results",
+      "mid": 8700,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2025-09-27",
+      "actual": 9246,
+      "reported": "2025-11-04",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1265/amd-reports-third-quarter-2025-financial-results"
+    },
+    {
+      "issued": "2025-11-04",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1265/amd-reports-third-quarter-2025-financial-results",
+      "mid": 9600,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2025-12-27",
+      "actual": 10270,
+      "reported": "2026-02-03",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1276/amd-reports-fourth-quarter-and-full-year-2025-financial-results"
+    },
+    {
+      "issued": "2026-02-03",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1276/amd-reports-fourth-quarter-and-full-year-2025-financial-results",
+      "mid": 9800,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2026-03-28",
+      "actual": 10253,
+      "reported": "2026-05-05",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1284/amd-reports-first-quarter-2026-financial-results"
+    },
+    {
+      "issued": "2026-05-05",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1284/amd-reports-first-quarter-2026-financial-results",
+      "mid": 11200,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2026-06-27",
+      "actual": 11536,
+      "reported": "2026-08-04",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1295/amd-reports-second-quarter-2026-financial-results"
+    },
+    {
+      "issued": "2026-08-04",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1295/amd-reports-second-quarter-2026-financial-results",
+      "mid": 13000,
+      "width": 300.0,
+      "unit": "USDm",
+      "end": "2026-09-26",
+      "actual": 13377,
+      "reported": "2026-11-03",
+      "result": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results"
+    }
+  ]
+}
