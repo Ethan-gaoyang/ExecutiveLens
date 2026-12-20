@@ -8,14 +8,18 @@ def answer(s, q):
     t = next(
         (
             t
-            for t in list(s["guidance"]) + list(s["health"])
+            for t in list(s["cases"]) + list(s["health"])
             if re.search(r"(?<![A-Z])" + re.escape(t) + r"(?![A-Z])", text)
         ),
         None,
     )
     if any(k in text for k in ("GUID", "FORECAST", "营收", "指引", "预测", "CREDIB")):
         if t not in s["guidance"]:
-            return "Specify AMD or NVDA for verified historical guidance. Other names have no calibrated history."
+            other = s["cases"].get(t, {}).get("other")
+            if other:
+                results = ", ".join(row["label"]+" "+row["outcome"] for row in other["items"])
+                return f"{t} · {other['label']} · {results}. {other['note']} {other['result']}"
+            return "Specify a ticker from the ten historical research cases."
         rows = s["guidance"][t]
         p = rows[-1]
         return (

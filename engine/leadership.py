@@ -1,6 +1,7 @@
 """Dated research cases. Public observations and editable teaching priors stay separate."""
 import json
 from statistics import mean
+from datetime import date
 from .finance import ROOT, history, require
 
 
@@ -42,21 +43,58 @@ def score(inputs, guide):
                 multiplier=multiplier, risk=round(min(100,base*multiplier),2))
 
 
+def revenue_records():
+    # Keep the original two-issuer method comparison fixed. Broader case studies
+    # belong to the tracker only and must not leak into the holdout.
+    return read("guidance.json") | read("track-records.json")["records"]
+
+
+def commitments(item, cutoff):
+    if not item:
+        return None
+    require(all(item[k].startswith("https://") for k in ("source","result")),
+            "Missing commitment evidence")
+    for row in item["items"]:
+        require(item["issued"] < row["end"] <= item["reported"] <= cutoff,
+                "Commitment outside observation window")
+        require(row["value"] > 0 and row["lo"] > 0, "Invalid commitment")
+        if "hi" in row:
+            require(row["hi"] > row["lo"], "Invalid segment range")
+            row["outcome"] = ("Below" if row["value"] < row["lo"] else
+                              "Above" if row["value"] > row["hi"] else "Inside")
+        elif row["unit"] == "USDm":
+            row["outcome"] = "At or above reference" if row["value"] >= row["lo"] else "Below reference"
+        else:
+            row["outcome"] = "Met" if row["value"] > row["lo"] else "Missed"
+    return item
+
+
+def case_metrics(t,c,pairs):
+    g = calibration(pairs)
+    if c["other"]:
+        g["note"] = " · ".join(row["label"] + " " + row["outcome"].lower() for row in c["other"]["items"])
+    if pairs and (date.fromisoformat(c["date"])-date.fromisoformat(pairs[-1]["reported"])).days > 365:
+        g["score"] = None
+        g["note"] += " Historical archive only. The last observation predates the case by more than one year."
+    if t == "SMCI":
+        g["note"] += " Uses original outlooks and quarterly releases, before any later revisions."
+
+    return g
+
+
 def universe():
     cases = read("leadership.json")
-    raw = read("guidance.json")
+    raw = revenue_records()
+    other = read("track-records.json")["other"]
     for t, c in cases.items():
-        if "pair" in c:
-            issued, url, low, high, actual, end = c.pop("pair")
-            raw[t] = [dict(issued=issued, source=url, mid=(low+high)/2, width=(high-low)/2,
-                           actual=actual, end=end, unit="USDm", reported=c["date"], result=c["url"])]
+        c["other"] = commitments(other.get(t),c["date"])
         rows = [r for r in raw.get(t, []) if r["reported"] <= c["date"]]
         require(len({r["end"] for r in rows}) == len(rows), "Duplicate target")
         for r in rows:
             require(r["issued"] < r["end"] <= r["reported"] and r["width"] > 0
                     and all(r[k].startswith("https://") for k in ("source","result")), "Bad pair")
         pairs = history(records={t:rows})[t]
-        g = calibration(pairs)
+        g = case_metrics(t,c,pairs)
         c.update(ticker=t, guidance=g, rows=pairs, scores=score(c["assumptions"],g["score"]))
     return cases
 
@@ -78,7 +116,7 @@ def role_output(role, event, prior):
         require(all(k in prior and prior[k]["source"] == c["url"] for k in
                     ("director","guidance","organization","governance","external","cross","impact")),
                 "Missing handoff")
-        require(calibration(c["rows"]) == c["guidance"]
+        require((case_metrics(c["ticker"],c,c["rows"]) if "other" in c else calibration(c["rows"])) == c["guidance"]
                 and (score(c["assumptions"], c["guidance"]["score"]) if c["assumptions"] is not None else None) == s, "Recompute before release")
     findings = {
         "director": (c["question"], "Use only evidence available by "+c["date"]+"."),
@@ -100,7 +138,6 @@ def role_output(role, event, prior):
 
 def imported_case(data, issuer, today):
     """Validate a host agent's new issuer packet. All inputs remain unverified."""
-    from datetime import date
     import math
     import re
     from urllib.parse import urlsplit

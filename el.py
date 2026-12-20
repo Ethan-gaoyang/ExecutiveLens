@@ -92,7 +92,8 @@ elif op == "ask":
 elif op == "resume":
     r = d.resume(x)
 elif op == "guidance":
-    r = d.summary()["guidance"].get(x.upper(), {}) if x else d.summary()["metrics"]
+    state = d.summary()
+    r = state["guidance"].get(x.upper()) or state["cases"].get(x.upper(),{}).get("other",{}) if x else state["metrics"]
 else:
     r = d.summary()
 print(json.dumps(r, indent=2, ensure_ascii=False))

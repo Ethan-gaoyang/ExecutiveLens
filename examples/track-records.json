@@ -1,0 +1,335 @@
+{
+  "records": {
+    "AAPL": [
+      {
+        "issued": "2019-01-29",
+        "source": "https://www.apple.com/newsroom/2019/01/apple-reports-first-quarter-results/",
+        "end": "2019-03-30",
+        "mid": 57000,
+        "width": 2000,
+        "unit": "USDm",
+        "actual": 58015,
+        "reported": "2019-04-30",
+        "result": "https://www.apple.com/newsroom/2019/04/apple-reports-second-quarter-results/"
+      },
+      {
+        "issued": "2019-04-30",
+        "source": "https://www.apple.com/newsroom/2019/04/apple-reports-second-quarter-results/",
+        "end": "2019-06-29",
+        "mid": 53500,
+        "width": 1000,
+        "unit": "USDm",
+        "actual": 53809,
+        "reported": "2019-07-30",
+        "result": "https://www.apple.com/newsroom/2019/07/apple-reports-third-quarter-results/"
+      },
+      {
+        "issued": "2019-07-30",
+        "source": "https://www.apple.com/newsroom/2019/07/apple-reports-third-quarter-results/",
+        "end": "2019-09-28",
+        "mid": 62500,
+        "width": 1500,
+        "unit": "USDm",
+        "actual": 64040,
+        "reported": "2019-10-30",
+        "result": "https://www.apple.com/newsroom/2019/10/apple-reports-fourth-quarter-results/"
+      },
+      {
+        "issued": "2019-10-30",
+        "source": "https://www.apple.com/newsroom/2019/10/apple-reports-fourth-quarter-results/",
+        "end": "2019-12-28",
+        "mid": 87500,
+        "width": 2000,
+        "unit": "USDm",
+        "actual": 91819,
+        "reported": "2020-01-28",
+        "result": "https://www.apple.com/newsroom/2020/01/apple-reports-record-first-quarter-results/"
+      }
+    ],
+    "SMCI": [
+      {
+        "issued": "2023-08-08",
+        "source": "https://ir.supermicro.com/news/news-details/2023/Supermicro-Announces-Fourth-Quarter-and-Full-Year-Fiscal-Year-2023-Financial-Results/",
+        "end": "2023-09-30",
+        "mid": 2050,
+        "width": 150,
+        "unit": "USDm",
+        "actual": 2119.672,
+        "reported": "2023-11-01",
+        "result": "https://ir.supermicro.com/news/news-details/2023/Supermicro-Announces-First-Quarter-Fiscal-Year-2024-Financial-Results/default.aspx"
+      },
+      {
+        "issued": "2023-11-01",
+        "source": "https://ir.supermicro.com/news/news-details/2023/Supermicro-Announces-First-Quarter-Fiscal-Year-2024-Financial-Results/default.aspx",
+        "end": "2023-12-31",
+        "mid": 2800,
+        "width": 100,
+        "unit": "USDm",
+        "actual": 3664.924,
+        "reported": "2024-01-29",
+        "result": "https://ir.supermicro.com/news/news-details/2024/Supermicro-Announces-Second-Quarter-Fiscal-Year-2024-Financial-Results/default.aspx"
+      },
+      {
+        "issued": "2024-01-29",
+        "source": "https://ir.supermicro.com/news/news-details/2024/Supermicro-Announces-Second-Quarter-Fiscal-Year-2024-Financial-Results/default.aspx",
+        "end": "2024-03-31",
+        "mid": 3900,
+        "width": 200,
+        "unit": "USDm",
+        "actual": 3850.066,
+        "reported": "2024-04-30",
+        "result": "https://ir.supermicro.com/news/news-details/2024/Supermicro-Announces-Third-Quarter-Fiscal-Year-2024-Financial-Results/default.aspx"
+      },
+      {
+        "issued": "2024-04-30",
+        "source": "https://ir.supermicro.com/news/news-details/2024/Supermicro-Announces-Third-Quarter-Fiscal-Year-2024-Financial-Results/default.aspx",
+        "end": "2024-06-30",
+        "mid": 5300,
+        "width": 200,
+        "unit": "USDm",
+        "actual": 5308.192,
+        "reported": "2024-08-06",
+        "result": "https://ir.supermicro.com/news/news-details/2024/Supermicro-Announces-Fourth-Quarter-and-Full-Fiscal-Year-2024-Financial-Results/"
+      }
+    ],
+    "AMZN": [
+      {
+        "issued": "2024-04-30",
+        "source": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-First-Quarter-Results-68b9258cd/default.aspx",
+        "end": "2024-06-30",
+        "mid": 146500,
+        "width": 2500,
+        "unit": "USDm",
+        "actual": 147977,
+        "reported": "2024-08-01",
+        "result": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Second-Quarter-Results/default.aspx"
+      },
+      {
+        "issued": "2024-08-01",
+        "source": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Second-Quarter-Results/default.aspx",
+        "end": "2024-09-30",
+        "mid": 156250,
+        "width": 2250,
+        "unit": "USDm",
+        "actual": 158877,
+        "reported": "2024-10-31",
+        "result": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Third-Quarter-Results/"
+      },
+      {
+        "issued": "2024-10-31",
+        "source": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Third-Quarter-Results/",
+        "end": "2024-12-31",
+        "mid": 185000,
+        "width": 3500,
+        "unit": "USDm",
+        "actual": 187792,
+        "reported": "2025-02-06",
+        "result": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx"
+      },
+      {
+        "issued": "2025-02-06",
+        "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Fourth-Quarter-Results/",
+        "end": "2025-03-31",
+        "mid": 153250.0,
+        "width": 2250.0,
+        "unit": "USDm",
+        "actual": 155667,
+        "reported": "2025-05-01",
+        "result": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/"
+      }
+    ],
+    "META": [
+      {
+        "issued": "2024-04-24",
+        "source": "https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-First-Quarter-2024-Results/default.aspx",
+        "end": "2024-06-30",
+        "mid": 37750,
+        "width": 1250,
+        "unit": "USDm",
+        "actual": 39071,
+        "reported": "2024-07-31",
+        "result": "https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Second-Quarter-2024-Results/default.aspx"
+      },
+      {
+        "issued": "2024-07-31",
+        "source": "https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Second-Quarter-2024-Results/default.aspx",
+        "end": "2024-09-30",
+        "mid": 39750,
+        "width": 1250,
+        "unit": "USDm",
+        "actual": 40589,
+        "reported": "2024-10-30",
+        "result": "https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Third-Quarter-2024-Results/"
+      },
+      {
+        "issued": "2024-10-30",
+        "source": "https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Third-Quarter-2024-Results/",
+        "end": "2024-12-31",
+        "mid": 46500,
+        "width": 1500,
+        "unit": "USDm",
+        "actual": 48385,
+        "reported": "2025-01-29",
+        "result": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx"
+      },
+      {
+        "issued": "2025-01-29",
+        "source": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx",
+        "end": "2025-03-31",
+        "mid": 40650.0,
+        "width": 1150.0,
+        "unit": "USDm",
+        "actual": 42314,
+        "reported": "2025-04-30",
+        "result": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx"
+      }
+    ],
+    "INTC": [
+      {
+        "issued": "2024-04-25",
+        "source": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-24-000074/q124_earningsrelease.htm",
+        "end": "2024-06-29",
+        "mid": 13000,
+        "width": 500,
+        "unit": "USDm",
+        "actual": 12833,
+        "reported": "2024-08-01",
+        "result": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-24-000122/q224_earningsrelease.htm"
+      },
+      {
+        "issued": "2024-08-01",
+        "source": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-24-000122/q224_earningsrelease.htm",
+        "end": "2024-09-28",
+        "mid": 13000,
+        "width": 500,
+        "unit": "USDm",
+        "actual": 13284,
+        "reported": "2024-10-31",
+        "result": "https://www.intc.com/news-events/press-releases/detail/1716/intel-reports-third-quarter-2024-financial-results"
+      },
+      {
+        "issued": "2024-10-31",
+        "source": "https://www.intc.com/news-events/press-releases/detail/1716/intel-reports-third-quarter-2024-financial-results",
+        "end": "2024-12-28",
+        "mid": 13800,
+        "width": 500,
+        "unit": "USDm",
+        "actual": 14260,
+        "reported": "2025-01-30",
+        "result": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-25-000004/q424_earningsrelease.htm"
+      },
+      {
+        "issued": "2025-01-30",
+        "source": "https://www.intc.com/news-events/press-releases/detail/1726/intel-reports-fourth-quarter-and-full-year-2024-financial",
+        "end": "2025-03-29",
+        "mid": 12200.0,
+        "width": 500.0,
+        "unit": "USDm",
+        "actual": 12667,
+        "reported": "2025-04-24",
+        "result": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000070/q125_earningsrelease.htm"
+      }
+    ]
+  },
+  "other": {
+    "MSFT": {
+      "label": "Segment revenue",
+      "note": "Microsoft guided each segment separately. These three ranges refer to the same fiscal quarter. The desk does not infer a consolidated guidance range.",
+      "source": "https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q2",
+      "result": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q3/segment-revenues",
+      "issued": "2025-01-29",
+      "reported": "2025-04-30",
+      "items": [
+        {
+          "label": "Productivity and Business Processes",
+          "end": "2025-03-31",
+          "lo": 29400,
+          "hi": 29700,
+          "value": 29944,
+          "unit": "USDm",
+          "target": "$29,400–29,700m"
+        },
+        {
+          "label": "Intelligent Cloud",
+          "end": "2025-03-31",
+          "lo": 25900,
+          "hi": 26200,
+          "value": 26751,
+          "unit": "USDm",
+          "target": "$25,900–26,200m"
+        },
+        {
+          "label": "More Personal Computing",
+          "end": "2025-03-31",
+          "lo": 12400,
+          "hi": 12800,
+          "value": 13371,
+          "unit": "USDm",
+          "target": "$12,400–12,800m"
+        }
+      ]
+    },
+    "TSLA": {
+      "label": "Delivery & storage outlook",
+      "note": "Two directional targets from the Q3 update. Compare full-year outcomes with 2023 deliveries and storage deployments. No midpoint is implied.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828024043432/exhibit.htm",
+      "result": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025000007/exhibit991.htm",
+      "issued": "2024-10-23",
+      "reported": "2025-01-02",
+      "items": [
+        {
+          "label": "Vehicle deliveries",
+          "target": "Slight growth vs. 1,808,581 in 2023",
+          "end": "2024-12-31",
+          "unit": "vehicles",
+          "lo": 1808581,
+          "value": 1789226,
+          "baseline": "https://www.sec.gov/Archives/edgar/data/1318605/000095017024000282/tsla-ex99_1.htm"
+        },
+        {
+          "label": "Energy storage deployed",
+          "target": "More than 2× the 2023 level of 14.7 GWh",
+          "end": "2024-12-31",
+          "unit": "GWh",
+          "lo": 29.4,
+          "value": 31.4,
+          "baseline": "https://www.sec.gov/Archives/edgar/data/1318605/000162828024002390/tsla-20231231.htm"
+        }
+      ]
+    },
+    "GOOGL": {
+      "label": "Capital expenditures",
+      "note": "The CFO set a rough spending reference for the rest of 2024 and cautioned that cash timing could vary. Spending above that reference is not a measure of investment returns. The comparative figures below are from the April 2025 cash flow schedule.",
+      "source": "https://abc.xyz/investor/events/event-details/2024/2024-q1-earnings-call/",
+      "result": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000040/googexhibit991q12025.htm",
+      "issued": "2024-04-25",
+      "reported": "2025-04-24",
+      "items": [
+        {
+          "label": "Q2 cash capex",
+          "target": "Roughly $12bn or higher",
+          "end": "2024-06-30",
+          "unit": "USDm",
+          "lo": 12000,
+          "value": 13186
+        },
+        {
+          "label": "Q3 cash capex",
+          "target": "Roughly $12bn or higher",
+          "end": "2024-09-30",
+          "unit": "USDm",
+          "lo": 12000,
+          "value": 13061
+        },
+        {
+          "label": "Q4 cash capex",
+          "target": "Roughly $12bn or higher",
+          "end": "2024-12-31",
+          "unit": "USDm",
+          "lo": 12000,
+          "value": 14276
+        }
+      ]
+    }
+  }
+}

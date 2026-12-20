@@ -404,9 +404,32 @@ os._exit(31 if len(r['results'])==3 else 2)"""
             self.assertTrue(all(v["source"]==c["url"] for v in r["results"].values()))
             self.assertTrue(all(row["reported"]<=c["date"] for row in c["rows"]))
         self.assertEqual(cases["NVDA"]["rows"][-1]["actual"],39331)
-        self.assertEqual(cases["META"]["guidance"]["above"],1)
+        self.assertEqual(cases["META"]["guidance"]["above"],3)
         self.assertIsNone(cases["TSLA"]["guidance"]["score"])
-        self.assertIsNone(cases["INTC"]["guidance"]["score"])
+        self.assertIsNotNone(cases["INTC"]["guidance"]["score"])
+
+    def test_tracker_scope(self):
+        state=self.d.summary()
+        records=state["guidance"]
+        self.assertEqual(set(records),set("NVDA AMD INTC AMZN META SMCI AAPL".split()))
+        self.assertEqual(sum(map(len,records.values())),54)
+        self.assertEqual(records["AAPL"][-1]["actual"],91819)
+        self.assertIsNone(state["cases"]["AAPL"]["guidance"]["score"])
+        self.assertEqual(state["metrics"]["holdout"]["n"],8)
+        for ticker in ("TSLA","MSFT","GOOGL"):
+            c=state["cases"][ticker]
+            self.assertFalse(c["rows"])
+            self.assertIn(c["other"]["label"],answer(state,ticker+" guidance"))
+            self.assertTrue(c["other"]["items"])
+            self.assertIsNone(c["guidance"]["score"])
+        tesla=state["cases"]["TSLA"]["other"]
+        self.assertEqual([r["outcome"] for r in tesla["items"]],["Missed","Met"])
+
+    def test_tracker_cutoff(self):
+        from engine.leadership import commitments
+        data=load("examples/track-records.json")["other"]["MSFT"]
+        with self.assertRaises(ValueError):
+            commitments(data,"2025-04-29")
 
     def test_no_fallback(self):
         for key in ("policy","case:NVDA","case:UNKNOWN"):

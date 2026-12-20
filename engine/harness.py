@@ -53,6 +53,7 @@ def snapshot():
         ROOT / "examples/guidance.json",
         ROOT / "examples/smci.json",
         ROOT / "examples/leadership.json",
+        ROOT / "examples/track-records.json",
     ]
     return digest({p.name: p.read_text() for p in paths})
 
@@ -748,7 +749,7 @@ class Desk:
             or "No adverse input"
         )
         report = f"Scenario {n['bp']:+g} bp · covered gross {n['coverage']:.1f}% · {headline}."
-        from .leadership import universe
+        from .leadership import universe, revenue_records
         return dict(
             cases=universe(),
             replay=[replay(day) for day in ("2024-08-28", "2024-10-30", "2025-02-25")],
@@ -760,7 +761,7 @@ class Desk:
             notes=notes,
             trace=logs,
             coverage=round(sources / sum(abs(w) for w in weights.values()) * 100, 1),
-            guidance=history(w),
+            guidance=history(w, revenue_records()),
             metrics=evaluate(w),
             brief=report,
             canRollback=can_rollback,

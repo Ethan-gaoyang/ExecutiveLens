@@ -158,14 +158,6 @@
       3,
       4,
       3
-    ],
-    "pair": [
-      "2025-01-29",
-      "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx",
-      39500,
-      41800,
-      42314,
-      "2025-03-31"
     ]
   },
   "AMZN": {
@@ -189,14 +181,6 @@
       4,
       4,
       3
-    ],
-    "pair": [
-      "2025-02-06",
-      "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Fourth-Quarter-Results/",
-      151000,
-      155500,
-      155667,
-      "2025-03-31"
     ]
   },
   "INTC": {
@@ -220,14 +204,6 @@
       2,
       4,
       3
-    ],
-    "pair": [
-      "2025-01-30",
-      "https://www.intc.com/news-events/press-releases/detail/1726/intel-reports-fourth-quarter-and-full-year-2024-financial",
-      11700,
-      12700,
-      12667,
-      "2025-03-29"
     ]
   },
   "SMCI": {
