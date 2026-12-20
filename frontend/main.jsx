@@ -1,3 +1,4 @@
+import {Overview, Research} from "./leadership.jsx";
 import React, { useState as state, useEffect as effect } from "react";
 import { createRoot } from "react-dom/client";
 const sample = window.EL_SNAPSHOT,
@@ -5,7 +6,7 @@ const sample = window.EL_SNAPSHOT,
     "Portfolio",
     "Risk feed",
     "Guidance",
-    "Company",
+    "Company research",
     "Stress test",
     "Operations",
   ];
@@ -146,6 +147,8 @@ function Portfolio({ s, p, company, go, post, review }) {
     lead = rows.find((x) => x.bp < 0);
   return (
     <>
+      <Overview s={s} company={company}/>
+      <h2 className="sectionTitle">Portfolio stress · separate simulation</h2>
       <div className="metrics">
         {[
           ["Net assets", "$" + num(p.nav / 1e6) + "m"],
@@ -312,9 +315,9 @@ function Entry({ e, review, s, company }) {
         </button>
         {!sample && (
           <>
-            <button onClick={() => review({ key: e.id })}>Route review</button>
+            <button onClick={() => review({ key: e.id, issuer:e.ticker })}>Route review</button>
             {s.codex && !e.sensitive && (
-              <button onClick={() => review({ key: e.id, mode: "codex" })}>
+              <button onClick={() => review({ key: e.id, issuer:e.ticker, mode: "codex" })}>
                 Use Codex quota
               </button>
             )}
@@ -418,7 +421,7 @@ function ReviewQueue({ s, post, review }) {
               {link(e.source, "Source")}
               {!sample && (
                 <>
-                  <button onClick={() => review({ key: e.id })}>
+                  <button onClick={() => review({ key: e.id, issuer:e.ticker })}>
                     Route review
                   </button>
                   <button
@@ -605,7 +608,8 @@ function Guidance({ s }) {
               ["Already included", "+200"],
               ["LAB-01", "9,700"],
               ["Replacement orders", "+65"],
-              ["LAB-02", "9,765"],
+              ["LAB-02 · no PM overlay", "9,765"],
+              ["LAB-02 · approved −150", "9,615"],
             ].map(([k, v]) => (
               <div key={k} className="line">
                 <span>{k}</span>
@@ -630,7 +634,7 @@ function CommitmentLedger({ s, t }) {
   const rows = s.guidance[t];
   return (
     <Panel
-      title="Commitment ledger · 管理层承诺台账"
+      title="Commitment ledger"
       action={
         rows ? (
           <Stamp hot={rows.filter((r) => !r.hit).length > 0}>
@@ -640,7 +644,7 @@ function CommitmentLedger({ s, t }) {
       }
     >
       {!rows ? (
-        <p className="foot">待人工录入 · no dated guidance record for {t} yet.</p>
+        <p className="foot">No dated guidance record for {t} yet.</p>
       ) : (
         <table>
           <thead>
@@ -701,71 +705,13 @@ function Company(a) {
     ),
     r = p.rows.find((r) => r.ticker === t);
   const notes = list.filter((e) => e.sensitive);
-  const [simMode, M] = state("rules");
-  const inBook = p.rows.some((r) => r.ticker === t);
   return (
     <>
-      <Panel
-        title="Assess this company"
-        action={
-          <Options
-            items={list[0] ? ["rules", "codex"] : ["rules", "recorded"]}
-            value={simMode}
-            set={M}
-          />
-        }
-      >
-        <p>
-          Pick any issuer and run the full agent loop: director routes the
-          case, specialists research it in parallel, cross checks for
-          independent evidence, impact prices the portfolio shock, reviewer
-          verifies — and any structured adjustment stops at the PM gate before
-          it touches the forecast.
-        </p>
-        {!inBook && (
-          <p className="down">
-            {t} is outside the current book. Add it to the watch list first, or
-            pick {p.rows.map((r) => r.ticker).join(" / ")}.
-          </p>
-        )}
-        {!s.guidance[t] && (
-          <p className="foot">
-            No paired guidance history yet for {t} — commitment metrics will
-            show 待人工录入 until a dated guidance record is uploaded.
-          </p>
-        )}
-        {!sample && (
-          <div className="actions">
-            <button
-              disabled={!inBook}
-              onClick={() =>
-                review({
-                  key: list[0]?.id || "policy",
-                  full: true,
-                  mode: simMode,
-                })
-              }
-            >
-              Run full assessment · {t} · {simMode}
-            </button>
-            {!inBook && (
-              <button
-                onClick={async () => {
-                  if (
-                    await post("book", {
-                      ...p,
-                      rows: [...p.rows, { ticker: t, weight: 0, watch: true }],
-                    })
-                  )
-                    post("refresh");
-                }}
-              >
-                Add {t} to watch & scan
-              </button>
-            )}
-          </div>
-        )}
-      </Panel>
+      <Research key={t} {...a}/>
+      {t==="SMCI" && <Replay s={s}/>}
+      {!s.cases[t] && !list.length && <p>No source available. Refresh the feed before opening a filing review.</p>}
+      {s.health[t] !== undefined && <div className="registry">
+      <h2 className="sectionTitle">Separate registry · latest available records</h2>
       <Panel
         title={t + " · " + (r?.thesis || "Research file")}
         action={<Options items={Object.keys(s.health)} value={t} set={T} />}
@@ -804,8 +750,8 @@ function Company(a) {
         {!sample && (
           <div className="actions">
             {list[0] && (
-              <button onClick={() => review({ key: list[0].id, full: true })}>
-                Full review · latest source
+              <button onClick={() => review({ key: list[0].id, issuer:t, full: true })}>
+                Route latest registry entry
               </button>
             )}
             <input
@@ -834,7 +780,7 @@ function Company(a) {
           </div>
         )}
       </Panel>
-      <CommitmentLedger s={s} t={t} />
+      {!s.cases[t] && <CommitmentLedger s={s} t={t} />}
       <div className="grid">
         <Panel title="Evidence timeline">
           {list.map((e) => (
@@ -890,6 +836,7 @@ function Company(a) {
           </form>
         </Panel>
       </div>
+      </div>}
     </>
   );
 }
@@ -1122,6 +1069,8 @@ function Ops({ s, post, review, id, I }) {
                   Portfolio stress {sign(r.numbers.bp)} bp
                 </p>
               )}
+              {r.carry && <p>Carried from approved parent · {r.carry.amount} USDm</p>}
+              {r.pm_check && <p>PM decision · {r.pm_check.decision} · recomputed {r.pm_check.recomputed_USDm} USDm. Role outputs below show the pre-decision baseline.</p>}
               {r.event.links?.map(([t, k, q]) => (
                 <div className="line" key={t}>
                   <b>{t}</b>
@@ -1421,12 +1370,12 @@ function App() {
           <div>
             <small>
               Fundamental equity &nbsp; / &nbsp; Long–short &nbsp; · &nbsp;{" "}
-              {sample ? "Read-only sample" : "Research prototype"}
+              {sample ? "Historical research desk" : "Research prototype"}
             </small>
             <h1>
               {
                 [
-                  "Portfolio risk",
+                  "Leadership intelligence",
                   "Live risk feed",
                   "Guidance tracker",
                   "Company research",
@@ -1446,7 +1395,7 @@ function App() {
           {...{
             s,
             p,
-            t: s.health[t] !== undefined ? t : p.rows[0].ticker,
+            t: s.cases[t] || s.health[t] !== undefined ? t : p.rows[0].ticker,
             T,
             company,
             post,
@@ -1472,11 +1421,11 @@ function App() {
             <h2>Desk Copilot</h2>
             <button onClick={() => C(false)}>Close</button>
           </header>
-          <p>Local question lookup · 中文 / EN · no external model</p>
+          <p>Local question lookup · no external model</p>
           {[
-            "NVDA 营收指引实现度",
+            "NVDA guidance accuracy",
             "AMD SEC disclosures",
-            "NVDA 仓位风险",
+            "NVDA position risk",
             "Why was LAB-01 held?",
           ].map((x) => (
             <button key={x} className="run" onClick={() => ask(x)}>
