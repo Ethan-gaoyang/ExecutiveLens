@@ -211,3 +211,7 @@ The commands below reproduce the offline tests. The second creates an isolated l
 | [tests](tests/), [evidence](evidence/README.md) | Fault tests, live scan, model trial, dated replay, recovery, version change and rollback records |
 
 A useful review must trace back to a date and source, distinguish assumptions from facts, reconcile the signed book and stay on hold when required checks disagree. The prototype was tested against those properties. Historical revenue accuracy is a secondary check. Two issuers, eight final-slice observations and one selected governance replay cannot establish forward warning rates, alpha or the optimal position. Future evaluation would register the next alerts before outcomes and measure false positives, missed events, lead times and analyst review time against a filing-keyword baseline.
+
+## Contributions
+- Gaoyang Zhu: Responsible for idea construction, Agent function design, product architecture design and prototype UI design
+- Codex & Claude Code: Responsible for writing Python and HTML code, grill and challenge me to refine my ideas, and generate pictures
