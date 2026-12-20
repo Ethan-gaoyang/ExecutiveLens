@@ -11,17 +11,62 @@ GitHub · [Ethan-gaoyang/ExecutiveLens](https://github.com/Ethan-gaoyang/Executi
 
 [Reviewer guide](docs/reviewer-guide.md) · [Team and workflow diagrams](docs/design.html#s02) · [Financial methodology](docs/ExecutiveLens-spec.md) · [Operating model](docs/operating-model.md) · [Verification evidence](evidence/README.md)
 
+## Why I built ExecutiveLens
+
+When I build a valuation, I can make my assumptions about growth, margins and the industry cycle explicit. One of my most consequential assumptions often remains buried in the model. **Can this management team deliver the plan, and what happens if a key leader suddenly becomes unavailable?**
+
+That gap matters to a fundamental long/short fund. A portfolio manager may have months to refine an earnings forecast and only hours to reassess a position after a leadership change. A founder’s influence over product direction, customer relationships and capital allocation can create value for years. Concentrating those decisions in one person can also leave the business exposed to a sudden disruption.
+
+NVIDIA was a motivation for this project. Its [November 2026 announcement about Jensen Huang and the interim CEO appointment](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition) illustrates the succession question. Which decisions depend on the founder? Who can take them over? Which milestones would give a PM confidence that execution is continuing? The announcement is context for the product. The NVIDIA brief is frozen at **February 26, 2025**, so the later announcement cannot influence that assessment.
+
+My hypothesis is that some of this exposure can be measured before a headline appears. The desk separates three questions:
+
+| Investment question | Evidence to monitor | How a PM can use it |
+|---|---|---|
+| How much trust should the model place in guidance? | Original guidance ranges, first reported results, repeated forecast errors and downside misses | Challenge an assumption before changing the revenue forecast |
+| Where could a disruption have the greatest impact? | Decision concentration, board oversight, succession depth and operational redundancy | Identify the most exposed business assumptions and run a stress scenario |
+| What has changed recently? | Executive departures, filing delays, conflicting disclosures and evidence of a weak response to an external shock | Reopen the case and specify what would confirm or reverse the concern |
+
+A strong leader can score well on execution while the company remains exposed to their departure. The desk therefore shows **long-term leadership quality** and **near-term downside risk** separately. The scores are transparent teaching scenarios. They do not estimate the probability of a scandal, forecast a stock move or attribute a return to one executive.
+
+## How the agent team works
+
+![The director routes a dated mandate to four specialists. Cross-evidence, impact and review feed controller checks, PM approval and renewed monitoring.](evidence/architecture.png)
+
+Open [Agent workflow](evidence/Walkthrough.html#workflow) in the extracted folder. Select a company and choose any node to inspect its responsibility and saved evidence. Try **Inspect a disputed case** to see why the controller holds a case even when the reviewer accepts the arithmetic. The role diagram groups responsibilities. The persistent controller saves one role at a time.
+
+| Loop | Trigger and next action | Boundary |
+|---|---|---|
+| Research and review | A dated claim goes to the director and specialists. Cross-evidence tests alternatives. Impact proposes a mechanism. The reviewer checks support. | During live analysis, the controller may repeat disputed and dependent checks for up to three rounds. Unresolved findings remain on hold. |
+| PM decision and update | A proposal pauses the run for the PM. The next disclosure updates the approved case. | In Operations, approving a $150m reduction changes the next forecast from $9,765m to $9,615m. The same new orders add $65m in either branch. |
+| Recovery | A worker stops. After the lease expires the controller rechecks the inputs and resumes the interrupted role. | [Recovery evidence](evidence/run.json) shows the first three completed outputs were preserved. |
+| Method improvement | Compare four- and eight-quarter bias windows on development and final samples. | Both errors must improve before founder approval. The recorded candidate failed the test, so the original method stayed active. |
+
+[Role-level inputs, tools and permissions](docs/operating-model.md) · [Decision boundaries](docs/design.html#permissions) · [Saved PM branches](evidence/pm-branches.json)
+
+## Guidance coverage
+
+The [interactive tracker](evidence/Walkthrough.html#guidance) compares each commitment with the outcome on the same basis. Select a period to see the original disclosure and reported result. The tracker spans longer histories than some dated briefs.
+
+| Company | Records | Comparison |
+|---|---:|---|
+| NVIDIA, AMD | 17 each | Consolidated quarterly revenue. Only these two complete series enter the bias-window benchmark. |
+| Meta, Amazon, Intel | 4 each | Consolidated revenue, Q2 2024 through Q1 2025 |
+| Super Micro Computer | 4 | FY2024 quarterly sales against the original ranges, before subsequent revisions |
+| Apple | 4 | Historical revenue ranges for quarters ending March–December 2019. Excluded from the 2025 leadership score because of the time gap. |
+| Microsoft | 3 | FY2025 Q3 revenue by segment, with no implied consolidated target |
+| Tesla | 2 | FY2024 vehicle deliveries and energy storage deployment versus management’s Q3 outlook |
+| Alphabet | 3 | Q2–Q4 2024 cash capital expenditures against management’s approximate Q1 spending reference |
+
+The 54 group revenue pairs and eight other observations have different meanings. Only comparable group revenue ranges enter the accuracy measures. The brief uses only results available at its cutoff and requires at least four pairs with a result in the preceding year to score guidance. [Original calibration ledger](examples/guidance.json) · [Additional targets and sources](examples/track-records.json)
+
+![Guidance tracker with signed errors, published ranges and source links for a selected quarter](evidence/guidance-tracker.png)
+
+## Portfolio monitoring
+
 ![ExecutiveLens portfolio desk](evidence/overview.png)
 
-## Customer and product
-
-A fundamental equity long/short PM receives a dated leadership brief and an actionable question for follow-up. Analysts compare original guidance with reported outcomes, challenge management attribution, evaluate the strength of a response to an external shock and identify a disclosure that could change the thesis. The owner sets risk assumptions and decides what goes into the forecast.
-
-**Historical research library.** NVIDIA, Apple, Microsoft, Alphabet, Amazon, Meta, Tesla, AMD, Intel and Super Micro Computer. Quality and risk are separate illustrative indicators. The eight scenario inputs are teaching assumptions. Income projections, portfolio weights and share-price shocks are separate exercises. The library and the sample book have different constituents.
-
-**Evidence boundaries.** Five cases have paired public revenue outlooks and actuals. Only NVIDIA and AMD have enough observations for the guidance subscore. The Company page uses only pairs available by its displayed date. The Guidance tab uses a longer calibration dataset. The issuer brief is a research prompt for a human analyst. The app does not estimate a causal executive contribution to returns.
-
-**Continuous monitoring.** A PM may hold several businesses exposed to the same export rule, with one of them sold short. A filing alone cannot tell the PM whether earlier guidance already included the rule, whether management can mitigate it, or whether the short would gain. ExecutiveLens connects the research questions to a dated evidence register and a user-defined stress scenario.
+The leadership library and the fictional book have different constituents. A PM may hold several businesses exposed to the same export rule, with one of them sold short. A filing alone cannot tell the PM whether earlier guidance already included the rule, whether management can mitigate it, or whether the short would gain. ExecutiveLens connects the research questions to a dated evidence register and a user-defined stress scenario.
 
 The PM gets a review queue, a morning brief, a weekly recap and conditional exposure limits. Analysts can check original releases, document counterevidence, record a decision and reopen a case. The direct output is a prioritized research decision. No orders, automated target positions, claims about private conduct or expected investment returns are produced.
 
@@ -60,7 +105,8 @@ npm ci
 |---|---|---|
 | Portfolio | Inspect the loss bridge and click NVDA | Signed losses, cap, watchlist, issuer timeline and current evidence gaps |
 | Risk feed | Inspect the 45-day review queue and the SMCI date buttons | Issue, original source, next verification and the information available at each date. A cached index starts with zero live freshness. |
-| Guidance | Switch NVDA and AMD. Click a midpoint and an actual | Two issuer releases per pair. The table compares the published range, an initial historical adjustment and actual revenue. |
+| Guidance | Switch between all ten tickers. Select a dot on the revenue chart or read an operating target. | Separate original and outcome sources, coverage period and metric |
+| Agent workflow | Select a role and then inspect the disputed case | Role responsibility, finding, next test and unresolved checks |
 | Stress test | Change an input, clear a shock or import the sample CSV | Preview before PM confirmation. Blank shocks suppress full-book clearance and conditional caps. Restore example before the simulation. |
 | Operations | Click Eight-role replay | Real recorded responses to a fictional notice. Two unresolved checks hold the case. No live calls. |
 | Operations | In the local app, start LAB-01, resume after three roles, adopt or reject the adjustment and approve. Then start LAB-02 | Eight roles finish. Approval preserves 9,550 or 9,700 USDm. A further 65 yields 9,615 or 9,765. The offline file replays both paths. |
@@ -108,7 +154,6 @@ The impact role can emit a structured proposal — `{mechanism, amount, evidence
 
 Use [el-leadership](plugin/skills/el-leadership/SKILL.md) in a compatible host to collect evidence for a new issuer. The included Xiaomi packet illustrates a Hong Kong filing denominated in RMB. Imports use the same Python harness with strict date and unit checks, skip scoring when priors are missing and finish on an unverified hold. A host must supply the search tools. The desktop case picker is limited to the curated library.
 
-
 [Plugin installation and eight skill instructions](plugin/README.md) use the same el.py and controller as the web application. Plugin installation is optional. These examples use the local book and no new model calls.
 
 ~~~sh
@@ -136,6 +181,7 @@ The commands below reproduce the offline tests. The second creates an isolated l
 | [docs/operating-model.md](docs/operating-model.md) and [docs/design.html](docs/design.html) | Implemented roles, workflow, permissions and annotated diagrams. [Product specification](docs/ExecutiveLens-spec.md) documents the scoring and limitations. |
 | [engine/roles.json](engine/roles.json), [engine/agents.py](engine/agents.py), [engine/trial.py](engine/trial.py) | Role prompts, routing, schema, model adapter and opt-in eight-role experiment |
 | [engine/harness.py](engine/harness.py) | SQLite transactions, leases, reviews, notifications, approval checks and method rollout |
+| [frontend/tracker.jsx](frontend/tracker.jsx) and [frontend/workflow.jsx](frontend/workflow.jsx) | Company picker, period chart, alternate metrics and interactive research map |
 | [engine/leadership.py](engine/leadership.py), [case inputs](examples/leadership.json) and [brief interface](frontend/leadership.jsx) | Dated company packets, revenue calibration, sensitivity and new-issuer validation |
 | [engine/finance.py](engine/finance.py), [engine/signals.py](engine/signals.py) | Signed portfolio calculations, forecast evaluation, publication cutoffs and triage |
 | [engine/feed.py](engine/feed.py), [engine/ir.py](engine/ir.py), [examples](examples/) | SEC updates, paired historical issuer releases and teaching inputs. Running the two source modules directly refreshes tracked fixtures. Use a separate copy. |

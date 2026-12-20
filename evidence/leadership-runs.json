@@ -1,6 +1,6 @@
 {
   "NVDA": {
-    "id": "02cab9f9f6af514201fa",
+    "id": "ce73392a9cbfa7c96712",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -51,10 +51,10 @@
         "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025"
       }
     },
-    "manifest": "f1a8058b11022a1761e6"
+    "manifest": "240fa41683b030541201"
   },
   "AMD": {
-    "id": "5ba0c606b0f6f159bee1",
+    "id": "d6cc8f85bed704fba8c3",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -105,10 +105,10 @@
         "source": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000045/q12025991.htm"
       }
     },
-    "manifest": "6a5c21b793e038b327ac"
+    "manifest": "a0215002fc1c31712e65"
   },
   "TSLA": {
-    "id": "03eca7a56b841ff74074",
+    "id": "a560999aca754a9700fa",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -137,7 +137,7 @@
       "guidance": {
         "check": "Inspect original dates, range and actual in the ledger.",
         "decision": "pass",
-        "finding": "No matched revenue range in this case. Leave guidance unscored.",
+        "finding": "Vehicle deliveries missed · Energy storage deployed met",
         "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/exhibit9911.htm"
       },
       "impact": {
@@ -159,10 +159,10 @@
         "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/exhibit9911.htm"
       }
     },
-    "manifest": "6723ba48c954acf29b96"
+    "manifest": "ce64b3797884d362dfd8"
   },
   "AAPL": {
-    "id": "51c69034d176515da6c9",
+    "id": "5aec6aadf6d4e4719eae",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -191,7 +191,7 @@
       "guidance": {
         "check": "Inspect original dates, range and actual in the ledger.",
         "decision": "pass",
-        "finding": "No matched revenue range in this case. Leave guidance unscored.",
+        "finding": "4 matched quarters. Mean absolute midpoint error 2.44%, signed bias +2.44%, 0 below range. Test conservative targets against demand surprises. Historical archive only. The last observation predates the case by more than one year.",
         "source": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
       },
       "impact": {
@@ -213,10 +213,10 @@
         "source": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
       }
     },
-    "manifest": "8761b648f1e84d8fd6e6"
+    "manifest": "5e836842793e4475ccf3"
   },
   "MSFT": {
-    "id": "33fd7e6f3da749cde458",
+    "id": "3d0f1d33bcb7ff761afd",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -245,7 +245,7 @@
       "guidance": {
         "check": "Inspect original dates, range and actual in the ledger.",
         "decision": "pass",
-        "finding": "No matched revenue range in this case. Leave guidance unscored.",
+        "finding": "Productivity and Business Processes above · Intelligent Cloud above · More Personal Computing above",
         "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q3/intelligent-cloud-performance"
       },
       "impact": {
@@ -267,10 +267,10 @@
         "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q3/intelligent-cloud-performance"
       }
     },
-    "manifest": "9283e60d5bb27c9cc87c"
+    "manifest": "f5e6fac0f6fdf859ae5e"
   },
   "GOOGL": {
-    "id": "8ae6511cc793496f0cf4",
+    "id": "1018add2692d7ba3cf76",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -299,7 +299,7 @@
       "guidance": {
         "check": "Inspect original dates, range and actual in the ledger.",
         "decision": "pass",
-        "finding": "No matched revenue range in this case. Leave guidance unscored.",
+        "finding": "Q2 cash capex at or above reference · Q3 cash capex at or above reference · Q4 cash capex at or above reference",
         "source": "https://abc.xyz/assets/34/fa/ee06f3de4338b99acffc5c229d9f/2025q1-alphabet-earnings-release.pdf"
       },
       "impact": {
@@ -321,10 +321,10 @@
         "source": "https://abc.xyz/assets/34/fa/ee06f3de4338b99acffc5c229d9f/2025q1-alphabet-earnings-release.pdf"
       }
     },
-    "manifest": "ae529ae35311a791d049"
+    "manifest": "755f4c3412dc96038c60"
   },
   "META": {
-    "id": "84fd46c34774b00521ac",
+    "id": "94cb59706bd1195565c8",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -353,13 +353,13 @@
       "guidance": {
         "check": "Inspect original dates, range and actual in the ledger.",
         "decision": "pass",
-        "finding": "1 matched quarter. Mean absolute midpoint error 4.09%, signed bias +4.09%, 0 below range. Insufficient history for a recurring pattern.",
+        "finding": "4 matched quarters. Mean absolute midpoint error 3.44%, signed bias +3.44%, 0 below range. Test conservative targets against demand surprises.",
         "source": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx"
       },
       "impact": {
         "check": "Compare incremental ad gross profit with new compute spending.",
         "decision": "pass",
-        "finding": "Illustration: quality 54.2, risk 50.0 → 59.4.",
+        "finding": "Illustration: quality 60.4, risk 50.0 → 59.4.",
         "source": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx"
       },
       "organization": {
@@ -375,10 +375,10 @@
         "source": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx"
       }
     },
-    "manifest": "99055394306aaa45e52b"
+    "manifest": "756b2e99d9aa64b1f805"
   },
   "AMZN": {
-    "id": "b24972416ddf2e5bf729",
+    "id": "f7f34ff9cadb0a55af1d",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -407,13 +407,13 @@
       "guidance": {
         "check": "Inspect original dates, range and actual in the ledger.",
         "decision": "pass",
-        "finding": "1 matched quarter. Mean absolute midpoint error 1.58%, signed bias +1.58%, 0 below range. Insufficient history for a recurring pattern.",
+        "finding": "4 matched quarters. Mean absolute midpoint error 1.44%, signed bias +1.44%, 0 below range. Test conservative targets against demand surprises.",
         "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/"
       },
       "impact": {
         "check": "Separate fulfillment expansion from cloud investment.",
         "decision": "pass",
-        "finding": "Illustration: quality 62.5, risk 35.0 → 41.6.",
+        "finding": "Illustration: quality 69.6, risk 35.0 → 41.6.",
         "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/"
       },
       "organization": {
@@ -429,10 +429,10 @@
         "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/"
       }
     },
-    "manifest": "154a7687d297cc1b9ac7"
+    "manifest": "c2e9ea21792608d49f3e"
   },
   "INTC": {
-    "id": "ec151d266f786d5d1bcb",
+    "id": "0d2719098679f60a5ce6",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -461,13 +461,13 @@
       "guidance": {
         "check": "Inspect original dates, range and actual in the ledger.",
         "decision": "pass",
-        "finding": "1 matched quarter. Mean absolute midpoint error 3.83%, signed bias +3.83%, 0 below range. Insufficient history for a recurring pattern.",
+        "finding": "4 matched quarters. Mean absolute midpoint error 2.66%, signed bias +2.02%, 0 below range. Test conservative targets against demand surprises.",
         "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000070/q125_earningsrelease.htm"
       },
       "impact": {
         "check": "Test committed fab spending against external customer volumes.",
         "decision": "pass",
-        "finding": "Illustration: quality 33.3, risk 65.0 → 77.2.",
+        "finding": "Illustration: quality 46.0, risk 65.0 → 77.2.",
         "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000070/q125_earningsrelease.htm"
       },
       "organization": {
@@ -483,10 +483,10 @@
         "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000070/q125_earningsrelease.htm"
       }
     },
-    "manifest": "c471e414ee23b254f199"
+    "manifest": "b82c582eb59da739588b"
   },
   "SMCI": {
-    "id": "04d28a9dbb92807ff7b2",
+    "id": "dbb6dc582ce8317f6950",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -515,13 +515,13 @@
       "guidance": {
         "check": "Inspect original dates, range and actual in the ledger.",
         "decision": "pass",
-        "finding": "No matched revenue range in this case. Leave guidance unscored.",
+        "finding": "4 matched quarters. Mean absolute midpoint error 8.93%, signed bias +8.29%, 0 below range. Test conservative targets against demand surprises. Uses original outlooks and quarterly releases, before any later revisions.",
         "source": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm"
       },
       "impact": {
         "check": "Inspect working capital funding under a delayed filing.",
         "decision": "pass",
-        "finding": "Illustration: quality 33.3, risk 95.0 → 100.0.",
+        "finding": "Illustration: quality 36.5, risk 95.0 → 100.0.",
         "source": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm"
       },
       "organization": {
@@ -537,6 +537,6 @@
         "source": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm"
       }
     },
-    "manifest": "eee56a62b2485c890ed6"
+    "manifest": "ca192ff5176620b3c5b2"
   }
 }

@@ -10,8 +10,8 @@
     "1reviewer": 1
   },
   "calls": 0,
-  "code": "cf3d4d6ce13c2248be78",
-  "created": "2026-12-20T09:58:12+00:00",
+  "code": "7d071008b6a7ea076427",
+  "created": "2026-12-20T10:32:14+00:00",
   "event": {
     "asof": "2025-04-24",
     "context": "Imported observations require human source verification.",
@@ -48,10 +48,10 @@
     "ticker": "1810.HK",
     "title": "Xiaomi Corporation · host research"
   },
-  "id": "845407fa3990aabeaf9d",
+  "id": "ac5bd77093e95a92fdfd",
   "key": "host:d2624cb482d3345057b3",
   "kind": "full",
-  "lease": 1797760872.694057,
+  "lease": 1797762914.230518,
   "limit": 40,
   "mode": "rules",
   "numbers": {
@@ -335,9 +335,9 @@
   ],
   "round": 1,
   "saved": "f58ba88f9e8cc57efac3",
-  "spent": 4.8249028623104095e-05,
+  "spent": 4.170899046584964e-05,
   "stage": "escalated",
-  "token": "c4629345a3b64b87bb1d41c6d8664b9a",
+  "token": "5cc8dbbd2a234455b1bf25c3dded61f5",
   "issues": [],
-  "manifest": "8535478c82f8afa78f79"
+  "manifest": "ba577580441a47c4ae44"
 }

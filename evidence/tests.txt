@@ -33,8 +33,10 @@ test_host_packet (tests.test_engine.Controls.test_host_packet) ... ok
 test_no_fallback (tests.test_engine.Controls.test_no_fallback) ... ok
 test_rejected_tamper (tests.test_engine.Controls.test_rejected_tamper) ... ok
 test_sensitivity (tests.test_engine.Controls.test_sensitivity) ... ok
+test_tracker_cutoff (tests.test_engine.Controls.test_tracker_cutoff) ... ok
+test_tracker_scope (tests.test_engine.Controls.test_tracker_scope) ... ok
 
 ----------------------------------------------------------------------
-Ran 35 tests in 0.690s
+Ran 37 tests in 0.702s
 
 OK

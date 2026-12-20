@@ -1,3 +1,4 @@
+PASS   Tracker and CLI agree for all ten issuers across both metric types.
 PASS   Web and CLI signed scenario -182 bp. Missing local header rejected.
 PASS   CSV preview, PM save and risk lookup agree with CLI.
 PASS   Web pause at 3, CLI resume to 8, web simulation approval and CLI audit.
