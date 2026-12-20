@@ -1,0 +1,29 @@
+{
+  "ticker": "DEMO.SH",
+  "name": "Example Manufacturing (fictional)",
+  "unit": "CNYm",
+  "date": "2025-04-30",
+  "url": "https://example.org/illustration/results",
+  "fact": "Fictional sales were CNY 105m.",
+  "question": "Can the business sustain output?",
+  "counter": "One quarter may reflect timing.",
+  "capital": "Compare investment with realized demand.",
+  "organization": "Review plant-manager continuity.",
+  "shock": "Hypothetical logistics disruption",
+  "response": "Check backup supplier qualification.",
+  "trigger": "Review if the next milestone slips.",
+  "rows": [
+    {
+      "ticker": "DEMO.SH",
+      "unit": "CNYm",
+      "issued": "2025-01-18",
+      "end": "2025-03-31",
+      "reported": "2025-04-30",
+      "low": 90,
+      "high": 110,
+      "actual": 105,
+      "source": "https://example.org/illustration/outlook",
+      "result": "https://example.org/illustration/results"
+    }
+  ]
+}

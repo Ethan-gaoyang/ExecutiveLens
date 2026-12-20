@@ -26,6 +26,7 @@ p.add_argument(
     ],
 )
 p.add_argument("value", nargs="?", default="")
+p.add_argument("--packet", type=Path, help="Local issuer JSON for assess only")
 p.add_argument("--codex", action="store_true")
 p.add_argument("--full", action="store_true")
 p.add_argument("--pause-after", type=int)
@@ -33,6 +34,8 @@ a = p.parse_args()
 d = Desk(Path(os.environ.get("EL_HOME", ROOT / ".runtime")))
 op = a.operation
 x = a.value
+if a.packet and (op!="assess" or a.codex or a.pause_after):
+    p.error("Use --packet with assess in local mode only")
 if op == "init":
     if x:
         rows = read_book(Path(x).read_bytes(), x.lower().endswith("xlsx"))
@@ -42,9 +45,15 @@ if op == "init":
     r = d.summary()["portfolio"]
 elif op == "assess":
     t = x.strip().upper()
-    if t not in d.summary()["cases"]:
+    if a.packet:
+        try:
+            r = d.assess_host(json.loads(a.packet.read_text()),t)
+        except (ValueError,KeyError,TypeError,AttributeError,OSError) as exc:
+            p.error("Invalid local research packet: "+str(exc))
+    elif t not in d.summary()["cases"]:
         p.error("No dated case. Use the leadership skill with public evidence for a new issuer.")
-    r = d.start("case:"+t, "codex" if a.codex else "rules", True, a.pause_after, issuer=t)
+    else:
+        r = d.start("case:"+t, "codex" if a.codex else "rules", True, a.pause_after, issuer=t)
 elif op == "research":
     if x and x not in ("policy", "update"):
         feed = d.summary()["feed"]

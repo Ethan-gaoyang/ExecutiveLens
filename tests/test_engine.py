@@ -411,6 +411,22 @@ os._exit(31 if len(r['results'])==3 else 2)"""
             with self.assertRaises(ValueError):
                 self.d.start(key,issuer="TSLA")
 
+    def test_host_packet(self):
+        custom=load("plugin/skills/el-leadership/example.json")
+        r=self.d.assess_host(custom,"DEMO.SH")
+        self.assertEqual((r["stage"],len(r["results"])),("escalated",8))
+        case=r["event"]["leadership"]
+        self.assertEqual((case["guidance"]["bias"],case["scores"]),(5,None))
+        with self.assertRaises(ValueError):
+            self.d.start(r["key"],mode="codex")
+        custom["rows"][0]["unit"]="USDm"
+        with self.assertRaises(ValueError):
+            self.d.assess_host(custom,"DEMO.SH")
+        custom["rows"][0]["unit"]="CNYm"
+        custom["rows"][0]["reported"]="2025-05-01"
+        with self.assertRaises(ValueError):
+            self.d.assess_host(custom,"DEMO.SH")
+
     def test_sensitivity(self):
         from engine.leadership import score
         base=[3]*6

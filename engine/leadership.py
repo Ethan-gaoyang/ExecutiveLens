@@ -79,7 +79,7 @@ def role_output(role, event, prior):
                     ("director","guidance","organization","governance","external","cross","impact")),
                 "Missing handoff")
         require(calibration(c["rows"]) == c["guidance"]
-                and score(c["assumptions"], c["guidance"]["score"]) == s, "Recompute before release")
+                and (score(c["assumptions"], c["guidance"]["score"]) if c["assumptions"] is not None else None) == s, "Recompute before release")
     findings = {
         "director": (c["question"], "Use only evidence available by "+c["date"]+"."),
         "guidance": (c["guidance"]["note"], "Inspect original dates, range and actual in the ledger."),
@@ -88,7 +88,7 @@ def role_output(role, event, prior):
         "organization": (c["organization"], "Corroborate with operating outcomes and independent reporting."),
         "external": (c["shock"]+" is a stress assumption.", c["response"]),
         "cross": (c["counter"], "Challenge attribution. Multiple issuer releases still represent one issuer."),
-        "impact": (f"Illustration: quality {s['quality']:.1f}, risk {s['base']:.1f} → {s['risk']:.1f}.",
+        "impact": (f"Illustration: quality {s['quality']:.1f}, risk {s['base']:.1f} → {s['risk']:.1f}." if s else "No analyst assumptions. Numerical assessment withheld.",
                    c["capital"]),
         "reviewer": ("Matched issuer, seven handoffs and recomputed indicators. Assumptions need PM review.",
                      c["trigger"])
@@ -96,3 +96,50 @@ def role_output(role, event, prior):
     finding, check = findings[role]
     return dict(finding=finding, check=check, decision="pass", source=c["url"])
 
+
+
+def imported_case(data, issuer, today):
+    """Validate a host agent's new issuer packet. All inputs remain unverified."""
+    from datetime import date
+    import math
+    import re
+    from urllib.parse import urlsplit
+
+    def day(d):
+        return date.fromisoformat(d).isoformat()
+
+    def link(url):
+        u = urlsplit(url)
+        require(u.scheme == "https" and u.hostname and not u.username and not u.password,
+                "Public HTTPS source required")
+        return url
+
+    require(isinstance(data,dict) and data.get("ticker")==issuer and
+            re.fullmatch(r"[A-Z0-9.:-]{1,22}",issuer), "Company evidence mismatch")
+    fields = ("name","question","fact","counter","response","capital","organization","trigger","shock")
+    c = {k: data[k].strip() for k in fields}
+    require(all(0 < len(x) <= 1200 for x in c.values()), "Invalid case text")
+    c.update(ticker=issuer, date=day(data["date"]), url=link(data["url"]))
+    require(c["date"] <= today, "Future evidence")
+    currency = data["unit"]
+    require(currency in ("CNYm","HKDm","USDm"), "Use a single currency in millions")
+    rows = []
+    for r in data.get("rows",[]):
+        require(r["ticker"] == issuer and r["unit"] == currency, "Issuer or unit mismatch")
+        issued,end,reported = [day(r[k]) for k in ("issued","end","reported")]
+        require(issued < end <= reported <= c["date"] and
+                all(x["end"] != end for x in rows), "Invalid target dates")
+        lo,hi,actual = [r[k] for k in ("low","high","actual")]
+        require(all(type(x) in (float,int) and math.isfinite(x) and 0<x<1e12
+                    for x in (lo,hi,actual)) and lo<hi, "Invalid amount")
+        rows.append(dict(issued=issued,end=end,reported=reported,mid=(hi+lo)/2,
+                         width=(hi-lo)/2,unit=currency,actual=actual,
+                         source=link(r["source"]),result=link(r["result"])))
+    g = calibration(rows)
+    inputs = data.get("assumptions")
+    c.update(rows=rows, unit=currency, guidance=g, assumptions=inputs,
+             scores=score(inputs,g["score"]) if inputs is not None else None)
+    return dict(id="HOST-"+issuer, ticker=issuer, source=c["url"], published=c["date"],
+                asof=c["date"], kind="full", status="unverified", sensitive=True,
+                title=c["name"]+" · host research", text=c["fact"], leadership=c,
+                context="Imported observations require human source verification.")

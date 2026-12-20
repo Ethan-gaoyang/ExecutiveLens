@@ -312,8 +312,19 @@ class Desk:
                 self.log(c, e["id"], "private-intake", {"kind": e["kind"]})
         return self.start(e["id"])
 
+    def assess_host(self, data, issuer):
+        from .leadership import imported_case
+        e = imported_case(data,issuer,now()[:10])
+        key = "host:"+digest(e)
+        with self.db() as c:
+            put(c,key,e)
+        return self.start(key,full=True,issuer=issuer)
+
     def packet(self, c, key):
-        if key.startswith("case:"):
+        if key.startswith("host:"):
+            e = get(c,key)
+            require(e and key=="host:"+digest(e), "Host packet changed")
+        elif key.startswith("case:"):
             from .leadership import packet
             e = packet(key[5:])
         elif key in ("policy", "update"):
@@ -353,7 +364,7 @@ class Desk:
             b = book(c)
             n = stress(b)
             require(
-                key in ("policy", "update") or key.startswith("case:")
+                key in ("policy", "update") or key.startswith(("case:","host:"))
                 or e["ticker"] in [x["ticker"] for x in b["rows"]],
                 "Issuer outside mandate",
             )
