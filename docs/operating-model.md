@@ -4,6 +4,8 @@
 
 The fund pays for a reproducible decision about what to investigate. One issuer can beat guidance repeatedly while a change in oversight raises a different concern. The PM needs both records, the exposure and a specific fact that would change the view. ExecutiveLens keeps claim strength, economic assumptions, data freshness and workflow status separate.
 
+The [product specification](ExecutiveLens-spec.md) defines quality, vulnerability and the external shock interaction. The exposure role checks preparedness as part of organizational quality. No separate standalone geopolitical score enters quality. The portfolio loss example is independent of these indicators.
+
 ## Decision rights
 
 ~~~text
@@ -56,10 +58,10 @@ Each live role uses a separate Codex CLI request with a structured response cont
 ## Financial conventions
 
 - Guidance uses USD millions. M0 equals the prior release's next-quarter midpoint. M1 multiplies M0 by one plus the mean of the latest four known values of (actual − midpoint) / midpoint for the issuer. The alternate window is eight. A pair becomes historical only when its result has been published. MAE is in USD millions and MAPE uses actual sales as the denominator. Point-only guidance has no interval hit. New IR releases require source maintenance and a fresh extraction.
-- The policy exercise adds each incremental revenue adjustment once. The $300m total restriction includes $200m already in guidance. After a separate $200m hypothetical bias haircut the forecast becomes $9,700m. A new $65m order raises the linked version to $9,765m. The bias haircut is disputed in the recorded trial.
+- The policy exercise adds each incremental revenue adjustment once. The $300m total restriction includes $200m already in guidance. After a separate $200m hypothetical bias haircut the forecast becomes $9,700m. With PM adoption and approval a further $150m reduction is carried forward. New orders add $65m to $9,550m for $9,615m. With rejection the same orders increase $9,700m to $9,765m. The bias haircut is disputed in the recorded trial.
 - Signed book P&L in bp equals the sum of signed weight in percentage points times shock in percentage points. Multiply by NAV and divide by 10,000 for USD. The cap subtracts other adverse losses without crediting assumed gains. Missing shocks reduce covered gross and suppress the full-book verdict. Zero or beneficial shocks have no loss-based cap.
 - The optional abnormal-return function expects pre-aligned daily stock and benchmark returns in decimals. It sums their differences over 1, 3 and 5 rows. The included series is synthetic and independent of the policy notice timing. There is no market-calendar alignment service, causal inference or automatic conversion from a revenue shock to a price forecast.
 
 ## Scope versus the design
 
-The archived design includes planned bulk text feeds, broad peer coverage, full guidance revisions, automatically aligned prices, detailed relationship graphs and a long forward validation experiment. The implementation uses two historical guidance series, SEC indices, manual evidence, one selected governance chronology and fixed simulated cross-company relationships. The prospective study and human benchmarking remain open. No empirical estimate of a person's reliability or the probability of a future scandal is offered.
+The longer-term scope includes bulk text feeds, broad peer coverage, full guidance revisions, automatically aligned prices, detailed relationship graphs and a long forward validation experiment. The implementation uses ten dated leadership cases, two multi-quarter guidance series, three single pairs, SEC indices, manual evidence, one selected governance chronology and fixed simulated cross-company relationships. The prospective study and human benchmarking remain open. No empirical estimate of a person's reliability or the probability of a future scandal is offered.

@@ -1,20 +1,27 @@
 # ExecutiveLens
 
-**朱高阳 · Gaoyang Zhu · 26210660100**  
+**Gaoyang Zhu · 26210660100**
+
 AI Coding in Finance · Fall 2026 · Individual final project  
 GitHub · [Ethan-gaoyang/ExecutiveLens](https://github.com/Ethan-gaoyang/ExecutiveLens)
 
-Agents to measure how reliable the management is in delivering the company's expected future performance under changing internal and external conditions?
+**How does leadership create value over time, and which vulnerabilities could impair the investment thesis in the next quarter?**
 
-**Which management commitments deserve attention today, and how much portfolio risk depends on them?**
+**Start here.** Extract the ZIP and open [START HERE.html](START%20HERE.html) or [evidence/Walkthrough.html](evidence/Walkthrough.html) in a browser. Select one of ten historical cases or type Apple or TSLA. Open the Research Brief, change the shock and preparedness controls, and replay the eight research roles. Try both decision branches in Operations. No account or installation is needed for these activities.
 
-[Open the interactive offline sample](evidence/Walkthrough.html) · [Team and workflow diagrams](docs/design.html#s02) · [Implementation note](docs/operating-model.md) · [Verification record](evidence/README.md) · [中文演示稿](docs/demo-zh.md)
+[Reviewer guide](docs/reviewer-guide.md) · [Team and workflow diagrams](docs/design.html#s02) · [Financial methodology](docs/ExecutiveLens-spec.md) · [Operating model](docs/operating-model.md) · [Verification evidence](evidence/README.md)
 
 ![ExecutiveLens portfolio desk](evidence/overview.png)
 
 ## Customer and product
 
-ExecutiveLens serves a fundamental long/short equity fund. A PM may hold several businesses exposed to the same export rule, with one of them sold short. A filing alone cannot tell the PM whether earlier guidance already included the rule, whether management can mitigate it, or whether the short would gain. ExecutiveLens connects the research questions to a dated evidence register and a user-defined stress scenario.
+A fundamental equity long/short PM receives a dated leadership brief and an actionable question for follow-up. Analysts compare original guidance with reported outcomes, challenge management attribution, evaluate the strength of a response to an external shock and identify a disclosure that could change the thesis. The owner sets risk assumptions and decides what goes into the forecast.
+
+**Historical research library.** NVIDIA, Apple, Microsoft, Alphabet, Amazon, Meta, Tesla, AMD, Intel and Super Micro Computer. Quality and risk are separate illustrative indicators. The eight scenario inputs are teaching assumptions. Income projections, portfolio weights and share-price shocks are separate exercises. The library and the sample book have different constituents.
+
+**Evidence boundaries.** Five cases have paired public revenue outlooks and actuals. Only NVIDIA and AMD have enough observations for the guidance subscore. The Company page uses only pairs available by its displayed date. The Guidance tab uses a longer calibration dataset. The issuer brief is a research prompt for a human analyst. The app does not estimate a causal executive contribution to returns.
+
+**Continuous monitoring.** A PM may hold several businesses exposed to the same export rule, with one of them sold short. A filing alone cannot tell the PM whether earlier guidance already included the rule, whether management can mitigate it, or whether the short would gain. ExecutiveLens connects the research questions to a dated evidence register and a user-defined stress scenario.
 
 The PM gets a review queue, a morning brief, a weekly recap and conditional exposure limits. Analysts can check original releases, document counterevidence, record a decision and reopen a case. The direct output is a prioritized research decision. No orders, automated target positions, claims about private conduct or expected investment returns are produced.
 
@@ -56,9 +63,9 @@ npm ci
 | Guidance | Switch NVDA and AMD. Click a midpoint and an actual | Two issuer releases per pair. The table compares the published range, an initial historical adjustment and actual revenue. |
 | Stress test | Change an input, clear a shock or import the sample CSV | Preview before PM confirmation. Blank shocks suppress full-book clearance and conditional caps. Restore example before the simulation. |
 | Operations | Click Eight-role replay | Real recorded responses to a fictional notice. Two unresolved checks hold the case. No live calls. |
-| Operations | Click LAB-01 pause after 3, then resume, then PM approve simulation. Click LAB-02 update | Three saved results become eight. The earlier $9,700m scenario is preserved. A linked five-role revision reaches $9,765m. |
+| Operations | In the local app, start LAB-01, resume after three roles, adopt or reject the adjustment and approve. Then start LAB-02 | Eight roles finish. Approval preserves 9,550 or 9,700 USDm. A further 65 yields 9,615 or 9,765. The offline file replays both paths. |
 | Operations | Click evaluate | The alternate calibration increases both errors, so the active method stays. |
-| Ask Copilot | Ask “NVDA 仓位风险”, “AMD 营收指引” or “Why was LAB-01 held?” | Bilingual keyword lookup against local data. New research is a separate action. |
+| Ask Copilot | Ask “NVDA position risk”, “AMD guidance” or “Why was LAB-01 held?” | Keyword lookup against local data. New research is a separate action. |
 
 Identical evidence, portfolio, mode, scope, engine version and method resolve to the same run. Repeated clicks do not replay an already completed step. For a fresh demonstration without erasing prior history, start a new terminal in the project root, set EL_HOME to a new private directory and use a free port. Use the same EL_HOME in each shell when comparing entry points.
 
@@ -80,31 +87,36 @@ EL_PORT=8720 sh start.command
 
 | Mode | Inputs and authority |
 |---|---|
-| rules | Default. Offline deterministic calculations, role templates and review checks. Only the teaching exercise has a PM simulation sign-off. |
+| rules | Default. Offline deterministic calculations, role templates and review checks. Only confirmed teaching packets qualify for PM simulation sign-off. |
 | recorded | Eight actual Codex responses stored in [evidence/codex](evidence/codex/README.md). The data packet is synthetic. The recording can be inspected without a login. |
 | codex | Optional. Requires an installed, authenticated Codex CLI with support for the flags in [engine/agents.py](engine/agents.py). A request uses account quota. Set EL_CODEX=1 before launch to expose manual web controls. CLI research uses an explicit --codex flag. The trial script also calls the model. |
 
-The live adapter passes one public filing packet or a simulation, the forecast when present and permitted prior findings. Individual positions and custom analyst notes are excluded from the request payload. Never include confidential material. Calls run in a temporary read-only work area. A missed deadline, quota error or invalid response can block a case. Restore service and use resume on the same ID. There is no assumption of automatic provider recovery. A worker lease lasts 180 seconds. A new run is required when pinned inputs change. Canceled and exhausted cases do not silently restart.
+The live adapter passes one public filing packet, dated research case or simulation, the forecast when present and permitted prior findings. Individual positions and custom analyst notes are excluded from the request payload. Never include confidential material. Calls run in a temporary read-only work area. A missed deadline, quota error or invalid response can block a case. Restore service and use resume on the same ID. There is no assumption of automatic provider recovery. A worker lease lasts 180 seconds. A new run is required when pinned inputs change. Canceled and exhausted cases do not silently restart.
 
 ### Structured adjustment protocol and the PM gate
 
-The gap this closes: agent findings used to end at the UI layer while financial parameters came from hand-written packets. Now the impact role can emit a structured proposal — `{mechanism, amount, evidence_id, confidence}` — as part of its schema-validated output. The run then holds at a new `proposed` stage: **the forecast is not repriced until a human decides**.
+The impact role can emit a structured proposal — `{mechanism, amount, evidence_id, confidence}` — as part of its schema-validated output. The run then enters `proposed`. **The forecast is not repriced until a human decides**.
 
 - **Adopt** adds the proposal as one extra bridge row, recomputes the forecast, keeps the pre-adoption value for comparison, and records `adopted_by`/`adopted_at` in the audit trail.
 - **Reject** records the decision and proceeds with the packet-based numbers.
 - Either way the decision is hashed into the run manifest; tampering with it breaks the approve-time verification (`Forecast mismatch` / `Changed research`).
-- The proposal must cite `evidence_id` matching the packet id, amounts are bounded, and confidence is clamped to 0–1. Nothing the model says can move a number without a named human approving it.
+- The proposal must cite `evidence_id` matching the packet id, amounts are bounded, and confidence is restricted to 0–1. Nothing the model says can move a number without a named human approving it.
 
-The Company page carries a one-click **Assess this company** panel (pick any issuer, choose rules/recorded/codex, run the full loop) and a **Commitment ledger** (管理层承诺台账): one row per dated guidance promise with the original source link, the reported actual, signed deviation and in-range/missed status — the credibility base every bias number and M1 forecast traces back to. Companies without a dated guidance record show 待人工录入 instead of a fabricated score.
+**Company research** uses named historical packets and a commitment ledger. In the local app, Run assessment sends the issuer through the same eight-role controller as the CLI. Identical runs reopen their saved record. The offline file replays those outputs. The conditional sensitivity test is temporary and never overwrites an approved decision. Registry-only filings stay separate from the cases. No automatic full-text search is implied.
 
-### CLI and optional Codex plugin
+### New issuers and optional Codex plugin
 
-[Plugin installation and seven skill instructions](plugin/README.md) use the same el.py and controller as the web application. Plugin installation is optional. These examples use the local book and no new model calls.
+Use [el-leadership](plugin/skills/el-leadership/SKILL.md) in a compatible host to collect evidence for a new issuer. The included Xiaomi packet illustrates a Hong Kong filing denominated in RMB. Imports use the same Python harness with strict date and unit checks, skip scoring when priors are missing and finish on an unverified hold. A host must supply the search tools. The desktop case picker is limited to the curated library.
+
+
+[Plugin installation and eight skill instructions](plugin/README.md) use the same el.py and controller as the web application. Plugin installation is optional. These examples use the local book and no new model calls.
 
 ~~~sh
+.venv/bin/python el.py assess AAPL
+.venv/bin/python el.py assess 1810.HK --packet examples/xiaomi-host.json
 .venv/bin/python el.py stress
 .venv/bin/python el.py guidance AMD
-.venv/bin/python el.py ask "NVDA 仓位风险"
+.venv/bin/python el.py ask "NVDA position risk"
 .venv/bin/python el.py brief
 .venv/bin/python el.py review
 ~~~
@@ -121,9 +133,10 @@ The commands below reproduce the offline tests. The second creates an isolated l
 
 | Path | Purpose |
 |---|---|
-| [docs/operating-model.md](docs/operating-model.md) and [docs/design.html](docs/design.html) | Implemented roles, workflow, permissions and annotated diagrams. [Original scope](docs/ExecutiveLens-spec.md) preserves the initial design, including ambitions beyond the prototype. |
+| [docs/operating-model.md](docs/operating-model.md) and [docs/design.html](docs/design.html) | Implemented roles, workflow, permissions and annotated diagrams. [Product specification](docs/ExecutiveLens-spec.md) documents the scoring and limitations. |
 | [engine/roles.json](engine/roles.json), [engine/agents.py](engine/agents.py), [engine/trial.py](engine/trial.py) | Role prompts, routing, schema, model adapter and opt-in eight-role experiment |
 | [engine/harness.py](engine/harness.py) | SQLite transactions, leases, reviews, notifications, approval checks and method rollout |
+| [engine/leadership.py](engine/leadership.py), [case inputs](examples/leadership.json) and [brief interface](frontend/leadership.jsx) | Dated company packets, revenue calibration, sensitivity and new-issuer validation |
 | [engine/finance.py](engine/finance.py), [engine/signals.py](engine/signals.py) | Signed portfolio calculations, forecast evaluation, publication cutoffs and triage |
 | [engine/feed.py](engine/feed.py), [engine/ir.py](engine/ir.py), [examples](examples/) | SEC updates, paired historical issuer releases and teaching inputs. Running the two source modules directly refreshes tracked fixtures. Use a separate copy. |
 | [app.py](app.py), [frontend/main.jsx](frontend/main.jsx), [engine/desk.py](engine/desk.py), [el.py](el.py) | Local API, React desk, evidence lookup and CLI |

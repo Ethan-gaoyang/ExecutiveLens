@@ -1,5 +1,5 @@
 # ExecutiveLens | approved design and build plan
-2026-12-20 • Individual project. Full Q1–43 design in docs/ExecutiveLens-spec.md, originally issued for review and subsequently approved. The README and actual evidence will distinguish tested features from design targets.
+2026-12-20 • Individual project. See docs/ExecutiveLens-spec.md for the revised product decisions and assumptions. The README and actual evidence will distinguish tested features from design targets.
 
 1. Isolate the demo. Use fictional positions, public source identifiers, no brokerage access. Implement signed exposure, forecast snapshots and tests.
 2. Implement an event → evidence → independent review → PM decision workflow with eight roles and deterministic gates. Separate live, synthetic and replay modes.

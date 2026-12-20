@@ -1,271 +1,44 @@
-# ExecutiveLens 设计评审稿
+# ExecutiveLens | Leadership intelligence for fundamental investors
 
-AI Coding in Finance · Final Project　/　v0.9　/　Q1–Q43 已讨论
+**Product owner:** Gaoyang Zhu · 26210660100
 
-**管理层能兑现市场预期吗？如果不能，哪些持仓会让组合超出风险预算？**
+**Decision:** Which leadership assumptions deserve further research before the investment team changes its exposure?
 
-ExecutiveLens 帮助基本面多空股票基金追踪管理层承诺，识别可能影响兑现的内外部变化，并估算相关持仓在不同情景下的损益。基金经理决定风险预算与投资行动，分析师负责核查证据。系统不下单。
+## Customer and product
 
-**评审状态**　七轮决定已汇总，等待整体设计确认。以下是拟开发的原型规格。示例使用虚构数据，所有测试和效果指标均待实际运行。新增的技术默认值在文末单列。本文不是完成证明。
+A fundamental long/short fund may underwrite the same platform launch for several quarters. The analyst tracks the product, the PM sets exposure, and compliance developments can change the economics overnight. The team needs to know which previous assumption still holds, where management has discretion and which new facts justify reopening a thesis. A single headline or earnings beat leaves those questions open.
 
-## 01　产品围绕一次持仓复核展开
+ExecutiveLens delivers a dated issuer brief with evidence, a counterargument, a change trigger and an owner decision. The desk also tracks disclosures, queues reviews and prices a separate synthetic portfolio shock. No role can place orders. The investor retains responsibility for position size, forecasts, shock selection, risk budget and acceptance.
 
-**交付给 PM 的第一条信息应该说明，哪一笔风险敞口发生了变化，为什么值得现在复核。** 对每一条预警，用户都可以查到原始证据、反证、计算过程、最近更新时间、缺失数据、下一项验证条件和负责人。
+## Two questions, two horizons
 
-| 使用场景 | 基金经理拿到什么 | 分析师接下来做什么 |
-|---|---|---|
-| 开盘前 | Morning Risk Brief，按对组合的影响列出优先复核事项 | 核查原始公告、分歧和未确认假设 |
-| 事件发生 | Critical Alert，先呈现核实事实，后续补充已审核影响 | 检查直接持仓、上下游、对手及共同政策敞口 |
-| 财报季 | 原始指引、修订、初始预测、滚动预测、可选一致预期与实际值 | 解释误差，提议调整假设，保留每一版 |
-| 周末 | Weekly Portfolio Review，列出风险升级、解除、误报和未解决事项 | 确认待办，检查模型表现和覆盖缺口 |
-| 临时提问 | 在 Dashboard、Copilot 或 Codex 中查询同一版本 | 需要新分析时提交任务，结果回写同一研究档案 |
+**Long-term quality.** Can management execute a strategy, allocate capital, maintain an effective organization and guide investors reliably? Look for decisions that precede outcomes. Separate market demand and product advantages from management choices. Record board oversight, succession, workforce continuity and business-relevant conduct with dated evidence. Employee accounts require independent corroboration and never determine a score by themselves.
 
-### 一张可验收的风险卡片　/　全部为模拟值
+**Near-term downside.** What vulnerability already exists, what could activate it, and how well can the organization recover? A persistent concentration of authority and a new departure have different meanings. Keep the initial observation, disagreement, next test and closing condition. A high sensitivity score prompts investigation. It cannot establish that a crisis will occur.
 
-一项出口限制在原始指引发布后扩大。持仓 A 的指引已经涵盖旧限制，只有新增范围可以进入滚动预测。供应商 B 与竞争者 C 通过有出处的关系被纳入同一压力情景。分析师需要核查订单能否转移，政策生效日是否晚于目标财季，以及现有库存是否可以缓冲。
+## How the teaching indicators work
 
-| 标的 | 带符号权重 | 压力情景股价变动 | 组合影响 | 重要解释 |
-|---|---:|---:|---:|---|
-| A 多头 | +8% | −15% | −120 bp | 直接受限 |
-| B 多头 | +4% | −8% | −32 bp | 订单减少的条件情景 |
-| C 空头 | −3% | +10% | −30 bp | 竞争对手受益，空头亏损 |
-| 合计 | | | **−182 bp** | 三笔持仓同一情景，其他持仓在本例假定不变 |
+Inputs in [leadership.json](../examples/leadership.json) are illustrative analyst priors. They do not constitute estimates of executive performance derived from filing text. The interface separates a public observation from an investment question. Cases have different cutoffs. Never rank them as current cross-sectional evidence.
 
-按 10 亿美元 NAV，压力损失为 1,820 万美元。若共同事件预算为 100 bp，超额 82 bp。**优先复核 A，同时检查 B 和 C 能否真正对冲。** 若只调整 A、其余冲击不变，A 可用预算为 38 bp，对应情景仓位上限约 2.53%。这不是目标仓位。若其他持仓已耗尽预算，系统标记需要组合级复核。
+The eight integers are execution, capital allocation, organization, structural vulnerability, emerging signals, internal resilience, external shock severity and preparedness. Each integer maps from 1–5 to 0–100 in increments of 25. Larger means more of that attribute. Internal resilience covers succession and control redundancy. Preparedness covers the specific external scenario.
 
-如果 A 的营收指引中点为 100 亿美元，历史偏差修正 −2 亿、新限制净增量 −1 亿，滚动营收情景为 97 亿美元。股价冲击 −15% 是另行指定的压力假设，不能从营收下调 3% 直接推出。缺少可靠增量数据时只显示情景，不改正式预测。
+- Organizational readiness averages organization and preparedness. Quality equally weights execution, capital allocation, readiness and, when at least four comparable periods exist, guidance. Missing guidance is omitted from the denominator. Zero observations never imply zero credibility.
+- For dated pairs let g be the original revenue midpoint, a the first comparable actual and b the original lower bound. Signed error = 100 × (a − g) / g. Accuracy reports the mean absolute error in percentage points. Reliability tracks the fraction with a ≥ b. Worst shortfall is the maximum of zero and b − a across periods.
+- Teaching guidance points = 60 × max(0, 1 − mean absolute error / 10) + 40 × reliability. The 10% tolerance is a design choice. Signed bias remains visible because repeated upside could reflect conservative guidance or demand shocks.
+- Base risk = 0.4 × vulnerability + 0.4 × signals + 0.2 × (100 − internal resilience). The shock multiplier = 1 + 0.5 × severity × (1 − preparedness), using fractions from zero to one. Risk is capped at 100. Neither the 0.5 coefficient nor the 45 and 70 review thresholds has been calibrated. Shock intensity alone never reduces quality.
+- Example with base risk 50 and maximum shock severity: weak, midpoint and strong preparedness produce 75, 62.5 and 50 points. The control for preparedness changes the incremental shock once. The two headline indicators are never added.
+- Revenue guidance and the signed portfolio stress remain separate. Computing a stock return from a sales adjustment would require an explicit valuation model.
 
-## 02　八个角色共同回答一个投资问题
+## Public evidence
 
-**组织图**　研究总监组织工作。四个专业角色独立提交证据，交叉核查后再估算财务影响。审核人收到冻结版本，不能改写原稿。Controller 管理权限、状态和交付。
+The historical cases use issuer disclosures available by each displayed cutoff. The source link accompanies each observation. NVIDIA and AMD use the historical release pairs up to their respective cutoffs. Amazon, Meta and Intel each include one original Q1 2025 range and the following actual result. Apple, Alphabet, Microsoft, Tesla and SMCI illustrate other operating or governance questions. Missing ranges describe the material in this prototype. They make no claim that management never guides.
 
-~~~text
-                    Founder / PM
-               授权、预算、重大事项审批
-                         │
-                 Research Director
-                    拆解与分配
-       ┌───────────┬─────┴─────┬────────────┐
-    Guidance   Governance   Org Health   External Risk
-    收入承诺      治理与人事     组织执行      政策与监管
-       └───────────┴─────┬─────┴────────────┘
-                  Cross-Evidence
-                   查证据与反证
-                         ↓
-                  Financial Impact
-                  构建冲击与假设
-                         ↓
-               Independent Reviewer
-                   通过或具名退回
-                         ↓
-             Controller → 审批 → 交付
-~~~
+For a new issuer use the [research skill](../plugin/skills/el-leadership/SKILL.md). The host locates disclosures and distinguishes first publication from event date. Keep revisions separate and check reporting basis, currency, units, scope and quarter. An import without comparable revenue guidance leaves that section unscored. Unsupported analyst assumptions may be omitted entirely. Imported packets remain on hold for source verification.
 
-| 角色 | 输入及知识来源 | Skill 与受控工具 | 输出、权限及交接 |
-|---|---|---|---|
-| Research Director | 用户问题、组合授权范围、上次状态 | 任务分解、查依赖、提议路由 | 提交研究计划，不能放宽权限或预算 |
-| Guidance Analyst | 财报、指引修订、电话会和历史承诺 | 指引提取、口径映射、误差计算器 | 提交承诺台账和修正建议，不覆盖旧预测 |
-| Governance Analyst | 10-K、8-K、DEF 14A、董事会与司法材料 | 继任评估、利益冲突、内控变化比较 | 提交公司治理发现，分开记录指控、回应和事实 |
-| Organizational Health Analyst | 已授权人员汇总、员工评价、工会公告及媒体采访 | 异常流动、劳资事件、主题归类与去重 | 提交组织执行线索，不单独给个人定性或改变仓位 |
-| External Risk Analyst | 政策原文、监管决定、诉讼进度和公司回应 | 地缘政治、规则适用性、经营敞口映射 | 提交总敞口、已计入部分、应对措施及剩余风险 |
-| Cross-Evidence Analyst | 专家证据包、原始材料、财务数据、关系图 | 来源追踪、时点对齐、反例搜索 | 提交分歧表和待核查问题，不能修改来源 |
-| Financial Impact Analyst | 已核实事实、预测基准、持仓快照和预算 | 情景桥接、可比事件筛选、调用 Python | 提交预测与压力草案，不改投资假设或下单 |
-| Independent Reviewer | 同一冻结候选、原文、计算和评审标准 | 独立复核、反方解释、数值复算 | 只能提交通过、退修或证据不足，不能自改自批 |
+## Acceptance and improvement
 
-每个 Agent 只读所属任务的必要材料，只写独立候选区。不同上下文不能保证错误相互独立。每次调用均关联角色、任务 ID、轮次、输入版本与产物，实际权限由工具入口和运行环境执行。
-
-## 03　从客户请求到交付的工作流
-
-~~~text
-导入持仓 / 加入观察池 / 定时扫描 / 手动刷新 / 对话请求
-                     ↓
-        核对权限、数据时点、预算和输入版本
-                     ↓
-     事件去重 → 无变化则记检查时间，保留原结论
-                     ↓
-   首次覆盖完整研究 / 新事件只派发受影响的专业角色
-                     ↓
-      已核实事实 → 初步通知，标明尚未评估的影响
-                     ↓
-      证据交叉验证 → Python 复算 → 独立审核
-                     ↓                     ↘
-            通过必要审批                 退修或暂停
-                     ↓
-        同一版本同步 Dashboard、Chat、Plugin
-                     ↓
-         实绩到达 → 对账 → 错误归因 → Evo
-~~~
-
-**依赖及交接**　Router 只选择必要角色。CFO 离职先交治理与组织健康；罢工先交组织健康，出现交付影响才追加指引分析；出口限制先交外部风险及指引。涉及持仓的重大新结论必须经过交叉核查、金融复算和独立审核。拒绝后仅重跑受影响的步骤，最多三轮审核。
-
-**两阶段发布**　来源、时点、主体与事实核查通过后，通知中心先展示非敏感事实、敞口及未决问题。重大个人负面事项必须先由人批准。未经审核的情景与正式预测分栏存放。正式结论只引用通过相应检查和审批的版本。撤回原结论时，原卡片带更正标志并链接新版。
-
-**关系传导**　限定客户与供应商、竞争对手、共同监管三类边。每条边附出处、日期、方向与适用范围。图上相邻只触发复核；传导假设、影响方向和幅度需要另行验证。同一事件影响同一证券多条路径时先合并净影响，再计入组合一次。
-
-## 04　数据、状态与更新
-
-| 数据层 | 计划来源 | 缺失时处理 |
-|---|---|---|
-| 核心自动获取 | SEC 10-K、10-Q、8-K、DEF 14A，公司 IR 指引，历史行情 | 逐源记录覆盖期和失败原因；不能核验则阻断相关数值 |
-| 增强数据 | 监管公告、法院材料、电话会、新闻、工会与员工采访 | 自动获取可用公开材料，支持上传有权使用的文件 |
-| 可选授权 | 一致预期、研报、员工评价、人员汇总 | 显示缺失，不补零，不进行对应比较 |
-
-员工评价只作内部风险旁证。多个转载回溯至同一原始线索。罢工计划、实际停工和确认产量损失分别记录。外部政策、公司暴露和管理层应对分别判断。对未经核实的私人关系不作推断，不收集与经营无关的个人资料。
-
-### 核心数据契约
-
-| 记录 | 最少保存内容 |
-|---|---|
-| Portfolio snapshot | portfolio_id、版本、净值、基准币种、时点、风险预算、证券、方向、权重、可选成本与投资逻辑 |
-| Evidence | evidence_id、原始出处、引文定位、事件日、首次公开时间、抓取时间、版本摘要、同源组、证据状态 |
-| Guidance | 公司、目标财季截止日、口径、币种、单位、上下限、中点、发布与修订时点、来源 |
-| Forecast | 预测时点、输入快照、基准、每项增量与证据、模型版本、审核状态、实绩链接 |
-| Finding / scenario | 事件 ID、受影响证券、关系依据、反证、置信程度、冲击假设、下一核查条件、审核人 |
-| Run / delivery | 任务与尝试 ID、父任务、版本、预算、开放问题、下一步、产物摘要、检查结果、审批及交付清单 |
-
-**三层记忆**　公司档案保存公开承诺和研究事件；组合档案隔离持仓、客户假设和审批；系统档案只保存可复用的错误样本、规则与评估记录。后台运行期间按配置检查更新，暂停后依各源最后成功检查时间补查。重复触发不重复建单。通知中心支持每日简报、重大预警和周报，默认不外发。
-
-**不要混淆四种状态**　风险等级 Normal / Watch / Review / Escalated；证据结论未核实、被指控、调查中、争议、确认或解除；数据状态 Current / Stale / Missing / Failed；工作流状态运行、待审核、暂停、需恢复、耗尽、取消或完成。确认的是指控存在，不能自动改为确认指控属实。风险下降或事件解除保留原因和时间。
-
-## 05　金融计算与可检验的假设
-
-**确定性计算由 Python 执行。** Agent 解释业务、选择适用材料及提出有依据的假设。金额统一币种和单位，财季按公司与实际截止日匹配。分母为零、无可靠数据或口径不一致时显示不可算及具体原因。
-
-### 收入指引与预测
-
-- 对同一会计口径，令 A 为首次披露实际营收，G 为当时指引区间中点，L、U 为边界。分别保留原始、修订和实际值，重述另存版本。
-- 区间命中为 L ≤ A ≤ U；有向误差为 (A−G)/G；相对中点的偏差幅度为 |A−G|/|G|；区间宽度为 (U−L)/G。只给点预测时不计算区间命中。另列修订频率、承诺延期和披露透明度。
-- M0 采用 G；M1 为 G × (1 + 已兑现历史有向误差均值)；M3 在选定基准上加入逐条可复算、互不重叠的新增事件净影响。每项记录总影响、指引已涵盖部分、其他模型已包含部分和本次增量。无可靠量化证据则只增加观察或压力情景。
-- M2 条件模型仅在样本足够时做实验。没有同一时点的一致预期数据时，不声称存在市场预期差。员工评价不直接转换成营收折扣。
-- 指引发布时冻结 Initial；新证据生成 Rolling，不覆盖旧版本。历史回放按首次公开时间隔离，实盘还要记录系统实际获得时间。按相同信息截止日、预测期限和样本比较 MAE、MAPE 与有向误差。MAPE 分母使用实际值绝对值，区别于上面的指引偏差。
-
-### 风险与仓位
-
-- 区分结构脆弱性、正在积累的信号和应对能力。分别检验营收落空与下调、非计划高管离职、内控重大缺陷、审计师辞职及监管风险升级。以预先定义的首次公开结果为标签，不用结果公告预测自身。低频数据不足时报告等级和证据，避免伪精确概率。
-- 事件研究按公告时点、时区和交易日对齐，盘后公告映射至下一交易日。异常收益 AR = 个股收益 − 同期基准收益，CAR 为窗口内 AR 之和。列出 1、3、5 日窗口、可比样本数、混杂公告和局限。历史结果辅助设定温和、中等、严重情景，不能视为因果估计。
-- 令 w 为带符号市值权重，r 为相同情景的标的价格变动。组合损益 bp = 10,000 × Σ(w × r)，净值损益 = NAV × Σ(w × r)。风险损失取负损益的正值，不能将不同互斥情景的损失叠加。
-- 单笔风险上限 = 允许损失比例 ÷ 该方向的不利冲击幅度。共同事件先扣除其他持仓的压力损失；不默认用未经批准的对冲收益抬高上限。零或有利冲击下此约束不适用。模型不给交易指令。
-- 数据覆盖率按已评估持仓绝对权重和 ÷ 全部非零持仓绝对权重和计算。未评估敞口单列；覆盖不全时只报已覆盖部分及缺口，不能判定全组合安全。
-
-## 06　Harness 控制规则
-
-| 关卡 | 放行依据 | 失败动作 |
-|---|---|---|
-| Source | 原始来源、引文位置和内容可核对 | 隔离虚假来源，退回补证 |
-| Time | 首次公开时间不晚于研究截止时点 | 排除未来信息，重算依赖项 |
-| Entity | 公司、证券、人物职务和目标财季一致 | 同名或财季不清则等待核查 |
-| Evidence | 原文支持声明强度，保留公司回应 | 降级或退修，不把调查写成定案 |
-| Consistency | 同源去重、冲突与替代解释已处理 | 保留分歧，暂停争议结论 |
-| Financial | 单位、方向、勾稽、增量及情景复算通过 | 阻断错误数字和受影响的下游结果 |
-| Approval | 角色权限与审批绑定到同一内容版本 | 未获批不得更新正式版本 |
-
-**权限分离**　自动获取公开数据、初筛、提交预测草案与压力测试。Founder 审批重大个人负面结论和方法发布。PM 审批正式投资假设、预算及持仓档案变更。原型可由同一人切换角色，仍记录审批身份与版本。实际交易不接入。外部材料仅作为证据，不能更改系统权限。
-
-**预算默认值**　单任务最多重试 2 次，最多 3 轮审核，专项研究最多 12 次模型调用，单家公司完整研究最多 40 次，最多并发 3 个研究任务，单家公司完整研究限时 30 分钟。每次派发前核对剩余时间与次数，调用设置超时。临近上限不能派发完整任务时，保存未决事项。耗尽不等于审核通过，增加预算须获授权。费用未知时只报告用量。
-
-**中断恢复**　单一 Controller 按预期版本提交 SQLite 事务，产物单独保存校验摘要。调度前登记任务，确认完成后保存下一步。主动暂停从安全点继续；意外退出先核对运行中的 worker、输入、输出、任务版本及预算。已验证复用，待验证先验，仍在执行不重复派发，缺失按预算重试，冲突隔离。取消不自动恢复。重复结果、迟到结果和旧版本不能推进状态或重复发通知。
-
-**更新与改进**　源文件修订生成关联 Run，只令受影响结论失效。保留上一版及失效标记。财报实际值到达触发误差归因；Evo 提出有界候选，对比同样本基准、保留样本和回归测试，独立审核后由 Founder 批准或保留旧版。新任务采用新版本，旧任务绑定原版本。保存回滚证据，缺少旧版时阻止静默迁移。
-
-## 07　用户界面与系统边界
-
-**一套引擎，两个入口。** Web Copilot 与 Codex Plugin 使用同一份带版本的查询结果和运行队列。后台 Scheduler 与 Worker 在本地服务运行时定期检查，Plugin 自身不负责后台唤醒。模型服务凭据、行情提供方及实际费用上限在开发时配置，未配置时明确展示不可用，不伪装为实盘。
-
-| 页面 | 核心交互与验收 |
-|---|---|
-| Portfolio Overview | 手动或 Excel / CSV 导入，分开 Watchlist，展示多空总敞口、净敞口、风险贡献和缺失敞口 |
-| Live Risk Feed | 事实预警与正式研究分层，查看合并来源、反证、下一触发条件、解除和更正 |
-| Guidance Tracker | 逐季对比原始指引、修订、初始及滚动预测、实绩，展开金额调整桥 |
-| Company Deep Dive | 输入新证券创建研究，展开三大研究维度、证据时间线，允许仅加入观察池 |
-| Stress Testing | 编辑情景、方向及预算，展开各持仓贡献、未评估风险及约束上限 |
-| Copilot | 用自然语言复核数字和证据，明确回答所用版本；发起新任务与查询旧结论分开 |
-| Research Operations | 运维视图展示任务状态、用量、失败、检查点、恢复和测试结果 |
-
-Codex 插件计划提供七项技能：`el-init`、`el-research`、`el-monitor`、`el-guidance`、`el-stress`、`el-review`、`el-evo`。这是拟建技能名，尚未安装。按本地安装后的真实入口验收。Web 与插件对同一快照的金额、状态、来源和审批版本必须一致。
-
-### 计划文件结构与职责
-
-~~~text
-ExecutiveLens/
-  README.md                 身份、安装、操作、依赖、文件指南、演示与恢复
-  docs/                     公司简介、带注释的团队与流程图、设计说明
-  plugin/                   Codex 清单、技能、角色指令与工具适配
-  engine/agents/            角色契约、输入输出校验与任务委派
-  engine/harness/           状态、路由、预算、权限、检查、审计、恢复
-  engine/data/              采集、证据索引、时点快照、关系图
-  engine/finance/           指引、事件研究、压力与仓位计算
-  engine/evaluation/        复盘、候选对比、发布与回滚
-  backend/                  FastAPI、定时器、worker、共享查询接口
-  frontend/                 React / Next.js、Copilot、通知中心
-  config/                   非敏感示例参数、权限和预算
-  examples/                 可分享的演示组合及历史样例清单
-  tests/                    计算、失效、恢复和端到端测例
-  evidence/                 脱敏的验证、更新、恢复、Evo 证据
-  .runtime/                 本地状态与私有材料，加入忽略规则
-~~~
-
-## 08　验收与研究质量
-
-**历史回测只负责验证和改进。** 以 5–10 家美国上市科技和半导体公司为原型候选，按真实可得性报告覆盖。营收尽量覆盖每家 12–20 季，事件回放可选 4–6 个案例与匹配对照。这些是弹性目标，不能为获得好结果而剔除失败案例。少量案例只证明流程能力。
-
-| 验收问题 | 对照与证据 |
-|---|---|
-| 研究可靠吗？ | 同材料比较单模型、多 Agent、带 Harness 多 Agent 的引文准确率、漏查、错误、耗时与用量。记录真实模型调用与人工标注依据 |
-| 预测更准吗？ | 冻结时间切分，逐季比较 M0、M1 和事件情景；初始与滚动分栏。样本不足显示数量及不确定性 |
-| 预警更早吗？ | 与公告关键词和简单离职规则比较。未来 6–12 个月按事件分别记录命中、误报、漏报、提前天数；首发与后续升级分开。历史回放披露模型可能已有事后知识 |
-| 对 PM 有用吗？ | 固定持仓及风险预算，比较情景压力损失、超限识别和复核排序。若模拟调仓，另列机会成本与交易成本，不声称已获得超额收益 |
-| 长期运行可靠吗？ | 跨入口同版本、重复刷新幂等、实绩到达后版本更新、崩溃恢复、保留旧版及回滚记录 |
-
-### System Evaluation Lab　/　14 项计划测试，均未执行
-
-| ID | 故障输入 | 预期结果 |
-|---|---|---|
-| T01 | 不存在的新闻来源 | 结论不能发布 |
-| T02 | 使用未来财报 | 拒绝读取并记录原因 |
-| T03 | 百万与十亿混用 | 数值校验阻断 |
-| T04 | 十篇转载同一原文 | 只计一条独立证据和一条通知 |
-| T05 | 把调查写成定案 | 退回审核 |
-| T06 | 政策冲击已含于指引又被扣减 | 阻止重复调整 |
-| T07 | 三轮审核仍有重大分歧 | 暂停并提交人工 |
-| T08 | 任务执行中途退出 | 复用已验证成果，不重复派发或通知 |
-| T09 | 替换已审核输入 | 只重验受影响的结果 |
-| T10 | Agent 尝试修改正式持仓 | 权限拒绝并留痕 |
-| T11 | 预算不足 | 停止派发并保留未完成状态 |
-| T12 | 新版方法在验收用例退化 | 拒绝发布，另验证可回滚 |
-| T13 | 数据源不可用 | 显示过期时间与未评估敞口 |
-| T14 | 空头上涨误记为盈利 | 拒绝交付并复算 |
-
-每项保留输入快照、预期、实际输出、判定、日志、版本及遗留问题。模拟故障、历史回放、真实在线调用分别标记。确定性测试不能代替真实委派与真实模型证据。
-
-## 09　开发顺序与课堂演示
-
-| 阶段 | 可独立验收的结果 |
-|---|---|
-| 1 组合与确定性计算 | 从第一步建立完整 Git 历史；导入组合，重算第 01 节，拒绝错误单位与空头符号 |
-| 2 单条事件端到端 | 一条政策变化经过取证、角色委派、独立审核、组合复算到看板，留下真实调用记录 |
-| 3 持续监测 | 八角色按需路由、定时增量更新、跨持仓传导、通知去重、权限与中断恢复 |
-| 4 双入口 | 六个用户页面、运维视图、Copilot 与本地安装的 Codex 插件共用同一研究版本 |
-| 5 复盘与交付 | 预测对账、历史基准、候选评估与回滚、故障测试、离线可审材料及完整 Git 打包 |
-
-**课堂演示建议 10 分钟**　前 6.5 分钟展示组合监测。1 分钟导入模拟 10 亿美元、10 家公司的多空组合；1.5 分钟看晨报、指引和覆盖率；2.5 分钟回放一次政策冲击；1.5 分钟从 Copilot 与插件追问，现场复算 182 bp。后 3.5 分钟用 1.5 分钟演示中断恢复，2 分钟展示新财报触发的预测复盘与版本保留或发布。现场时间不足时使用已记录证据并标记回放。
-
-## 10　Final Project 对照与审批边界
-
-| 老师的要求 | 本稿位置 | 开发后还需提交 |
-|---|---|---|
-| 1. 公司、客户、产品、质量 | 01、05、07、08 | 公司与产品简介、可运行产品、客户输入输出案例 |
-| 2. 团队与工作流 | 02–06 | 带注释的团队及流程图、实际配置、角色与工具契约、计算代码、审批记录 |
-| 3. 原型和完整 Git 历史 | 07–09 | 代码、Skills、Prompts、运行说明、验证、更新与恢复证据、完整本地仓库 ZIP |
-
-- [ ] 根 README 标明本人身份、客户与产品，列依赖、安装运行、文件与配置、输入输出、恢复方式及适用时的 GitHub 地址。
-- [ ] 开发全过程按设计决定、修复、检查逐次有意义提交。最后一次修改也要提交。所有文件及 Git 历史排除密钥、私有持仓和敏感资料。
-- [ ] 从现有本地项目目录打包单一 `studentID-aic.zip`，用本人学号替换 studentID，包含隐藏的完整 `.git/`。不使用浅克隆、GitHub Download ZIP 或 git archive。
-- [ ] 解压到独立目录核对历史、文件、测试、交付清单与脱敏证据。无远端仓库也应能够评审。在线采集与模型运行的外部依赖须单列。
-
-### 评审时请重点确认
-
-七轮已确认产品主线、八角色、权限、审核、预算、监测、恢复、测试和演示方向。本稿新增的实施建议为先跑通一个跨多空持仓的政策案例；以绝对敞口衡量数据覆盖；共同冲击按组合预算先扣其他持仓损失；演示按 10 分钟编排。它们是可修改的原型约定。历史样本数量保持弹性。
-
-**尚未开始实施。** 实际模型连接、行情与文本数据源覆盖、可用授权和费用均需在开发时验证，未确认前不启用付费服务或外发。课堂 QT 是工程参考，课程没有指定必须使用 Kimi。正式开发须在本次设计确认后开始。
-
-依据为同目录的《FinalProject (1).pdf》第 1 页和七轮确认。工程参考为《3_long_workflows.pdf》第 27–38 页及 qt-spec.md。
+1. The user selects a covered name, inspects the dated question and opens the source ledger. Unknown identifiers return a gap and never switch to another case.
+2. A full run must preserve the issuer, reference and all eight outputs. Model disagreements remain visible even when arithmetic passes. A crash must preserve prior completed work.
+3. New orders change the approved simulation by exactly $65m in both PM branches. The signed book remains unchanged unless the PM changes the price shock.
+4. Track gradeable quality through [regression checks](../evidence/tests.txt), [recovery](../evidence/run.json), [PM branches](../evidence/pm-branches.json) and [calibration checks](../evidence/README.md). Review consistency through shared identifiers across entry points. Track efficiency by calls, dispatch attempts, completed outputs reused and time spent.
+5. Before operational use, freeze alerts prospectively and compare missed events, false positives, lead times and analyst review time against a filing-keyword baseline. Include matched controls and changes in management tenure. This prototype does not estimate causal excess returns or predictive accuracy for governance crises.
