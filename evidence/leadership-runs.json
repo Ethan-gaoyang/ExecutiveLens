@@ -1,6 +1,6 @@
 {
   "NVDA": {
-    "id": "ce73392a9cbfa7c96712",
+    "id": "e6061d41ffd1a520d1ad",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -51,10 +51,10 @@
         "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025"
       }
     },
-    "manifest": "240fa41683b030541201"
+    "manifest": "508faf013a7f95691fb5"
   },
   "AMD": {
-    "id": "d6cc8f85bed704fba8c3",
+    "id": "c32d6e6f73d67ecaac07",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -105,10 +105,10 @@
         "source": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000045/q12025991.htm"
       }
     },
-    "manifest": "a0215002fc1c31712e65"
+    "manifest": "01e25da0bc512b068f18"
   },
   "TSLA": {
-    "id": "a560999aca754a9700fa",
+    "id": "fa6f75527a39b5177f5f",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -159,10 +159,10 @@
         "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/exhibit9911.htm"
       }
     },
-    "manifest": "ce64b3797884d362dfd8"
+    "manifest": "6d6edd6ee061c5c01b5c"
   },
   "AAPL": {
-    "id": "5aec6aadf6d4e4719eae",
+    "id": "116938a3b7f982807e1a",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -213,10 +213,10 @@
         "source": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
       }
     },
-    "manifest": "5e836842793e4475ccf3"
+    "manifest": "5ef0369591868224fc8d"
   },
   "MSFT": {
-    "id": "3d0f1d33bcb7ff761afd",
+    "id": "2a1cd6c3d5690153454f",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -267,10 +267,10 @@
         "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q3/intelligent-cloud-performance"
       }
     },
-    "manifest": "f5e6fac0f6fdf859ae5e"
+    "manifest": "194ff495c6fcf1e112f0"
   },
   "GOOGL": {
-    "id": "1018add2692d7ba3cf76",
+    "id": "2e4d49a5f8b1e2be18f9",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -321,10 +321,10 @@
         "source": "https://abc.xyz/assets/34/fa/ee06f3de4338b99acffc5c229d9f/2025q1-alphabet-earnings-release.pdf"
       }
     },
-    "manifest": "755f4c3412dc96038c60"
+    "manifest": "49a045ec34706f1aae63"
   },
   "META": {
-    "id": "94cb59706bd1195565c8",
+    "id": "e68182b48764380615d0",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -375,10 +375,10 @@
         "source": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx"
       }
     },
-    "manifest": "756b2e99d9aa64b1f805"
+    "manifest": "a206cde39763c69c8d1e"
   },
   "AMZN": {
-    "id": "f7f34ff9cadb0a55af1d",
+    "id": "dfd1de59b3ce24858def",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -429,10 +429,10 @@
         "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/"
       }
     },
-    "manifest": "c2e9ea21792608d49f3e"
+    "manifest": "72d4fe8d08374d469f82"
   },
   "INTC": {
-    "id": "0d2719098679f60a5ce6",
+    "id": "cb151edef769051363e9",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -483,10 +483,10 @@
         "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000070/q125_earningsrelease.htm"
       }
     },
-    "manifest": "b82c582eb59da739588b"
+    "manifest": "26120483b030ce795683"
   },
   "SMCI": {
-    "id": "dbb6dc582ce8317f6950",
+    "id": "ca7369ebcdc011a5d835",
     "results": {
       "cross": {
         "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
@@ -537,6 +537,6 @@
         "source": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm"
       }
     },
-    "manifest": "ca192ff5176620b3c5b2"
+    "manifest": "71cf5f8812ead270e259"
   }
 }

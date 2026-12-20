@@ -29,6 +29,22 @@ My hypothesis is that some of this exposure can be measured before a headline ap
 
 A strong leader can score well on execution while the company remains exposed to their departure. The desk therefore shows **long-term leadership quality** and **near-term downside risk** separately. The scores are transparent teaching scenarios. They do not estimate the probability of a scandal, forecast a stock move or attribute a return to one executive.
 
+## Product architecture
+
+**A PM enters a company and asks which assumption in the investment thesis deserves another look.** ExecutiveLens follows a specific management commitment from its original disclosure to the next decision.
+
+![Product workflow from company selection through public commitments, four delivery checks, independent review, the PM decision and a feedback loop for new evidence](docs/product-architecture.svg)
+
+1. **Define the promise.** The research director ties the question to the information available on the decision date. A quarterly revenue range, an annual production plan and a statement about long-term growth require different tests.
+2. **Test delivery.** Guidance checks prior outcomes. Governance and Organization examine key people, oversight and operational capacity. External Risk asks what management could control when policy or demand changed. Together they distinguish durable leadership quality from a near-term vulnerability.
+3. **Challenge the judgment.** Cross-evidence looks for contrary facts. Financial Impact translates supported changes into a forecast or a downside scenario. Independent Review checks sources, units and double counting. The controller can return a disputed claim for repair or hold it.
+4. **Put the decision with the PM.** The brief identifies the exposed assumption, the proposed change and what would reverse it. The PM accepts or rejects a change. The desk places no trades.
+5. **Reopen only what changed.** A linked disclosure sends affected assumptions back through review. Keep the original commitment and decision history so the PM can explain the difference between the prior and updated view.
+
+**Try the loop.** Open [the prototype](evidence/Walkthrough.html), enter Tesla and select **Guidance**. Compare delivery growth with the annual outlook. Then open **Operations** for a separate simulated forecast. With a $9,700m starting point, approving a $150m reduction and adding $65m of new orders produces $9,615m. Rejecting the reduction produces $9,765m. The same disclosure leads to different forecasts because the PM made a different decision.
+
+The offline prototype replays saved research for ten companies. The connected workflow can route new evidence for review. The quarterly dataset below is a dated research snapshot.
+
 ## How the agent team works
 
 ![The director routes a dated mandate to four specialists. Cross-evidence, impact and review feed controller checks, PM approval and renewed monitoring.](evidence/architecture.png)
@@ -46,21 +62,22 @@ Open [Agent workflow](evidence/Walkthrough.html#workflow) in the extracted folde
 
 ## Guidance coverage
 
-The [interactive tracker](evidence/Walkthrough.html#guidance) compares each commitment with the outcome on the same basis. Select a period to see the original disclosure and reported result. The tracker spans longer histories than some dated briefs.
+Choose a ticker in the [interactive tracker](evidence/Walkthrough.html#guidance) and select any quarter from **2022 Q1 through 2026 Q4**. The [quarterly ledger](examples/quarters.json) contains 200 periods across ten companies. As of December 20, 2026, 191 have results. NVIDIA’s October close falls in calendar Q4. The other nine Q4 results are pending and excluded from comparisons.
 
-| Company | Records | Comparison |
-|---|---:|---|
-| NVIDIA, AMD | 17 each | Consolidated quarterly revenue. Only these two complete series enter the bias-window benchmark. |
-| Meta, Amazon, Intel | 4 each | Consolidated revenue, Q2 2024 through Q1 2025 |
-| Super Micro Computer | 4 | FY2024 quarterly sales against the original ranges, before subsequent revisions |
-| Apple | 4 | Historical revenue ranges for quarters ending March–December 2019. Excluded from the 2025 leadership score because of the time gap. |
-| Microsoft | 3 | FY2025 Q3 revenue by segment, with no implied consolidated target |
-| Tesla | 2 | FY2024 vehicle deliveries and energy storage deployment versus management’s Q3 outlook |
-| Alphabet | 3 | Q2–Q4 2024 cash capital expenditures against management’s approximate Q1 spending reference |
+| Company | Quarterly evidence | Interpretation |
+|---|---|---|
+| NVIDIA, AMD, Meta, Amazon | Revenue range and reported sales | Compare with the original bounds. AMD’s first 2022 outlook preceded the Xilinx closing, so business scope changed. |
+| Intel, Super Micro Computer | Revenue or net sales | Distinguish approximate point estimates and minimums from two-sided ranges. |
+| Microsoft | Revenue compared with segment guidance through June 2025, then company guidance | Earlier bounds add the segment lows and highs. These are derived estimates. |
+| Apple | Gross profit divided by sales against the gross margin range | Differences use percentage points. The older revenue study is separate. |
+| Tesla | Deliveries, year-to-date volume, growth and sales | Keep annual plans and multi-year goals on their stated horizons. Production and deliveries differ. |
+| Alphabet | Quarterly and cumulative cash investment, plus sales | Track annual revisions separately from explicit quarterly spending guidance. |
 
-The 54 group revenue pairs and eight other observations have different meanings. Only comparable group revenue ranges enter the accuracy measures. The brief uses only results available at its cutoff and requires at least four pairs with a result in the preceding year to score guidance. [Original calibration ledger](examples/guidance.json) · [Additional targets and sources](examples/track-records.json)
+Each detail panel links to the underlying disclosure or transcript and the relevant filing. The date beside an update can be its filing date. The [SEC Companyfacts data](https://www.sec.gov/edgar/sec-api-documentation) supply reported figures. When a filing gives cumulative amounts, the ledger subtracts the preceding cumulative period and links both filings. Reporting weeks ending just after a month boundary stay with the intended reporting quarter. Dollar amounts are in millions. A missing paired range means no comparable quarterly range was matched in this dataset.
 
-![Guidance tracker with signed errors, published ranges and source links for a selected quarter](evidence/guidance-tracker.png)
+**Historical studies remain frozen.** The [original calibration ledger](examples/guidance.json) and [additional cases](examples/track-records.json) retain 54 revenue pairs and eight other observations. Only the original NVIDIA and AMD samples enter the bias-window benchmark. Later results in the new tracker never flow back into a dated brief.
+
+![Quarterly tracker showing twenty selectable periods and a source-linked detail panel](evidence/guidance-tracker.png)
 
 ## Portfolio monitoring
 

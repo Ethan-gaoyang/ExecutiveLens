@@ -761,6 +761,7 @@ class Desk:
             notes=notes,
             trace=logs,
             coverage=round(sources / sum(abs(w) for w in weights.values()) * 100, 1),
+            quarters=load("examples/quarters.json"),
             guidance=history(w, revenue_records()),
             metrics=evaluate(w),
             brief=report,

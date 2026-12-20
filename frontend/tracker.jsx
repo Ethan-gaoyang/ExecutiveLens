@@ -88,6 +88,69 @@ function Revenue({c,rows,company}) {
   </>
 }
 
+function QuarterHistory({ticker,rows}) {
+  const published=rows.filter(x=>x.actual!=null)
+  const [selected,choose]=useState(published.at(-1).period)
+  const current=rows.find(x=>x.period===selected)
+  const margin=ticker==="AAPL", vehicles=ticker==="TSLA", capex=ticker==="GOOGL"
+  const metric=margin?"Gross margin":vehicles?"Vehicle deliveries":capex?"Cash capital expenditures":"Quarterly revenue"
+  const money=n=>n==null?"Pending":"$"+amount(n)+"m"
+  const fmt=n=>n==null?"Pending":margin?n.toFixed(2)+"%":vehicles?amount(n):money(n)
+  const target=x=>x.lo==null?"No paired range":x.point?"≈ "+fmt(x.lo):x.hi==null?"≥ "+fmt(x.lo):fmt(x.lo)+" – "+fmt(x.hi)
+  const status=x=>x.actual==null?"Pending":x.lo==null?"Reported":x.point?"Estimate":x.actual<x.lo?"Below":x.hi==null?"Met":x.actual>x.hi?"Above":"Inside"
+  const paired=published.filter(x=>x.hi!=null)
+  const midpoint=x=>(x.lo+x.hi)/2
+  const gap=x=>x.hi==null||x.actual==null?"—":margin?((x.actual-midpoint(x))>0?"+":"")+(x.actual-midpoint(x)).toFixed(2)+" pp":signed(100*(x.actual/midpoint(x)-1))
+  const yoy=x=>{
+    const past=rows[rows.indexOf(x)-4]?.actual
+    return !past || x.actual==null?"—":margin?(x.actual-past).toFixed(2)+" pp":signed(100*(x.actual/past-1))
+  }
+  return <section className="quarters">
+    <header><h2>{metric}</h2><small>2022–2026 · {published.length} of 20 reported</small></header>
+    <div className="qLayout">
+      <div>
+        <div className="qMatrix">
+          {["Year","Q1","Q2","Q3","Q4"].map(q=><small key={q}>{q}</small>)}
+          {rows.map((x,i)=><React.Fragment key={x.period}>
+            {i%4===0&&<b>{x.period.slice(0,4)}</b>}
+            <button type="button" className={"qData "+status(x)} aria-pressed={x===current} key={x.period}
+              aria-label={[x.period,fmt(x.actual),status(x)].join(" · ")} onClick={()=>choose(x.period)}>
+              <strong>{x.actual==null?"—":fmt(x.actual)}</strong><span>{status(x)}</span>
+            </button>
+          </React.Fragment>)}
+        </div>
+        <p className="foot">Select any quarter to inspect its sources. Periods follow the calendar quarter of the reporting month, allowing for fiscal week shifts. Snapshot through 20 December 2026.</p>
+      </div>
+      <div className="qDetail" aria-live="polite">
+        <header><h2>{current.period}</h2><small>{current.end||"Awaiting results"}</small></header>
+        <div className="line"><span>Quarter outlook</span><b>{target(current)}</b></div>
+        <div className="line"><span>Actual</span><b>{fmt(current.actual)}</b></div>
+        {current.hi!=null&&<div className="line"><span>vs. midpoint</span><b>{gap(current)}</b></div>}
+        <div className="line"><span>Year over year</span><b>{yoy(current)}</b></div>
+        {current.ytd!=null&&<div className="line"><span>Year to date</span><b>{fmt(current.ytd)}</b></div>}
+        {(vehicles||margin||capex)&&<div className="line"><span>Group revenue</span><b>{money(current.revenue)}</b></div>}
+        {current.context&&<p>{current.context}</p>}
+        <div className="actions sources">
+          {current.source&&<Link url={current.source}>{vehicles?"Update":"Outlook"} · {current.issued}</Link>}
+          {current.deliverySource&&<Link url={current.deliverySource}>Deliveries</Link>}
+          {current.result&&<Link url={current.result}>Filed · {current.filed}</Link>}
+          {current.prior&&<Link url={current.prior}>Prior cumulative filing</Link>}
+        </div>
+      </div>
+    </div>
+    <details className="quarterTable">
+      <summary>All 20 quarters · {paired.length} reported ranges · {paired.filter(x=>status(x)==="Inside").length} inside range</summary>
+      <p className="foot">Above and below refer to the range boundaries. Deviation uses the midpoint. Single estimates, floors and annual targets stay separate. Margin changes use percentage points.</p>
+      <div className="scroll"><table><thead><tr>{["Quarter","Quarter outlook","Actual","vs. midpoint","YoY","Revenue","Status"].map(v=><th key={v}>{v}</th>)}</tr></thead>
+        <tbody>{[...rows].reverse().map(x=><tr key={x.period} className={x===current?"periodSelected":""}>
+          <td>{x.period}</td><td>{x.source?<Link url={x.source}>{x.lo==null?"Context":target(x)}</Link>:target(x)}</td>
+          <td>{x.result?<Link url={x.deliverySource||x.result}>{fmt(x.actual)}</Link>:"Pending"}</td>
+          <td>{gap(x)}</td><td>{yoy(x)}</td><td>{x.result?<Link url={x.result}>{money(x.revenue)}</Link>:"Pending"}</td><td>{status(x)}</td>
+        </tr>)}</tbody></table></div>
+    </details>
+  </section>
+}
+
 export function Tracker({s,t,T,company}) {
   const c=s.cases[t]
   if(!c)return <section><h2>{t} has no paired track record</h2><p>Select one of the ten covered cases.</p><Chooser {...{s,t,T}}/></section>
@@ -95,9 +158,11 @@ export function Tracker({s,t,T,company}) {
   return <>
     <Chooser {...{s,t,T}}/>
     <div className="scopeLine">
-      <h2>{c.name}</h2>{!c.other&&<span>{scope(c)}</span>}
-      {c.other?<button className="text" onClick={()=>company(t)}>Open {t} brief</button>:<span>{month(rows[0].end)} – {month(rows.at(-1).end)}</span>}
+      <h2>{c.name}</h2>
+      <button className="text" onClick={()=>company(t)}>Open {t} brief</button>
     </div>
+    <QuarterHistory key={t} ticker={t} rows={s.quarters[t]}/>
+    <h2>Historical case study · {scope(c)}</h2>
     {c.other?<Commitments c={c}/>:<>
       {t==="AAPL" && <p className="trackCaveat">Apple published these numerical ranges in 2019. The archive is too old to score the 2025 leadership case. <Link url="https://www.sec.gov/Archives/edgar/data/320193/000032019320000096/R39.htm">Quarterly results</Link></p>}
       {t==="SMCI" && <p className="trackCaveat">These comparisons use the original FY2024 forecasts and reported quarterly releases. Later revisions do not replace the original outlook.</p>}

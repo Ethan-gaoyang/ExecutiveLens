@@ -1,7 +1,7 @@
 {
   "adopt": [
     {
-      "id": "84a1839829c2faf41101",
+      "id": "da34914c5c6cb9f58f68",
       "key": "policy",
       "mode": "rules",
       "stage": "proposed",
@@ -17,7 +17,7 @@
         "reviewer"
       ],
       "saved": "d6af98e31d0d796f8116",
-      "manifest": "d120b0f2b7c606c3a349",
+      "manifest": "13d36e49b242d0b6afd1",
       "attempt": {
         "1cross": 1,
         "1director": 1,
@@ -34,7 +34,7 @@
       "saved_count": 8
     },
     {
-      "id": "84a1839829c2faf41101",
+      "id": "da34914c5c6cb9f58f68",
       "key": "policy",
       "mode": "rules",
       "stage": "approved",
@@ -50,7 +50,7 @@
         "reviewer"
       ],
       "saved": "d6af98e31d0d796f8116",
-      "manifest": "22b80bdcb038f0950976",
+      "manifest": "234780b160dc6072e3c8",
       "attempt": {
         "1cross": 1,
         "1director": 1,
@@ -68,8 +68,8 @@
       "saved_count": 8
     },
     {
-      "id": "f25df5c5ee969047f758",
-      "parent": "84a1839829c2faf41101",
+      "id": "231a52657c71f21cf80d",
+      "parent": "da34914c5c6cb9f58f68",
       "key": "update",
       "mode": "rules",
       "stage": "review",
@@ -82,7 +82,7 @@
         "reviewer"
       ],
       "saved": "376e935c50071d3698f3",
-      "manifest": "832b5f990df29bdd9e04",
+      "manifest": "27fbf5d55fd5e382ced4",
       "attempt": {
         "1cross": 1,
         "1director": 1,
@@ -98,7 +98,7 @@
   ],
   "reject": [
     {
-      "id": "84a1839829c2faf41101",
+      "id": "da34914c5c6cb9f58f68",
       "key": "policy",
       "mode": "rules",
       "stage": "proposed",
@@ -114,7 +114,7 @@
         "reviewer"
       ],
       "saved": "d6af98e31d0d796f8116",
-      "manifest": "d120b0f2b7c606c3a349",
+      "manifest": "13d36e49b242d0b6afd1",
       "attempt": {
         "1cross": 1,
         "1director": 1,
@@ -131,7 +131,7 @@
       "saved_count": 8
     },
     {
-      "id": "84a1839829c2faf41101",
+      "id": "da34914c5c6cb9f58f68",
       "key": "policy",
       "mode": "rules",
       "stage": "approved",
@@ -147,7 +147,7 @@
         "reviewer"
       ],
       "saved": "d6af98e31d0d796f8116",
-      "manifest": "2355bc6ab07258cddd02",
+      "manifest": "aa08a582f9c6cb03c224",
       "attempt": {
         "1cross": 1,
         "1director": 1,
@@ -165,8 +165,8 @@
       "saved_count": 8
     },
     {
-      "id": "f70026f5565b1ce37e18",
-      "parent": "84a1839829c2faf41101",
+      "id": "8a364b956a915b35a4f9",
+      "parent": "da34914c5c6cb9f58f68",
       "key": "update",
       "mode": "rules",
       "stage": "review",
@@ -179,7 +179,7 @@
         "reviewer"
       ],
       "saved": "076592b777beb3dbb3c8",
-      "manifest": "11885512f8dcd0819dcc",
+      "manifest": "c1b6bb9bff7372444b96",
       "attempt": {
         "1cross": 1,
         "1director": 1,

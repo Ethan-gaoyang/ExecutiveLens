@@ -452,6 +452,29 @@ os._exit(31 if len(r['results'])==3 else 2)"""
         with self.assertRaises(ValueError):
             self.d.assess_host(custom,"DEMO.SH")
 
+    def test_quarterly_tracker(self):
+        ledger = load("examples/quarters.json")
+        self.assertEqual(set(ledger), set(load("examples/leadership.json")))
+        periods = [f"{year} Q{q}" for year in range(2022, 2027) for q in range(1, 5)]
+        for ticker, records in ledger.items():
+            self.assertEqual([r["period"] for r in records], periods)
+            for r in records:
+                self.assertTrue(r["source"].startswith("https://"))
+                pending = ticker != "NVDA" and r["period"] == "2026 Q4"
+                self.assertEqual(r["actual"] is None, pending)
+                if pending:
+                    self.assertNotIn("result", r)
+                    continue
+                self.assertGreater(r["revenue"], 0)
+                self.assertLess(r["issued"], r["end"])
+                self.assertLess(r["end"], r["filed"])
+                self.assertIn("www.sec.gov", r["result"])
+                if "hi" in r:
+                    self.assertLess(r["lo"], r["hi"])
+        self.assertEqual(ledger["TSLA"][11]["ytd"], 1789226)
+        self.assertEqual(ledger["GOOGL"][11]["actual"], 14276)
+        self.assertEqual(ledger["META"][9]["actual"], 39071)
+
     def test_sensitivity(self):
         from engine.leadership import score
         base=[3]*6
