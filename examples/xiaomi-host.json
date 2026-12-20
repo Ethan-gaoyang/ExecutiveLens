@@ -1,0 +1,16 @@
+{
+  "ticker": "1810.HK",
+  "name": "Xiaomi Corporation",
+  "unit": "CNYm",
+  "date": "2025-04-24",
+  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0424/2025042401119.pdf#page=9",
+  "fact": "The 2024 Annual Report, printed page 7, reports RMB 365.9bn of group revenue, RMB 32.8bn in Smart EV and other new initiatives, and 136,854 vehicle deliveries.",
+  "question": "Can management scale vehicle deliveries while protecting capital efficiency in the core business?",
+  "counter": "A single year of deliveries cannot establish normalized demand or unit profitability.",
+  "capital": "Reconcile further factory investment with utilization, segment losses and group cash generation.",
+  "organization": "Check quality assurance and after-sales capacity against delivery growth.",
+  "shock": "Hypothetical change in EV purchase incentives",
+  "response": "Compare pricing flexibility and production scheduling with demand under reduced incentives.",
+  "trigger": "Reopen when the next release provides vehicle volumes and segment results. Investigate if losses widen despite higher deliveries.",
+  "rows": []
+}

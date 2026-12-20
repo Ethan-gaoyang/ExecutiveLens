@@ -380,6 +380,8 @@ os._exit(31 if len(r['results'])==3 else 2)"""
         self.d.command(r["id"], "approve")
         u = self.d.start("update")
         self.assertNotIn("adjustment", u["results"]["impact"])
+        with self.assertRaisesRegex(ValueError,"Parent changed"):
+            self.d.command(before["id"],"approve")
         self.assertNotEqual(before["id"],u["id"])
         self.assertEqual(u["numbers"]["forecast"],9615)
         self.assertEqual(self.d.start("update")["id"],u["id"])

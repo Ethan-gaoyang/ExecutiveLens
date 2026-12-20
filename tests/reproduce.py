@@ -149,6 +149,16 @@ if __name__ == "__main__":
         home = Path(tmp)
         state = crash_and_reopen(home / "a")
         rollback(home / "b")
+        state["branches"] = {}
+        for cmd, expected in [("adopt", 9615), ("reject", 9765)]:
+            desk = Desk(home / cmd)
+            start = desk.start("policy", full=True)
+            desk.command(start["id"], cmd)
+            parent = desk.command(start["id"], "approve")
+            child = desk.start("update")
+            assert child["numbers"]["forecast"] == expected and child["parent"] == parent["id"]
+            state["branches"][cmd] = [describe(r) for r in (start,parent,child)]
+        save("pm-branches.json", state["branches"])
         case_desk = Desk(home / "cases")
         state["caseRuns"] = {}
         for ticker in state["cases"]:

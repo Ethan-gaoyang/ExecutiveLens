@@ -1,10 +1,10 @@
 {
-  "engine": "f369e0d4ec5aa33a9bed",
-  "utc": "2026-12-19T19:12:44+00:00",
+  "engine": "cf3d4d6ce13c2248be78",
+  "utc": "2026-12-20T09:58:12+00:00",
   "data": "synthetic exercise. Real child exit. Simulated +181 seconds. No model calls during replay.",
   "child_exit": 42,
   "interrupted": {
-    "id": "7edb4c0342fa3320f6f1",
+    "id": "d1f9446483fd12265db8",
     "key": "policy",
     "mode": "rules",
     "stage": "running",
@@ -32,10 +32,10 @@
   },
   "premature_retry": "Worker lease active",
   "recovered": {
-    "id": "7edb4c0342fa3320f6f1",
+    "id": "d1f9446483fd12265db8",
     "key": "policy",
     "mode": "rules",
-    "stage": "review",
+    "stage": "proposed",
     "round": 1,
     "roles": [
       "director",
@@ -47,8 +47,8 @@
       "impact",
       "reviewer"
     ],
-    "saved": "d1759d33adb83a65a0d1",
-    "manifest": "fcb3c0036c7dc8949e9e",
+    "saved": "d6af98e31d0d796f8116",
+    "manifest": "02ecea4a3a9769e79e5d",
     "attempt": {
       "1cross": 1,
       "1director": 1,
@@ -71,7 +71,7 @@
   ],
   "dispatches": 9,
   "PM_simulation": {
-    "id": "7edb4c0342fa3320f6f1",
+    "id": "d1f9446483fd12265db8",
     "key": "policy",
     "mode": "rules",
     "stage": "approved",
@@ -86,8 +86,8 @@
       "impact",
       "reviewer"
     ],
-    "saved": "d1759d33adb83a65a0d1",
-    "manifest": "fcb3c0036c7dc8949e9e",
+    "saved": "d6af98e31d0d796f8116",
+    "manifest": "ea59af3ad660a610ee48",
     "attempt": {
       "1cross": 1,
       "1director": 1,
@@ -100,13 +100,13 @@
     },
     "issues": [],
     "approved_by": "pm",
-    "sales_USDm": 9700.0,
+    "sales_USDm": 9550.0,
     "bp": -182.0,
     "saved_count": 8
   },
   "new_evidence": {
-    "id": "c57390d24825691795a7",
-    "parent": "7edb4c0342fa3320f6f1",
+    "id": "837edd16110917913016",
+    "parent": "d1f9446483fd12265db8",
     "key": "update",
     "mode": "rules",
     "stage": "review",
@@ -118,8 +118,8 @@
       "impact",
       "reviewer"
     ],
-    "saved": "076592b777beb3dbb3c8",
-    "manifest": "28d54efa0d695916b4e4",
+    "saved": "376e935c50071d3698f3",
+    "manifest": "e4464734c8295fa60480",
     "attempt": {
       "1cross": 1,
       "1director": 1,
@@ -128,12 +128,12 @@
       "1reviewer": 1
     },
     "issues": [],
-    "sales_USDm": 9765.0,
+    "sales_USDm": 9615.0,
     "bp": -182.0,
     "saved_count": 5
   },
   "recorded_model_case": {
-    "id": "1b0c79e42ae5cfbecff5",
+    "id": "b0e2c9e46ffc97add77c",
     "key": "policy",
     "mode": "recorded",
     "stage": "escalated",
@@ -149,7 +149,7 @@
       "reviewer"
     ],
     "saved": "157e07789b1266d68de3",
-    "manifest": "0eaf2abd90b50a2a10fb",
+    "manifest": "fd7375c49e2fd03a64d7",
     "attempt": {
       "1cross": 1,
       "1director": 1,
@@ -170,15 +170,19 @@
   },
   "notifications": [
     {
-      "time": "2026-12-19T19:12:44+00:00",
+      "time": "2026-12-20T09:58:12+00:00",
       "body": "NVDA · New orders recover part of export loss · simulation"
     },
     {
-      "time": "2026-12-19T19:12:44+00:00",
+      "time": "2026-12-20T09:58:12+00:00",
       "body": "Approved simulation · LAB-01"
     },
     {
-      "time": "2026-12-19T19:12:44+00:00",
+      "time": "2026-12-20T09:58:12+00:00",
+      "body": "Adjustment adopted · Customer capex pushout on exposed hyperscalers"
+    },
+    {
+      "time": "2026-12-20T09:58:12+00:00",
       "body": "NVDA · Export scope extended · downstream review · simulation"
     }
   ],
@@ -234,277 +238,282 @@
       }
     },
     "stage": "retain",
-    "candidate": "0dea40ed40450a1e24e1"
+    "candidate": "fb92bdae238c0e514611"
   },
   "trace_oldest_first": [
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "start"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "lease"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "lease"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "delivery"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "7edb4c0342fa3320f6f1",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
+      "action": "adopt"
+    },
+    {
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "d1f9446483fd12265db8",
       "action": "approve"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "c57390d24825691795a7",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "837edd16110917913016",
       "action": "start"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "c57390d24825691795a7",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "837edd16110917913016",
       "action": "lease"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "c57390d24825691795a7",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "837edd16110917913016",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "c57390d24825691795a7",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "837edd16110917913016",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "c57390d24825691795a7",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "837edd16110917913016",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "c57390d24825691795a7",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "837edd16110917913016",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "c57390d24825691795a7",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "837edd16110917913016",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "c57390d24825691795a7",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "837edd16110917913016",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "c57390d24825691795a7",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "837edd16110917913016",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "c57390d24825691795a7",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "837edd16110917913016",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "c57390d24825691795a7",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "837edd16110917913016",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "c57390d24825691795a7",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "837edd16110917913016",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "c57390d24825691795a7",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "837edd16110917913016",
       "action": "delivery"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "start"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "lease"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "dispatch"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "checkpoint"
     },
     {
-      "ts": "2026-12-19T19:12:44+00:00",
-      "id": "1b0c79e42ae5cfbecff5",
+      "ts": "2026-12-20T09:58:12+00:00",
+      "id": "b0e2c9e46ffc97add77c",
       "action": "delivery"
     }
   ]

@@ -1,0 +1,343 @@
+{
+  "attempt": {
+    "1cross": 1,
+    "1director": 1,
+    "1external": 1,
+    "1governance": 1,
+    "1guidance": 1,
+    "1impact": 1,
+    "1organization": 1,
+    "1reviewer": 1
+  },
+  "calls": 0,
+  "code": "cf3d4d6ce13c2248be78",
+  "created": "2026-12-20T09:58:12+00:00",
+  "event": {
+    "asof": "2025-04-24",
+    "context": "Imported observations require human source verification.",
+    "id": "HOST-1810.HK",
+    "kind": "full",
+    "leadership": {
+      "assumptions": null,
+      "capital": "Reconcile further factory investment with utilization, segment losses and group cash generation.",
+      "counter": "A single year of deliveries cannot establish normalized demand or unit profitability.",
+      "date": "2025-04-24",
+      "fact": "The 2024 Annual Report, printed page 7, reports RMB 365.9bn of group revenue, RMB 32.8bn in Smart EV and other new initiatives, and 136,854 vehicle deliveries.",
+      "guidance": {
+        "n": 0,
+        "note": "No matched revenue range in this case. Leave guidance unscored.",
+        "score": null
+      },
+      "name": "Xiaomi Corporation",
+      "organization": "Check quality assurance and after-sales capacity against delivery growth.",
+      "question": "Can management scale vehicle deliveries while protecting capital efficiency in the core business?",
+      "response": "Compare pricing flexibility and production scheduling with demand under reduced incentives.",
+      "rows": [],
+      "scores": null,
+      "shock": "Hypothetical change in EV purchase incentives",
+      "ticker": "1810.HK",
+      "trigger": "Reopen when the next release provides vehicle volumes and segment results. Investigate if losses widen despite higher deliveries.",
+      "unit": "CNYm",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0424/2025042401119.pdf#page=9"
+    },
+    "published": "2025-04-24",
+    "sensitive": true,
+    "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0424/2025042401119.pdf#page=9",
+    "status": "unverified",
+    "text": "The 2024 Annual Report, printed page 7, reports RMB 365.9bn of group revenue, RMB 32.8bn in Smart EV and other new initiatives, and 136,854 vehicle deliveries.",
+    "ticker": "1810.HK",
+    "title": "Xiaomi Corporation · host research"
+  },
+  "id": "845407fa3990aabeaf9d",
+  "key": "host:d2624cb482d3345057b3",
+  "kind": "full",
+  "lease": 1797760872.694057,
+  "limit": 40,
+  "mode": "rules",
+  "numbers": {
+    "bp": -182.0,
+    "breach": true,
+    "budget": 100.0,
+    "complete": true,
+    "coverage": 100.0,
+    "dollar": -18200000.0,
+    "gross": 76.0,
+    "nav": 1000000000.0,
+    "net": 50.0,
+    "rows": [
+      {
+        "bp": -120.0,
+        "cap": 2.5333,
+        "cost": "",
+        "shock": -15.0,
+        "thesis": "Direct export exposure",
+        "ticker": "NVDA",
+        "watch": false,
+        "weight": 8.0
+      },
+      {
+        "bp": -32.0,
+        "cap": 0.0,
+        "cost": "",
+        "shock": -8.0,
+        "thesis": "Shared jurisdiction",
+        "ticker": "AMD",
+        "watch": false,
+        "weight": 4.0
+      },
+      {
+        "bp": -30.0,
+        "cap": 0.0,
+        "cost": "",
+        "shock": 10.0,
+        "thesis": "Substitution risk to short",
+        "ticker": "INTC",
+        "watch": false,
+        "weight": -3.0
+      },
+      {
+        "bp": 0.0,
+        "cap": null,
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Monitor inventory",
+        "ticker": "MU",
+        "watch": false,
+        "weight": 9.0
+      },
+      {
+        "bp": 0.0,
+        "cap": null,
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Monitor networking demand",
+        "ticker": "AVGO",
+        "watch": false,
+        "weight": 10.0
+      },
+      {
+        "bp": -0.0,
+        "cap": null,
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Watch licensing",
+        "ticker": "QCOM",
+        "watch": false,
+        "weight": -6.0
+      },
+      {
+        "bp": 0.0,
+        "cap": null,
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Monitor data centre",
+        "ticker": "MRVL",
+        "watch": false,
+        "weight": 7.0
+      },
+      {
+        "bp": 0.0,
+        "cap": null,
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Consumer cycle",
+        "ticker": "AAPL",
+        "watch": false,
+        "weight": 12.0
+      },
+      {
+        "bp": 0.0,
+        "cap": null,
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Cloud demand",
+        "ticker": "MSFT",
+        "watch": false,
+        "weight": 13.0
+      },
+      {
+        "bp": -0.0,
+        "cap": null,
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Capital spending",
+        "ticker": "GOOGL",
+        "watch": false,
+        "weight": -4.0
+      },
+      {
+        "bp": null,
+        "cap": null,
+        "cost": "",
+        "shock": null,
+        "thesis": "Disclosure watch",
+        "ticker": "SMCI",
+        "watch": true,
+        "weight": 0.0
+      }
+    ]
+  },
+  "portfolio": {
+    "budget": 100,
+    "nav": 1000000000.0,
+    "rows": [
+      {
+        "cost": "",
+        "shock": -15.0,
+        "thesis": "Direct export exposure",
+        "ticker": "NVDA",
+        "watch": false,
+        "weight": 8.0
+      },
+      {
+        "cost": "",
+        "shock": -8.0,
+        "thesis": "Shared jurisdiction",
+        "ticker": "AMD",
+        "watch": false,
+        "weight": 4.0
+      },
+      {
+        "cost": "",
+        "shock": 10.0,
+        "thesis": "Substitution risk to short",
+        "ticker": "INTC",
+        "watch": false,
+        "weight": -3.0
+      },
+      {
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Monitor inventory",
+        "ticker": "MU",
+        "watch": false,
+        "weight": 9.0
+      },
+      {
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Monitor networking demand",
+        "ticker": "AVGO",
+        "watch": false,
+        "weight": 10.0
+      },
+      {
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Watch licensing",
+        "ticker": "QCOM",
+        "watch": false,
+        "weight": -6.0
+      },
+      {
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Monitor data centre",
+        "ticker": "MRVL",
+        "watch": false,
+        "weight": 7.0
+      },
+      {
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Consumer cycle",
+        "ticker": "AAPL",
+        "watch": false,
+        "weight": 12.0
+      },
+      {
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Cloud demand",
+        "ticker": "MSFT",
+        "watch": false,
+        "weight": 13.0
+      },
+      {
+        "cost": "",
+        "shock": 0.0,
+        "thesis": "Capital spending",
+        "ticker": "GOOGL",
+        "watch": false,
+        "weight": -4.0
+      },
+      {
+        "cost": "",
+        "shock": null,
+        "thesis": "Disclosure watch",
+        "ticker": "SMCI",
+        "watch": true,
+        "weight": 0.0
+      }
+    ]
+  },
+  "release": 4,
+  "results": {
+    "cross": {
+      "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
+      "decision": "pass",
+      "finding": "A single year of deliveries cannot establish normalized demand or unit profitability.",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0424/2025042401119.pdf#page=9"
+    },
+    "director": {
+      "check": "Use only evidence available by 2025-04-24.",
+      "decision": "pass",
+      "finding": "Can management scale vehicle deliveries while protecting capital efficiency in the core business?",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0424/2025042401119.pdf#page=9"
+    },
+    "external": {
+      "check": "Compare pricing flexibility and production scheduling with demand under reduced incentives.",
+      "decision": "pass",
+      "finding": "Hypothetical change in EV purchase incentives is a stress assumption.",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0424/2025042401119.pdf#page=9"
+    },
+    "governance": {
+      "check": "Check proxy, succession and delegated authority.",
+      "decision": "pass",
+      "finding": "Structural vulnerability is an analyst assumption. Board effectiveness is unverified.",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0424/2025042401119.pdf#page=9"
+    },
+    "guidance": {
+      "check": "Inspect original dates, range and actual in the ledger.",
+      "decision": "pass",
+      "finding": "No matched revenue range in this case. Leave guidance unscored.",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0424/2025042401119.pdf#page=9"
+    },
+    "impact": {
+      "check": "Reconcile further factory investment with utilization, segment losses and group cash generation.",
+      "decision": "pass",
+      "finding": "No analyst assumptions. Numerical assessment withheld.",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0424/2025042401119.pdf#page=9"
+    },
+    "organization": {
+      "check": "Corroborate with operating outcomes and independent reporting.",
+      "decision": "pass",
+      "finding": "Check quality assurance and after-sales capacity against delivery growth.",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0424/2025042401119.pdf#page=9"
+    },
+    "reviewer": {
+      "check": "Reopen when the next release provides vehicle volumes and segment results. Investigate if losses widen despite higher deliveries.",
+      "decision": "pass",
+      "finding": "Matched issuer, seven handoffs and recomputed indicators. Assumptions need PM review.",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0424/2025042401119.pdf#page=9"
+    }
+  },
+  "rev": 18,
+  "roles": [
+    "director",
+    "guidance",
+    "governance",
+    "organization",
+    "external",
+    "cross",
+    "impact",
+    "reviewer"
+  ],
+  "round": 1,
+  "saved": "f58ba88f9e8cc57efac3",
+  "spent": 4.8249028623104095e-05,
+  "stage": "escalated",
+  "token": "c4629345a3b64b87bb1d41c6d8664b9a",
+  "issues": [],
+  "manifest": "8535478c82f8afa78f79"
+}

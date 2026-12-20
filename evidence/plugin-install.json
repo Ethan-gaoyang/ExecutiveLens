@@ -2,11 +2,12 @@
   "pluginId": "executivelens@lens-course",
   "installed": true,
   "enabled": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "installedSkills": [
     "el-evo",
     "el-guidance",
     "el-init",
+    "el-leadership",
     "el-monitor",
     "el-research",
     "el-review",

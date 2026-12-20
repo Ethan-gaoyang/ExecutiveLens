@@ -1,5 +1,6 @@
 PASS   Web and CLI signed scenario -182 bp. Missing local header rejected.
-PASS   CSV preview, PM save and Chinese risk lookup agree with CLI.
+PASS   CSV preview, PM save and risk lookup agree with CLI.
 PASS   Web pause at 3, CLI resume to 8, web simulation approval and CLI audit.
-PASS   Linked forecast 9700 to 9765 USDm. Held recording manifest is identical across entry points.
+PASS   Linked forecast 9700 to 9550 to 9615 USDm. Held recording manifest is identical across entry points.
+PASS   Tesla case, no substitution of the NVDA simulation.
 PASS   Registry-only review, close/reopen and retention gate.

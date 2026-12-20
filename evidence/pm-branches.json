@@ -1,0 +1,196 @@
+{
+  "adopt": [
+    {
+      "id": "d1f9446483fd12265db8",
+      "key": "policy",
+      "mode": "rules",
+      "stage": "proposed",
+      "round": 1,
+      "roles": [
+        "director",
+        "guidance",
+        "governance",
+        "organization",
+        "external",
+        "cross",
+        "impact",
+        "reviewer"
+      ],
+      "saved": "d6af98e31d0d796f8116",
+      "manifest": "02ecea4a3a9769e79e5d",
+      "attempt": {
+        "1cross": 1,
+        "1director": 1,
+        "1external": 1,
+        "1governance": 1,
+        "1guidance": 1,
+        "1impact": 1,
+        "1organization": 1,
+        "1reviewer": 1
+      },
+      "issues": [],
+      "sales_USDm": 9700.0,
+      "bp": -182.0,
+      "saved_count": 8
+    },
+    {
+      "id": "d1f9446483fd12265db8",
+      "key": "policy",
+      "mode": "rules",
+      "stage": "approved",
+      "round": 1,
+      "roles": [
+        "director",
+        "guidance",
+        "governance",
+        "organization",
+        "external",
+        "cross",
+        "impact",
+        "reviewer"
+      ],
+      "saved": "d6af98e31d0d796f8116",
+      "manifest": "ea59af3ad660a610ee48",
+      "attempt": {
+        "1cross": 1,
+        "1director": 1,
+        "1external": 1,
+        "1governance": 1,
+        "1guidance": 1,
+        "1impact": 1,
+        "1organization": 1,
+        "1reviewer": 1
+      },
+      "issues": [],
+      "approved_by": "pm",
+      "sales_USDm": 9550.0,
+      "bp": -182.0,
+      "saved_count": 8
+    },
+    {
+      "id": "837edd16110917913016",
+      "parent": "d1f9446483fd12265db8",
+      "key": "update",
+      "mode": "rules",
+      "stage": "review",
+      "round": 1,
+      "roles": [
+        "director",
+        "guidance",
+        "cross",
+        "impact",
+        "reviewer"
+      ],
+      "saved": "376e935c50071d3698f3",
+      "manifest": "e4464734c8295fa60480",
+      "attempt": {
+        "1cross": 1,
+        "1director": 1,
+        "1guidance": 1,
+        "1impact": 1,
+        "1reviewer": 1
+      },
+      "issues": [],
+      "sales_USDm": 9615.0,
+      "bp": -182.0,
+      "saved_count": 5
+    }
+  ],
+  "reject": [
+    {
+      "id": "d1f9446483fd12265db8",
+      "key": "policy",
+      "mode": "rules",
+      "stage": "proposed",
+      "round": 1,
+      "roles": [
+        "director",
+        "guidance",
+        "governance",
+        "organization",
+        "external",
+        "cross",
+        "impact",
+        "reviewer"
+      ],
+      "saved": "d6af98e31d0d796f8116",
+      "manifest": "02ecea4a3a9769e79e5d",
+      "attempt": {
+        "1cross": 1,
+        "1director": 1,
+        "1external": 1,
+        "1governance": 1,
+        "1guidance": 1,
+        "1impact": 1,
+        "1organization": 1,
+        "1reviewer": 1
+      },
+      "issues": [],
+      "sales_USDm": 9700.0,
+      "bp": -182.0,
+      "saved_count": 8
+    },
+    {
+      "id": "d1f9446483fd12265db8",
+      "key": "policy",
+      "mode": "rules",
+      "stage": "approved",
+      "round": 1,
+      "roles": [
+        "director",
+        "guidance",
+        "governance",
+        "organization",
+        "external",
+        "cross",
+        "impact",
+        "reviewer"
+      ],
+      "saved": "d6af98e31d0d796f8116",
+      "manifest": "276861557b93d4d0d18a",
+      "attempt": {
+        "1cross": 1,
+        "1director": 1,
+        "1external": 1,
+        "1governance": 1,
+        "1guidance": 1,
+        "1impact": 1,
+        "1organization": 1,
+        "1reviewer": 1
+      },
+      "issues": [],
+      "approved_by": "pm",
+      "sales_USDm": 9700.0,
+      "bp": -182.0,
+      "saved_count": 8
+    },
+    {
+      "id": "80cea8769dea6d13f6b4",
+      "parent": "d1f9446483fd12265db8",
+      "key": "update",
+      "mode": "rules",
+      "stage": "review",
+      "round": 1,
+      "roles": [
+        "director",
+        "guidance",
+        "cross",
+        "impact",
+        "reviewer"
+      ],
+      "saved": "076592b777beb3dbb3c8",
+      "manifest": "962f1893a33af1999349",
+      "attempt": {
+        "1cross": 1,
+        "1director": 1,
+        "1guidance": 1,
+        "1impact": 1,
+        "1reviewer": 1
+      },
+      "issues": [],
+      "sales_USDm": 9765.0,
+      "bp": -182.0,
+      "saved_count": 5
+    }
+  ]
+}

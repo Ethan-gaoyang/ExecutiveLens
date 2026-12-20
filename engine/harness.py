@@ -506,6 +506,11 @@ class Desk:
                 require(
                     self.packet(c, r["key"]) == r["event"], "Revalidate changed source"
                 )
+                if r["key"] == "update" and r.get("parent"):
+                    parent = self.read(c, r["parent"])
+                    require(parent["stage"] == "approved" and manifest(parent)==parent["manifest"]
+                            and parent.get("adopted")==r["carry"],
+                            "Parent changed or awaits approval. Approve parent and rerun update.")
                 r["stage"] = "approved"
                 r["approved_by"] = actor
                 r["approved_at"] = now()

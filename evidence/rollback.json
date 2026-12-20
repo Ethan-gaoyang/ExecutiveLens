@@ -53,10 +53,10 @@
         }
       },
       "stage": "pending",
-      "candidate": "25b60ec26bb5e8ef5268"
+      "candidate": "722e8e49c04f584bb0fb"
     },
     {
-      "candidate": "25b60ec26bb5e8ef5268",
+      "candidate": "722e8e49c04f584bb0fb",
       "next": {
         "development": {
           "m0": {
@@ -110,7 +110,7 @@
       "stage": "adopted"
     },
     {
-      "candidate": "25b60ec26bb5e8ef5268",
+      "candidate": "722e8e49c04f584bb0fb",
       "next": {
         "development": {
           "m0": {

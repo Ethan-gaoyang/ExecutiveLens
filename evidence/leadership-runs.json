@@ -1,0 +1,542 @@
+{
+  "NVDA": {
+    "id": "02cab9f9f6af514201fa",
+    "results": {
+      "cross": {
+        "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
+        "decision": "pass",
+        "finding": "Strong demand may explain upside even if planning quality did not improve.",
+        "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025"
+      },
+      "director": {
+        "check": "Use only evidence available by 2025-02-26.",
+        "decision": "pass",
+        "finding": "Can the leadership team deliver the next platform transition on schedule?",
+        "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025"
+      },
+      "external": {
+        "check": "Test shipment rerouting and alternate product availability before reducing expected sales.",
+        "decision": "pass",
+        "finding": "Export licensing is a stress assumption.",
+        "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025"
+      },
+      "governance": {
+        "check": "Check proxy, succession and delegated authority.",
+        "decision": "pass",
+        "finding": "Structural vulnerability is an analyst assumption. Board effectiveness is unverified.",
+        "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025"
+      },
+      "guidance": {
+        "check": "Inspect original dates, range and actual in the ledger.",
+        "decision": "pass",
+        "finding": "10 matched quarters. Mean absolute midpoint error 8.72%, signed bias +8.72%, 0 below range. Test conservative targets against demand surprises.",
+        "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025"
+      },
+      "impact": {
+        "check": "Compare inventory commitments with confirmed orders.",
+        "decision": "pass",
+        "finding": "Illustration: quality 58.9, risk 50.0 → 59.4.",
+        "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025"
+      },
+      "organization": {
+        "check": "Corroborate with operating outcomes and independent reporting.",
+        "decision": "pass",
+        "finding": "Request a named deputy for a delayed platform launch.",
+        "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025"
+      },
+      "reviewer": {
+        "check": "Check delivery schedules and gross margin together. Reopen if shipment delays coincide with margin compression.",
+        "decision": "pass",
+        "finding": "Matched issuer, seven handoffs and recomputed indicators. Assumptions need PM review.",
+        "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025"
+      }
+    },
+    "manifest": "f1a8058b11022a1761e6"
+  },
+  "AMD": {
+    "id": "5ba0c606b0f6f159bee1",
+    "results": {
+      "cross": {
+        "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
+        "decision": "pass",
+        "finding": "CPU demand could mask slower accelerator adoption.",
+        "source": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000045/q12025991.htm"
+      },
+      "director": {
+        "check": "Use only evidence available by 2025-05-06.",
+        "decision": "pass",
+        "finding": "Does the accelerator roadmap convert into repeat deployments?",
+        "source": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000045/q12025991.htm"
+      },
+      "external": {
+        "check": "Check alternate configurations and customer migration timelines.",
+        "decision": "pass",
+        "finding": "Accelerator restrictions is a stress assumption.",
+        "source": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000045/q12025991.htm"
+      },
+      "governance": {
+        "check": "Check proxy, succession and delegated authority.",
+        "decision": "pass",
+        "finding": "Structural vulnerability is an analyst assumption. Board effectiveness is unverified.",
+        "source": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000045/q12025991.htm"
+      },
+      "guidance": {
+        "check": "Inspect original dates, range and actual in the ledger.",
+        "decision": "pass",
+        "finding": "11 matched quarters. Mean absolute midpoint error 3.28%, signed bias +0.20%, 1 below range. Test conservative targets against demand surprises.",
+        "source": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000045/q12025991.htm"
+      },
+      "impact": {
+        "check": "Reconcile accelerator investment with segment margins.",
+        "decision": "pass",
+        "finding": "Illustration: quality 63.0, risk 40.0 → 47.5.",
+        "source": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000045/q12025991.htm"
+      },
+      "organization": {
+        "check": "Corroborate with operating outcomes and independent reporting.",
+        "decision": "pass",
+        "finding": "Look for continuity across hardware and software teams.",
+        "source": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000045/q12025991.htm"
+      },
+      "reviewer": {
+        "check": "Reopen if the next accelerator milestone slips or repeat orders fail to materialize.",
+        "decision": "pass",
+        "finding": "Matched issuer, seven handoffs and recomputed indicators. Assumptions need PM review.",
+        "source": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000045/q12025991.htm"
+      }
+    },
+    "manifest": "6a5c21b793e038b327ac"
+  },
+  "TSLA": {
+    "id": "03eca7a56b841ff74074",
+    "results": {
+      "cross": {
+        "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
+        "decision": "pass",
+        "finding": "A factory changeover or delivery timing could explain a temporary gap.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/exhibit9911.htm"
+      },
+      "director": {
+        "check": "Use only evidence available by 2025-04-02.",
+        "decision": "pass",
+        "finding": "Can production planning adapt to the change in delivery volume?",
+        "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/exhibit9911.htm"
+      },
+      "external": {
+        "check": "Test whether local production can protect margins without broader discounting.",
+        "decision": "pass",
+        "finding": "Trade barriers is a stress assumption.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/exhibit9911.htm"
+      },
+      "governance": {
+        "check": "Check proxy, succession and delegated authority.",
+        "decision": "pass",
+        "finding": "Structural vulnerability is an analyst assumption. Board effectiveness is unverified.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/exhibit9911.htm"
+      },
+      "guidance": {
+        "check": "Inspect original dates, range and actual in the ledger.",
+        "decision": "pass",
+        "finding": "No matched revenue range in this case. Leave guidance unscored.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/exhibit9911.htm"
+      },
+      "impact": {
+        "check": "Compare inventory absorption with expansion spending.",
+        "decision": "pass",
+        "finding": "Illustration: quality 37.5, risk 75.0 → 96.1.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/exhibit9911.htm"
+      },
+      "organization": {
+        "check": "Corroborate with operating outcomes and independent reporting.",
+        "decision": "pass",
+        "finding": "Check delegation of factory and pricing decisions.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/exhibit9911.htm"
+      },
+      "reviewer": {
+        "check": "Reopen after a second positive production gap and rising inventory days. Close on normalization.",
+        "decision": "pass",
+        "finding": "Matched issuer, seven handoffs and recomputed indicators. Assumptions need PM review.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025016070/exhibit9911.htm"
+      }
+    },
+    "manifest": "6723ba48c954acf29b96"
+  },
+  "AAPL": {
+    "id": "51c69034d176515da6c9",
+    "results": {
+      "cross": {
+        "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
+        "decision": "pass",
+        "finding": "Installed-base growth can lift sales without improved execution.",
+        "source": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
+      },
+      "director": {
+        "check": "Use only evidence available by 2025-05-01.",
+        "decision": "pass",
+        "finding": "Can management protect service economics while expanding the installed base?",
+        "source": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
+      },
+      "external": {
+        "check": "Test changes in fee schedules, developer retention and monetization per user.",
+        "decision": "pass",
+        "finding": "App distribution rules is a stress assumption.",
+        "source": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
+      },
+      "governance": {
+        "check": "Check proxy, succession and delegated authority.",
+        "decision": "pass",
+        "finding": "Structural vulnerability is an analyst assumption. Board effectiveness is unverified.",
+        "source": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
+      },
+      "guidance": {
+        "check": "Inspect original dates, range and actual in the ledger.",
+        "decision": "pass",
+        "finding": "No matched revenue range in this case. Leave guidance unscored.",
+        "source": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
+      },
+      "impact": {
+        "check": "Compare buybacks with investment in product development.",
+        "decision": "pass",
+        "finding": "Illustration: quality 66.7, risk 35.0 → 38.3.",
+        "source": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
+      },
+      "organization": {
+        "check": "Corroborate with operating outcomes and independent reporting.",
+        "decision": "pass",
+        "finding": "Check ownership of developer relations and regional compliance.",
+        "source": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
+      },
+      "reviewer": {
+        "check": "Reopen if Services growth and segment margin both weaken following a distribution change.",
+        "decision": "pass",
+        "finding": "Matched issuer, seven handoffs and recomputed indicators. Assumptions need PM review.",
+        "source": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
+      }
+    },
+    "manifest": "8761b648f1e84d8fd6e6"
+  },
+  "MSFT": {
+    "id": "33fd7e6f3da749cde458",
+    "results": {
+      "cross": {
+        "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
+        "decision": "pass",
+        "finding": "Cloud demand can remain strong while incremental returns on capacity fall.",
+        "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q3/intelligent-cloud-performance"
+      },
+      "director": {
+        "check": "Use only evidence available by 2025-04-30.",
+        "decision": "pass",
+        "finding": "Will AI utilization grow fast enough to absorb infrastructure costs?",
+        "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q3/intelligent-cloud-performance"
+      },
+      "external": {
+        "check": "Compare contracted capacity with deployment dates and workload relocation options.",
+        "decision": "pass",
+        "finding": "Power constraints is a stress assumption.",
+        "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q3/intelligent-cloud-performance"
+      },
+      "governance": {
+        "check": "Check proxy, succession and delegated authority.",
+        "decision": "pass",
+        "finding": "Structural vulnerability is an analyst assumption. Board effectiveness is unverified.",
+        "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q3/intelligent-cloud-performance"
+      },
+      "guidance": {
+        "check": "Inspect original dates, range and actual in the ledger.",
+        "decision": "pass",
+        "finding": "No matched revenue range in this case. Leave guidance unscored.",
+        "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q3/intelligent-cloud-performance"
+      },
+      "impact": {
+        "check": "Track incremental gross profit against data center investment.",
+        "decision": "pass",
+        "finding": "Illustration: quality 66.7, risk 35.0 → 37.2.",
+        "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q3/intelligent-cloud-performance"
+      },
+      "organization": {
+        "check": "Corroborate with operating outcomes and independent reporting.",
+        "decision": "pass",
+        "finding": "Check shared capacity planning across product groups.",
+        "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q3/intelligent-cloud-performance"
+      },
+      "reviewer": {
+        "check": "Reopen if cloud margins contract for two quarters as capacity additions accelerate.",
+        "decision": "pass",
+        "finding": "Matched issuer, seven handoffs and recomputed indicators. Assumptions need PM review.",
+        "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2025-q3/intelligent-cloud-performance"
+      }
+    },
+    "manifest": "9283e60d5bb27c9cc87c"
+  },
+  "GOOGL": {
+    "id": "8ae6511cc793496f0cf4",
+    "results": {
+      "cross": {
+        "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
+        "decision": "pass",
+        "finding": "Cloud growth alone says little about monetization of new search interfaces.",
+        "source": "https://abc.xyz/assets/34/fa/ee06f3de4338b99acffc5c229d9f/2025q1-alphabet-earnings-release.pdf"
+      },
+      "director": {
+        "check": "Use only evidence available by 2025-04-24.",
+        "decision": "pass",
+        "finding": "Can leadership fund AI infrastructure without eroding returns from existing products?",
+        "source": "https://abc.xyz/assets/34/fa/ee06f3de4338b99acffc5c229d9f/2025q1-alphabet-earnings-release.pdf"
+      },
+      "external": {
+        "check": "Compare direct usage with traffic from contracted distribution.",
+        "decision": "pass",
+        "finding": "Distribution remedies is a stress assumption.",
+        "source": "https://abc.xyz/assets/34/fa/ee06f3de4338b99acffc5c229d9f/2025q1-alphabet-earnings-release.pdf"
+      },
+      "governance": {
+        "check": "Check proxy, succession and delegated authority.",
+        "decision": "pass",
+        "finding": "Structural vulnerability is an analyst assumption. Board effectiveness is unverified.",
+        "source": "https://abc.xyz/assets/34/fa/ee06f3de4338b99acffc5c229d9f/2025q1-alphabet-earnings-release.pdf"
+      },
+      "guidance": {
+        "check": "Inspect original dates, range and actual in the ledger.",
+        "decision": "pass",
+        "finding": "No matched revenue range in this case. Leave guidance unscored.",
+        "source": "https://abc.xyz/assets/34/fa/ee06f3de4338b99acffc5c229d9f/2025q1-alphabet-earnings-release.pdf"
+      },
+      "impact": {
+        "check": "Check incremental Cloud profit against cash investment.",
+        "decision": "pass",
+        "finding": "Illustration: quality 58.3, risk 45.0 → 53.4.",
+        "source": "https://abc.xyz/assets/34/fa/ee06f3de4338b99acffc5c229d9f/2025q1-alphabet-earnings-release.pdf"
+      },
+      "organization": {
+        "check": "Corroborate with operating outcomes and independent reporting.",
+        "decision": "pass",
+        "finding": "Inspect platform accountability across Search and Cloud.",
+        "source": "https://abc.xyz/assets/34/fa/ee06f3de4338b99acffc5c229d9f/2025q1-alphabet-earnings-release.pdf"
+      },
+      "reviewer": {
+        "check": "Reopen if search monetization weakens while infrastructure costs accelerate.",
+        "decision": "pass",
+        "finding": "Matched issuer, seven handoffs and recomputed indicators. Assumptions need PM review.",
+        "source": "https://abc.xyz/assets/34/fa/ee06f3de4338b99acffc5c229d9f/2025q1-alphabet-earnings-release.pdf"
+      }
+    },
+    "manifest": "ae529ae35311a791d049"
+  },
+  "META": {
+    "id": "84fd46c34774b00521ac",
+    "results": {
+      "cross": {
+        "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
+        "decision": "pass",
+        "finding": "Currency and the advertising cycle can shift sales independently of execution.",
+        "source": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx"
+      },
+      "director": {
+        "check": "Use only evidence available by 2025-04-30.",
+        "decision": "pass",
+        "finding": "Can management sustain ad returns as infrastructure spending rises?",
+        "source": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx"
+      },
+      "external": {
+        "check": "Check measurement tools and ad performance after consent changes.",
+        "decision": "pass",
+        "finding": "Privacy restrictions is a stress assumption.",
+        "source": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx"
+      },
+      "governance": {
+        "check": "Check proxy, succession and delegated authority.",
+        "decision": "pass",
+        "finding": "Structural vulnerability is an analyst assumption. Board effectiveness is unverified.",
+        "source": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx"
+      },
+      "guidance": {
+        "check": "Inspect original dates, range and actual in the ledger.",
+        "decision": "pass",
+        "finding": "1 matched quarter. Mean absolute midpoint error 4.09%, signed bias +4.09%, 0 below range. Insufficient history for a recurring pattern.",
+        "source": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx"
+      },
+      "impact": {
+        "check": "Compare incremental ad gross profit with new compute spending.",
+        "decision": "pass",
+        "finding": "Illustration: quality 54.2, risk 50.0 → 59.4.",
+        "source": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx"
+      },
+      "organization": {
+        "check": "Corroborate with operating outcomes and independent reporting.",
+        "decision": "pass",
+        "finding": "Review who owns ad measurement quality.",
+        "source": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx"
+      },
+      "reviewer": {
+        "check": "Reopen if spending guidance rises while ad prices and conversion trends weaken.",
+        "decision": "pass",
+        "finding": "Matched issuer, seven handoffs and recomputed indicators. Assumptions need PM review.",
+        "source": "https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-First-Quarter-2025-Results/default.aspx"
+      }
+    },
+    "manifest": "99055394306aaa45e52b"
+  },
+  "AMZN": {
+    "id": "b24972416ddf2e5bf729",
+    "results": {
+      "cross": {
+        "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
+        "decision": "pass",
+        "finding": "Small headline upside may reflect currency or product mix.",
+        "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/"
+      },
+      "director": {
+        "check": "Use only evidence available by 2025-05-01.",
+        "decision": "pass",
+        "finding": "Are operational improvements durable across geographic segments?",
+        "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/"
+      },
+      "external": {
+        "check": "Test vendor terms and sourcing changes before modeling retail margin leakage.",
+        "decision": "pass",
+        "finding": "Import tariffs is a stress assumption.",
+        "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/"
+      },
+      "governance": {
+        "check": "Check proxy, succession and delegated authority.",
+        "decision": "pass",
+        "finding": "Structural vulnerability is an analyst assumption. Board effectiveness is unverified.",
+        "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/"
+      },
+      "guidance": {
+        "check": "Inspect original dates, range and actual in the ledger.",
+        "decision": "pass",
+        "finding": "1 matched quarter. Mean absolute midpoint error 1.58%, signed bias +1.58%, 0 below range. Insufficient history for a recurring pattern.",
+        "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/"
+      },
+      "impact": {
+        "check": "Separate fulfillment expansion from cloud investment.",
+        "decision": "pass",
+        "finding": "Illustration: quality 62.5, risk 35.0 → 41.6.",
+        "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/"
+      },
+      "organization": {
+        "check": "Corroborate with operating outcomes and independent reporting.",
+        "decision": "pass",
+        "finding": "Check fulfillment productivity alongside safety and retention.",
+        "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/"
+      },
+      "reviewer": {
+        "check": "Reopen if retail operating margin and delivery productivity deteriorate together.",
+        "decision": "pass",
+        "finding": "Matched issuer, seven handoffs and recomputed indicators. Assumptions need PM review.",
+        "source": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-First-Quarter-Results/"
+      }
+    },
+    "manifest": "154a7687d297cc1b9ac7"
+  },
+  "INTC": {
+    "id": "ec151d266f786d5d1bcb",
+    "results": {
+      "cross": {
+        "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
+        "decision": "pass",
+        "finding": "A revenue hit provides little evidence on foundry yields.",
+        "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000070/q125_earningsrelease.htm"
+      },
+      "director": {
+        "check": "Use only evidence available by 2025-04-24.",
+        "decision": "pass",
+        "finding": "Can management deliver process milestones within its funding plan?",
+        "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000070/q125_earningsrelease.htm"
+      },
+      "external": {
+        "check": "Compare grant conditions and fab timelines under a funding delay.",
+        "decision": "pass",
+        "finding": "Industrial policy is a stress assumption.",
+        "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000070/q125_earningsrelease.htm"
+      },
+      "governance": {
+        "check": "Check proxy, succession and delegated authority.",
+        "decision": "pass",
+        "finding": "Structural vulnerability is an analyst assumption. Board effectiveness is unverified.",
+        "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000070/q125_earningsrelease.htm"
+      },
+      "guidance": {
+        "check": "Inspect original dates, range and actual in the ledger.",
+        "decision": "pass",
+        "finding": "1 matched quarter. Mean absolute midpoint error 3.83%, signed bias +3.83%, 0 below range. Insufficient history for a recurring pattern.",
+        "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000070/q125_earningsrelease.htm"
+      },
+      "impact": {
+        "check": "Test committed fab spending against external customer volumes.",
+        "decision": "pass",
+        "finding": "Illustration: quality 33.3, risk 65.0 → 77.2.",
+        "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000070/q125_earningsrelease.htm"
+      },
+      "organization": {
+        "check": "Corroborate with operating outcomes and independent reporting.",
+        "decision": "pass",
+        "finding": "Track engineering ownership and continuity through the transition.",
+        "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000070/q125_earningsrelease.htm"
+      },
+      "reviewer": {
+        "check": "Reopen on a missed process milestone or a revised capital plan without customer commitments.",
+        "decision": "pass",
+        "finding": "Matched issuer, seven handoffs and recomputed indicators. Assumptions need PM review.",
+        "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000070/q125_earningsrelease.htm"
+      }
+    },
+    "manifest": "c471e414ee23b254f199"
+  },
+  "SMCI": {
+    "id": "04d28a9dbb92807ff7b2",
+    "results": {
+      "cross": {
+        "check": "Challenge attribution. Multiple issuer releases still represent one issuer.",
+        "decision": "pass",
+        "finding": "A filing resolves a timing question. It cannot establish that new controls work.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm"
+      },
+      "director": {
+        "check": "Use only evidence available by 2025-02-25.",
+        "decision": "pass",
+        "finding": "Can the board demonstrate effective remediation?",
+        "source": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm"
+      },
+      "external": {
+        "check": "Check covenant headroom if reporting is delayed again.",
+        "decision": "pass",
+        "finding": "Financing conditions is a stress assumption.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm"
+      },
+      "governance": {
+        "check": "Check proxy, succession and delegated authority.",
+        "decision": "pass",
+        "finding": "Structural vulnerability is an analyst assumption. Board effectiveness is unverified.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm"
+      },
+      "guidance": {
+        "check": "Inspect original dates, range and actual in the ledger.",
+        "decision": "pass",
+        "finding": "No matched revenue range in this case. Leave guidance unscored.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm"
+      },
+      "impact": {
+        "check": "Inspect working capital funding under a delayed filing.",
+        "decision": "pass",
+        "finding": "Illustration: quality 33.3, risk 95.0 → 100.0.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm"
+      },
+      "organization": {
+        "check": "Corroborate with operating outcomes and independent reporting.",
+        "decision": "pass",
+        "finding": "Request evidence of control ownership and testing.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm"
+      },
+      "reviewer": {
+        "check": "Require timely subsequent reporting and independently tested controls before closing the watch.",
+        "decision": "pass",
+        "finding": "Matched issuer, seven handoffs and recomputed indicators. Assumptions need PM review.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm"
+      }
+    },
+    "manifest": "eee56a62b2485c890ed6"
+  }
+}

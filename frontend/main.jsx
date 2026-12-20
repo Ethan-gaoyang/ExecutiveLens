@@ -997,11 +997,30 @@ function Stress({ p, go, post, msg }) {
     </>
   );
 }
+function Branches({branches}){
+  const [decision,D] = state(""), [later,L] = state(false);
+  const path=branches[decision||"adopt"];
+  const current=path[later?2:decision?1:0];
+  return <Panel title="What changes after the PM decides?" action={<Stamp>Branch replay · USD m</Stamp>}>
+    <p>A simulated export restriction leaves a 9,700 forecast. The impact analyst proposes another 150 reduction for delayed customer spending, at 40% stated confidence. Would you include it?</p>
+    <div className="actions">
+      {["adopt","reject"].map(k=><button key={k} className={decision && decision!==k?"text":""} onClick={()=>{D(k);L(false)}}>{k==="adopt"?"Adopt −150":"Reject adjustment"}</button>)}
+      <button disabled={!decision||later} onClick={()=>L(true)}>Next disclosure · +65</button>
+      <button className="text" onClick={()=>{D("");L(false)}}>Restart</button>
+    </div>
+    <div className="comparison">
+      {["Before decision","PM sign-off","After new orders"].map((name,i)=><div key={name} className={current===path[i]?"present":""}><small>{name}</small>
+      <b>{i===0||(i===1&&decision)||later?num(path[i].sales_USDm):"—"}</b></div>)}
+    </div>
+    <p className="foot">Saved rules runs · {current.stage} · {current.saved_count} roles · {current.id}. Replaying a choice leaves the audit trail untouched. The price shock remains a separate PM assumption.</p>
+  </Panel>
+}
 function Ops({ s, post, review, id, I }) {
   const r = s.runs.find((t) => t.id === id) || s.runs[0],
     c = s.candidate;
   return (
     <>
+      {s.branches && <Branches branches={s.branches}/>}
       <Panel
         title="Review controller"
         action={

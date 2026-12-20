@@ -26,8 +26,15 @@ test_25_late_worker_result_after_cancel (tests.test_engine.Controls.test_25_late
 test_26_pending_performance_does_not_erase_rollback (tests.test_engine.Controls.test_26_pending_performance_does_not_erase_rollback) ... ok
 test_27_unrendered_point_estimates (tests.test_engine.Controls.test_27_unrendered_point_estimates) ... ok
 test_28_close_reopen_and_late_filing (tests.test_engine.Controls.test_28_close_reopen_and_late_filing) ... ok
+test_29_structured_adjustment_pm_gate (tests.test_engine.Controls.test_29_structured_adjustment_pm_gate) ... ok
+test_approved_carry (tests.test_engine.Controls.test_approved_carry) ... ok
+test_cases (tests.test_engine.Controls.test_cases) ... ok
+test_host_packet (tests.test_engine.Controls.test_host_packet) ... ok
+test_no_fallback (tests.test_engine.Controls.test_no_fallback) ... ok
+test_rejected_tamper (tests.test_engine.Controls.test_rejected_tamper) ... ok
+test_sensitivity (tests.test_engine.Controls.test_sensitivity) ... ok
 
 ----------------------------------------------------------------------
-Ran 28 tests in 0.382s
+Ran 35 tests in 0.690s
 
 OK
