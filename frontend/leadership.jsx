@@ -1,3 +1,4 @@
+import {TrackPlot,Commitments} from "./tracker.jsx";
 import React, {useState} from "react";
 
 const fmt = n => n.toLocaleString("en-US",{maximumFractionDigits:2});
@@ -24,29 +25,32 @@ export function Finder({s,company}) {
   </div>
 }
 
-export function Overview({s,company}) {
-  const [chosen,set]=useState("NVDA");
+export function Overview({s,company,t,T,go}) {
+  const chosen=s.cases[t]?t:"NVDA",set=T;
   const c=s.cases[chosen];
   return <div className="atlas">
     <section className="matrix">
-      <header><h2>Leadership watchlist</h2><small>10 historical scenarios</small></header>
-      <div className="caseRow labels"><small>Company</small><small>Quality</small><small>Risk</small><small>Pairs</small></div>
+      <header><h2>Research coverage</h2><small>10 historical cases</small></header>
+      <div className="caseRow labels"><small>Company</small><small>Quality</small><small>Risk</small><small>Records</small></div>
       {Object.values(s.cases).map(x=><button className={"caseRow "+(chosen===x.ticker?"chosen":"")} key={x.ticker} onClick={()=>set(x.ticker)} aria-pressed={chosen===x.ticker}>
-        <span>{x.ticker}</span>
+        <span className="issuerCell"><b>{x.ticker}</b><span>{x.name}</span></span>
         {["quality","risk"].map(k=><span className={"band "+k} key={k}><i><b style={{width:x.scores[k]+"%"}}/></i>{Math.round(x.scores[k])}</span>)}
-        <span>{x.rows.length||"—"}</span></button>)}
-      <p className="foot">Hypothetical scenarios · Illustrative analyst inputs · 0–100 points. Pairs count matched public outlooks and results. Dates and coverage differ.</p>
+        <span>{x.rows.length||x.other?.items.length}</span></button>)}
+      <p className="foot">Scores use illustrative assumptions on a 0–100 scale. Records count public targets available by each brief’s date. Reporting periods and metrics vary.</p>
     </section>
     <section className="leadHero">
-      <small>Research brief &nbsp; / &nbsp; {chosen} &nbsp; · &nbsp; {c.date}</small>
+      <div className="tickerMeta"><span>{chosen}</span><small>As of {c.date}</small></div>
       <h2>{c.name}</h2><p className="ask">{c.question}</p><p>{c.fact}</p>
-      <button className="lit" onClick={()=>company(chosen)}>View Research Brief →</button>
+      {c.rows.length ? <div className="spark"><small>Revenue vs. midpoint · {c.rows.length} quarters</small><TrackPlot rows={c.rows} mini/></div>:
+        <div className="miniTargets">{c.other?.items.map(x=><div key={x.label}><span>{x.label}</span><b>{x.outcome}</b></div>)}</div>}
+      <div className="actions"><button className="lit" onClick={()=>company(chosen)}>View Research Brief →</button><button className="heroLink" onClick={()=>{set(chosen);go(2)}}>Check guidance</button></div>
       <div className="searchBlock"><small>Explore another company</small><Finder s={s} company={company}/></div>
     </section>
   </div>
 }
 
 function Pairs({c}){
+  if(c.other) return <Commitments c={c}/>;
   const g=c.guidance;
   return <section><header><h2>Promises and delivery</h2><small>Revenue · USD millions</small></header>
     <p>{g.note}</p>
@@ -55,7 +59,7 @@ function Pairs({c}){
       <div className="scroll"><table><thead><tr>{["Fiscal end","Outlook","Range","Actual","Bias","Result"].map(k=><th key={k}>{k}</th>)}</tr></thead>
       <tbody>{[...c.rows].reverse().map(r=><tr key={r.end}><td>{r.end}</td><td>{ref(r.source,r.issued)}</td><td>{fmt(r.mid-r.width)} – {fmt(r.mid+r.width)}</td><td>{fmt(r.actual)}</td><td>{r.bias>0?"+":""}{fmt(r.bias)}%</td><td>{ref(r.result,r.reported)}</td></tr>)}</tbody></table></div>
     </>}
-    <p className="foot">Positive bias means actual revenue exceeded the midpoint. A miss is measured against the lower bound. Only comparable original ranges enter this table. Four pairs are required for a score.</p>
+    <p className="foot">Positive bias means actual revenue exceeded the midpoint. A miss is measured against the lower bound. Only comparable original ranges enter this table. A score requires four pairs and a result within the preceding year.</p>
   </section>
 }
 
@@ -96,6 +100,8 @@ export function Research({s,t,company,post,I,go,review}){
       <div className="actions">
         <button disabled={busy} onClick={assess}>{busy?"Checking evidence…":sample?"Replay assessment":"Run assessment"} · {t}</button>
         {!sample && s.codex && <button onClick={()=>review({key:"case:"+t,issuer:t,full:true,mode:"codex"})}>Live analysis · uses quota</button>}
+        <button className="text" onClick={()=>go(2)}>Guidance history</button>
+        <button className="text" onClick={()=>go(6)}>Inspect workflow</button>
         <span className="foot">{sample?"Saved eight-role run":"Eight roles · local rules"} · uses original assumptions</span>
       </div>
     </section>

@@ -38,6 +38,9 @@ def smoke(port, home):
 
     s = state()
     assert not s["codex"] and not s["poll"]
+    for ticker,case in s["cases"].items():
+        assert cli("guidance",ticker) == (s["guidance"].get(ticker) or case["other"])
+    print("PASS   Tracker and CLI agree for all ten issuers across both metric types.")
     assert s["portfolio"] == cli("stress") and s["portfolio"]["bp"] == -182
     assert requests.post(url + "/action/book", json={}, timeout=5).status_code == 403
     print("PASS   Web and CLI signed scenario -182 bp. Missing local header rejected.")

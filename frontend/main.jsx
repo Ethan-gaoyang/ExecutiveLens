@@ -1,3 +1,5 @@
+import {Tracker} from "./tracker.jsx";
+import {Workflow} from "./workflow.jsx";
 import {Overview, Research} from "./leadership.jsx";
 import React, { useState as state, useEffect as effect } from "react";
 import { createRoot } from "react-dom/client";
@@ -9,6 +11,7 @@ const sample = window.EL_SNAPSHOT,
     "Company research",
     "Stress test",
     "Operations",
+    "Agent workflow",
   ];
 const num = (x, p = 2) =>
   x == null ? "—" : x.toLocaleString("en-US", { maximumFractionDigits: p });
@@ -140,14 +143,14 @@ function Waterfall({ p }) {
     </svg>
   );
 }
-function Portfolio({ s, p, company, go, post, review }) {
+function Portfolio({ s, p, company, go, post, review,t,T }) {
   const rows = p.rows
       .filter((x) => !x.watch)
       .sort((a, b) => (a.bp ?? Infinity) - (b.bp ?? Infinity)),
     lead = rows.find((x) => x.bp < 0);
   return (
     <>
-      <Overview s={s} company={company}/>
+      <Overview {...{s,company,t,T,go}}/>
       <h2 className="sectionTitle">Portfolio stress · separate simulation</h2>
       <div className="metrics">
         {[
@@ -525,67 +528,15 @@ function Feed(a) {
     </>
   );
 }
-function Guidance({ s }) {
-  const [t, T] = state("NVDA"),
-    rows = s.guidance[t],
-    h = s.metrics.holdout;
+function Guidance(a) {
+  const h=a.s.metrics.holdout, s=a.s;
   return (
     <>
-      <Panel
-        title="Revenue promises vs. first results"
-        action={<Options items={Object.keys(s.guidance)} set={T} value={t} />}
-      >
-        <p>
-          {t} ·{" "}
-          <b>
-            {rows.filter((x) => x.hit).length} of {rows.length}
-          </b>{" "}
-          results within range. Signed deviation uses the original midpoint. A
-          beat can also signal a conservative forecast.
-        </p>
-        <div className="strip">
-          {rows.map((r) => (
-            <div key={r.end} title={r.end + " · " + sign(r.bias) + "%"}>
-              <i
-                style={{
-                  height: Math.max(1, Math.abs(r.bias) * 3) + "px",
-                  background: r.hit
-                    ? "#84b7ab"
-                    : r.bias > 0
-                      ? "#007567"
-                      : "#b84327",
-                }}
-              ></i>
-              <small>{sign(r.bias)}</small>
-            </div>
-          ))}
-        </div>
-        <div className="foot">
-          Chronological · deviation in % · pale green within range, dark green
-          above, red below
-        </div>
-      </Panel>
-      <div className="grid">
-        <Panel title="Quarterly ledger · USD m">
-          <Table headers="Period end|Midpoint|± Range|M1 initial|Actual|Δ %|Hit">
-            {rows
-              .slice()
-              .reverse()
-              .map((r) => (
-                <tr key={r.end}>
-                  <td>{r.end}</td>
-                  <td title={r.issued}>{link(r.source, num(r.mid))}</td>
-                  <td>{num(r.width)}</td>
-                  <td>{num(r.m1, 0)}</td>
-                  <td title={r.reported}>{link(r.result, num(r.actual))}</td>
-                  <td className={tone(r.bias)}>{sign(r.bias)}</td>
-                  <td>{r.hit ? "Yes" : "No"}</td>
-                </tr>
-              ))}
-          </Table>
-        </Panel>
+      <Tracker {...a}/>
+      <h2 className="sectionTitle">Separate model checks</h2>
+      <div className="atlas">
         <div>
-          <Panel title="Forecast check">
+          <Panel title="NVIDIA & AMD calibration">
             <small>Last four quarters per issuer · n = {h.n}</small>
             <h3>
               {num(h.m0.mape)}% → {num(h.m1.mape)}%
@@ -600,6 +551,7 @@ function Guidance({ s }) {
               claim of investment performance.
             </p>
           </Panel>
+        </div><div>
           <Panel title="Rolling bridge" action={<Stamp>Lab · USD m</Stamp>}>
             {[
               ["Original midpoint", "10,000"],
@@ -1275,7 +1227,7 @@ async function request(url, body) {
 }
 function App() {
   const [s, S] = state(sample),
-    [page, P] = state(0),
+    [page, P] = state(window.location.hash==="#workflow"?6:window.location.hash==="#guidance"?2:0),
     [t, T] = state("NVDA"),
     [id, I] = state(""),
     [message, msg] = state(""),
@@ -1304,6 +1256,8 @@ function App() {
   let p = s.portfolio;
   const go = (i) => {
     P(i);
+    msg("");
+    requestAnimationFrame(()=>document.querySelector("nav [aria-current]")?.scrollIntoView({block:"nearest",inline:"nearest"}));
     C(false);
     window.scrollTo(0, 0);
   };
@@ -1341,7 +1295,7 @@ function App() {
     let r = await post("ask", { q: query });
     if (r) H((prev) => [...prev, [query, r.answer, s.version]]);
   };
-  const Page = [Portfolio, Feed, Guidance, Company, Stress, Ops][page];
+  const Page = [Portfolio, Feed, Guidance, Company, Stress, Ops, Workflow][page];
   return (
     <>
       <div className="mast">
@@ -1363,10 +1317,10 @@ function App() {
                 fill="none"
               />
             </svg>
-            ExecutiveLens
+            ExecutiveLens <span className="brandDesk">Fundamental equities</span>
           </div>
           <div className="actions">
-            <small>{sample ? "Offline preview" : "Local workspace"}</small>
+            <span className="localMode">{sample ? "Offline edition" : "Local workspace"}</span>
             {!sample && <button onClick={() => C(true)}>Ask Copilot ↗</button>}
           </div>
         </div>
@@ -1376,7 +1330,7 @@ function App() {
           {tabs.map((x, i) => (
             <button
               key={x}
-              className={page === i ? "active" : ""}
+              className={page === i ? "active" : ""} aria-current={page===i?"page":undefined}
               onClick={() => go(i)}
             >
               {x}
@@ -1387,28 +1341,29 @@ function App() {
       <main>
         <header className="title">
           <div>
-            <small>
-              Fundamental equity &nbsp; / &nbsp; Long–short &nbsp; · &nbsp;{" "}
-              {sample ? "Historical research desk" : "Research prototype"}
-            </small>
+
             <h1>
               {
                 [
                   "Leadership intelligence",
-                  "Live risk feed",
+                  "Disclosure watch",
                   "Guidance tracker",
                   "Company research",
                   "Stress test",
                   "Research operations",
+                  "Agent workflow",
                 ][page]
               }
             </h1>
           </div>
+          <div className="actions">
+          {page!==6 && <button onClick={()=>go(6)}>View agent workflow</button>}
           {!sample && (
             <button disabled={s.busy} onClick={() => post("refresh")}>
               {s.busy ? "Scanning…" : "↻  Refresh SEC"}
             </button>
           )}
+          </div>
         </header>
         <Page
           {...{
