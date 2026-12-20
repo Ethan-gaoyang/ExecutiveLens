@@ -33,7 +33,11 @@ A strong leader can score well on execution while the company remains exposed to
 
 **A PM enters a company and asks which assumption in the investment thesis deserves another look.** ExecutiveLens follows a specific management commitment from its original disclosure to the next decision.
 
-![Product workflow from company selection through public commitments, four delivery checks, independent review, the PM decision and a feedback loop for new evidence](docs/product-architecture.svg)
+Start at **Company / Portfolio Input** in the lower left. Follow the evidence into two assessments, near-term leadership risk and long-term leadership quality. Independent review brings them together before the PM revisits the investment thesis.
+
+[![ExecutiveLens product architecture showing eight leadership dimensions, independent review, the PM decision and the feedback loop for new evidence](docs/mermaid-diagram.png)](docs/mermaid-diagram.png)
+
+[Open the full-resolution diagram (4,138 × 2,918)](docs/mermaid-diagram.png) · [View the simplified workflow](docs/product-architecture.svg)
 
 1. **Define the promise.** The research director ties the question to the information available on the decision date. A quarterly revenue range, an annual production plan and a statement about long-term growth require different tests.
 2. **Test delivery.** Guidance checks prior outcomes. Governance and Organization examine key people, oversight and operational capacity. External Risk asks what management could control when policy or demand changed. Together they distinguish durable leadership quality from a near-term vulnerability.
