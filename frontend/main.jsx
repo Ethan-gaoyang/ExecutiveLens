@@ -622,6 +622,76 @@ function Guidance({ s }) {
     </>
   );
 }
+function CommitmentLedger({ s, t }) {
+  // One row per dated management commitment: what was promised, what the
+  // source was, what actually happened, and whether the result landed inside
+  // the promised range. This is the credibility base the harness measures
+  // against — every bias number and M1 forecast traces back to these rows.
+  const rows = s.guidance[t];
+  return (
+    <Panel
+      title="Commitment ledger · 管理层承诺台账"
+      action={
+        rows ? (
+          <Stamp hot={rows.filter((r) => !r.hit).length > 0}>
+            {rows.filter((r) => r.hit).length}/{rows.length} in range
+          </Stamp>
+        ) : null
+      }
+    >
+      {!rows ? (
+        <p className="foot">待人工录入 · no dated guidance record for {t} yet.</p>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>Issued</th>
+              <th>Quarter end</th>
+              <th>Promise (mid, USDm)</th>
+              <th>Actual</th>
+              <th>Signed dev</th>
+              <th>Result</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.issued + r.end}>
+                <td>
+                  <time>{r.issued}</time>
+                </td>
+                <td>{r.end}</td>
+                <td>
+                  {r.mid} ± {r.width}
+                </td>
+                <td>{r.actual}</td>
+                <td className={r.hit ? "" : r.bias > 0 ? "hot" : "down"}>
+                  {sign(r.bias)}%
+                </td>
+                <td>
+                  <Stamp hot={r.hit === false}>
+                    {r.hit == null ? "—" : r.hit ? "in range" : "missed"}
+                  </Stamp>
+                </td>
+                <td>
+                  {link(r.source, "guide")}
+                  <br />
+                  {r.result && link(r.result, "result")}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <p className="foot">
+        Hit means the reported quarter landed inside the promised range. A
+        signed deviation above zero with an in-range result signals a
+        conservative floor — the pattern NVDA repeats.
+      </p>
+    </Panel>
+  );
+}
+
 function Company(a) {
   const { s, t, T, p, post, review } = a,
     [newT, N] = state("");
@@ -631,8 +701,71 @@ function Company(a) {
     ),
     r = p.rows.find((r) => r.ticker === t);
   const notes = list.filter((e) => e.sensitive);
+  const [simMode, M] = state("rules");
+  const inBook = p.rows.some((r) => r.ticker === t);
   return (
     <>
+      <Panel
+        title="Assess this company"
+        action={
+          <Options
+            items={list[0] ? ["rules", "codex"] : ["rules", "recorded"]}
+            value={simMode}
+            set={M}
+          />
+        }
+      >
+        <p>
+          Pick any issuer and run the full agent loop: director routes the
+          case, specialists research it in parallel, cross checks for
+          independent evidence, impact prices the portfolio shock, reviewer
+          verifies — and any structured adjustment stops at the PM gate before
+          it touches the forecast.
+        </p>
+        {!inBook && (
+          <p className="down">
+            {t} is outside the current book. Add it to the watch list first, or
+            pick {p.rows.map((r) => r.ticker).join(" / ")}.
+          </p>
+        )}
+        {!s.guidance[t] && (
+          <p className="foot">
+            No paired guidance history yet for {t} — commitment metrics will
+            show 待人工录入 until a dated guidance record is uploaded.
+          </p>
+        )}
+        {!sample && (
+          <div className="actions">
+            <button
+              disabled={!inBook}
+              onClick={() =>
+                review({
+                  key: list[0]?.id || "policy",
+                  full: true,
+                  mode: simMode,
+                })
+              }
+            >
+              Run full assessment · {t} · {simMode}
+            </button>
+            {!inBook && (
+              <button
+                onClick={async () => {
+                  if (
+                    await post("book", {
+                      ...p,
+                      rows: [...p.rows, { ticker: t, weight: 0, watch: true }],
+                    })
+                  )
+                    post("refresh");
+                }}
+              >
+                Add {t} to watch & scan
+              </button>
+            )}
+          </div>
+        )}
+      </Panel>
       <Panel
         title={t + " · " + (r?.thesis || "Research file")}
         action={<Options items={Object.keys(s.health)} value={t} set={T} />}
@@ -701,6 +834,7 @@ function Company(a) {
           </div>
         )}
       </Panel>
+      <CommitmentLedger s={s} t={t} />
       <div className="grid">
         <Panel title="Evidence timeline">
           {list.map((e) => (
@@ -1011,10 +1145,17 @@ function Ops({ s, post, review, id, I }) {
                     running: ["pause", "cancel", "resume"],
                     ready: ["resume"],
                     blocked: ["resume", "cancel"],
+                    proposed: ["adopt", "reject", "cancel"],
                     review: ["approve"],
                   }[r.stage]?.map((v) => (
                     <button key={v} onClick={() => post(v, { id: r.id })}>
-                      {v === "approve" ? "PM approve simulation" : v}
+                      {v === "approve"
+                        ? "PM approve simulation"
+                        : v === "adopt"
+                          ? "PM adopt adjustment"
+                          : v === "reject"
+                            ? "PM reject"
+                            : v}
                     </button>
                   ))}
                 </div>
@@ -1038,6 +1179,38 @@ function Ops({ s, post, review, id, I }) {
                   </article>
                 );
               })}
+              {r.stage === "proposed" && r.results?.impact?.adjustment && (
+                <article className="adjustment-gate">
+                  <header>
+                    <b>Adjustment proposal · PM gate</b>
+                    <Stamp hot>pending</Stamp>
+                  </header>
+                  <p>
+                    Mechanism · {r.results.impact.adjustment.mechanism}
+                    <br />
+                    Amount · {r.results.impact.adjustment.amount} USDm ·
+                    confidence {r.results.impact.adjustment.confidence}
+                    <br />
+                    Evidence · {r.results.impact.adjustment.evidence_id}
+                  </p>
+                  <p className="foot">
+                    Forecast is not repriced until you adopt. Adopting adds this
+                    row to the bridge and records your name in the audit trail.
+                  </p>
+                </article>
+              )}
+              {r.adopted && (
+                <p className="foot">
+                  Adopted · {r.adopted.mechanism} · {r.adopted.amount} USDm by{" "}
+                  {r.adopted.adopted_by} · forecast{" "}
+                  {r.numbers.pre_adopt_forecast} → {r.numbers.forecast} USDm
+                </p>
+              )}
+              {r.rejected && (
+                <p className="foot">
+                  Rejected · {r.rejected.mechanism} by {r.rejected.rejected_by}
+                </p>
+              )}
               <p>
                 Run {r.id} ·{" "}
                 {r.event.source.startsWith("https:")

@@ -135,7 +135,7 @@ def action(verb: str, x: dict):
                 "Run unavailable",
             )
             job(desk.resume, x["id"])
-        elif verb in ("approve", "pause", "cancel"):
+        elif verb in ("approve", "pause", "cancel", "adopt", "reject"):
             desk.command(x["id"], verb)
         elif verb == "evo":
             return desk.evo(x["cmd"])

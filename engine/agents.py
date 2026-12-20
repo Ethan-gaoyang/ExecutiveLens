@@ -18,6 +18,22 @@ SCHEMA["properties"]["decision"] = {
     "type": "string",
     "enum": ["pass", "repair", "insufficient"],
 }
+# Structured adjustment proposal. Only the impact role may emit one, and only
+# when the packet carries a guidance midpoint: one mechanism, one number, one
+# evidence id, one confidence. This is the field-level contract that closes the
+# gap between a role's narrative conclusion and the financial parameters the
+# desk actually prices. The proposal never auto-applies; the PM gate adopts it.
+SCHEMA["properties"]["adjustment"] = {
+    "type": "object",
+    "properties": {
+        "mechanism": {"type": "string"},
+        "amount": {"type": "number"},
+        "evidence_id": {"type": "string"},
+        "confidence": {"type": "number"},
+    },
+    "required": ["mechanism", "amount", "evidence_id", "confidence"],
+    "additionalProperties": False,
+}
 ROUTES = {
     "full": ["guidance", "governance", "organization", "external"],
     "controls": ["governance", "guidance"],
@@ -41,6 +57,18 @@ def route(kind):
 def offline(role, event, numbers, prior):
     s = event["source"]
     amount = numbers.get("forecast")
+    # Rule mode is deterministic: a proposal exists only when the packet itself
+    # supplies a second-order estimate, so the same input always yields the
+    # same proposal. Evidence id points at the packet, never at narrative text.
+    proposal = None
+    if role == "impact" and "mid" in event and event.get("second_order"):
+        so = event["second_order"]
+        proposal = {
+            "mechanism": so["mechanism"],
+            "amount": so["amount"],
+            "evidence_id": event["id"],
+            "confidence": so["confidence"],
+        }
     data = {
         "director": (
             "Route " + event["ticker"] + " · " + event["kind"] + " case",
@@ -88,7 +116,13 @@ def offline(role, event, numbers, prior):
                 "No event-specific shock inferred.",
                 "Separate the portfolio stress scenario from this source.",
             )
-    return dict(finding=data[role][0], check=data[role][1], source=s, decision="pass")
+    return dict(
+        finding=data[role][0],
+        check=data[role][1],
+        source=s,
+        decision="pass",
+        **({"adjustment": proposal} if proposal else {}),
+    )
 
 
 def act(role, event, numbers, prior, mode, timeout=150):
@@ -101,6 +135,15 @@ def act(role, event, numbers, prior, mode, timeout=150):
         packet["prior"] = prior
     elif "review_notes" in prior:
         packet["revision_request"] = prior["review_notes"]
+    extra = ""
+    if role == "impact" and "mid" in event:
+        extra = (
+            " If the packet supports one quantified second-order revenue mechanism "
+            "the midpoint adjustment table missed, propose it in adjustment: "
+            "mechanism (what transmission path, max 12 words), amount (USDm, negative "
+            "reduces revenue), evidence_id (must be document.id), confidence (0-1). "
+            "Propose nothing you cannot tie to the supplied evidence. "
+        )
     prompt = (
         "You are the "
         + role
@@ -110,6 +153,7 @@ def act(role, event, numbers, prior, mode, timeout=150):
         "Assess only supplied public or simulated facts. State finding and next check in concise English, 35 words each max. "
         "Echo document.source verbatim in source. pass means this scoped research step is fit for review, not an investment approval. "
         "Never claim misconduct from a filing index. "
+        + extra
         + json.dumps(packet, ensure_ascii=False)
     )
     with tempfile.TemporaryDirectory() as d:
@@ -146,4 +190,16 @@ def act(role, event, numbers, prior, mode, timeout=150):
             out["decision"] in ("pass", "repair", "insufficient"),
             "Review status invalid",
         )
+        a = out.get("adjustment")
+        if a is not None:
+            require(
+                role == "impact"
+                and isinstance(a.get("amount"), (int, float))
+                and abs(float(a["amount"])) < 2000
+                and a.get("evidence_id") == event["id"]
+                and 0 <= float(a.get("confidence", -1)) <= 1
+                and isinstance(a.get("mechanism"), str)
+                and 0 < len(a["mechanism"]) <= 120,
+                "Malformed adjustment proposal",
+            )
         return out

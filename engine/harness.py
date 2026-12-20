@@ -96,21 +96,38 @@ def check_amounts(numbers, book):
 
 
 def manifest(r):
-    return digest(
-        [
-            r[k]
-            for k in (
-                "code",
-                "portfolio",
-                "event",
-                "results",
-                "numbers",
-                "release",
-                "mode",
-                "roles",
-            )
-        ]
-    )
+    parts = [
+        r[k]
+        for k in (
+            "code",
+            "portfolio",
+            "event",
+            "results",
+            "numbers",
+            "release",
+            "mode",
+            "roles",
+        )
+    ]
+    # Adopted adjustment participates in the manifest so any later edit to the
+    # decision breaks the approve-time "Changed research" check.
+    parts.append(dump(r["adopted"]) if r.get("adopted") else "")
+    return digest(parts)
+
+
+def pending_proposal(r):
+    """The impact role's structured proposal, if any, still unadopted."""
+    o = r["results"].get("impact")
+    a = o and o.get("adjustment")
+    if not a or r.get("adopted") or r.get("rejected"):
+        return None
+    # Evidence discipline: a proposal must cite a fact the desk already holds.
+    return a if a.get("evidence_id") == r["event"]["id"] else None
+
+
+def adjustment_row(a):
+    """Shape an adopted proposal into a bridge() adjustment row."""
+    return {"event": a["mechanism"], "gross": a["amount"], "included": 0, "delta": a["amount"], "unit": "USDm"}
 
 
 def verify(r):
@@ -118,8 +135,11 @@ def verify(r):
     n = r["numbers"]
     e = r["event"]
     if "mid" in e:
+        rows = list(e["adjustments"])
+        if r.get("adopted"):
+            rows.append(adjustment_row(r["adopted"]))
         require(
-            n.get("forecast") == bridge(e["mid"], e["adjustments"]), "Forecast mismatch"
+            n.get("forecast") == bridge(e["mid"], rows), "Forecast mismatch"
         )
     if "returns" in e:
         require(n.get("car") == event_study(e["returns"]), "Return mismatch")
@@ -409,7 +429,32 @@ class Desk:
         permission(actor, "approve")
         with self.db() as c:
             r = self.read(c, rid)
-            if cmd == "approve":
+            if cmd == "adopt":
+                # PM gate for the structured adjustment proposal. Adopting
+                # recomputes the forecast with the proposal as an extra bridge
+                # row; the run then carries both scenarios (pre/post) through
+                # review so the reviewer signs off on the delta, not a number.
+                require(r["stage"] == "proposed", "No proposal pending")
+                a = pending_proposal(r)
+                require(a, "Proposal invalid or evidence missing")
+                r["adopted"] = dict(a, adopted_by=actor, adopted_at=now())
+                if "mid" in r["event"]:
+                    rows = list(r["event"]["adjustments"])
+                    rows.append(adjustment_row(a))
+                    r["numbers"]["forecast"] = bridge(r["event"]["mid"], rows)
+                    r["numbers"]["pre_adopt_forecast"] = bridge(
+                        r["event"]["mid"], r["event"]["adjustments"]
+                    )
+                r["manifest"] = manifest(r)
+                r["stage"] = "review"
+                notify(c, "adopt" + rid, "Adjustment adopted · " + a["mechanism"])
+            elif cmd == "reject":
+                require(r["stage"] == "proposed", "No proposal pending")
+                r["rejected"] = dict(pending_proposal(r) or {}, rejected_by=actor)
+                r["manifest"] = manifest(r)
+                r["stage"] = "review"
+                notify(c, "reject" + rid, "Adjustment rejected · decision recorded")
+            elif cmd == "approve":
                 require(
                     r["stage"] == "review" and r["event"]["status"] == "confirmed",
                     "No eligible research",
@@ -436,7 +481,8 @@ class Desk:
                 notify(c, "approved" + rid, "Approved simulation · " + r["event"]["id"])
             elif cmd in ("cancel", "pause"):
                 require(
-                    r["stage"] in ("ready", "running", "paused", "blocked"),
+                    r["stage"]
+                    in ("ready", "running", "paused", "blocked", "proposed"),
                     "Terminal or reviewed",
                 )
                 r["stage"] = "cancelled" if cmd == "cancel" else "paused"
@@ -456,6 +502,7 @@ class Desk:
                 "cancelled",
                 "indexed",
                 "escalated",
+                "proposed",
             ):
                 return r
             require(
@@ -524,6 +571,12 @@ class Desk:
                     )
                     r["issues"] = failures
                     r["manifest"] = manifest(r)
+                    proposal = pending_proposal(r)
+                    if proposal and r["stage"] == "review":
+                        # Structured adjustment exists: hold for the PM gate
+                        # instead of auto-pricing. The forecast is NOT recomputed
+                        # until the PM adopts it.
+                        r["stage"] = "proposed"
                     self.write(
                         c,
                         r,

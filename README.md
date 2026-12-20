@@ -86,6 +86,17 @@ EL_PORT=8720 sh start.command
 
 The live adapter passes one public filing packet or a simulation, the forecast when present and permitted prior findings. Individual positions and custom analyst notes are excluded from the request payload. Never include confidential material. Calls run in a temporary read-only work area. A missed deadline, quota error or invalid response can block a case. Restore service and use resume on the same ID. There is no assumption of automatic provider recovery. A worker lease lasts 180 seconds. A new run is required when pinned inputs change. Canceled and exhausted cases do not silently restart.
 
+### Structured adjustment protocol and the PM gate
+
+The gap this closes: agent findings used to end at the UI layer while financial parameters came from hand-written packets. Now the impact role can emit a structured proposal — `{mechanism, amount, evidence_id, confidence}` — as part of its schema-validated output. The run then holds at a new `proposed` stage: **the forecast is not repriced until a human decides**.
+
+- **Adopt** adds the proposal as one extra bridge row, recomputes the forecast, keeps the pre-adoption value for comparison, and records `adopted_by`/`adopted_at` in the audit trail.
+- **Reject** records the decision and proceeds with the packet-based numbers.
+- Either way the decision is hashed into the run manifest; tampering with it breaks the approve-time verification (`Forecast mismatch` / `Changed research`).
+- The proposal must cite `evidence_id` matching the packet id, amounts are bounded, and confidence is clamped to 0–1. Nothing the model says can move a number without a named human approving it.
+
+The Company page carries a one-click **Assess this company** panel (pick any issuer, choose rules/recorded/codex, run the full loop) and a **Commitment ledger** (管理层承诺台账): one row per dated guidance promise with the original source link, the reported actual, signed deviation and in-range/missed status — the credibility base every bias number and M1 forecast traces back to. Companies without a dated guidance record show 待人工录入 instead of a fabricated score.
+
 ### CLI and optional Codex plugin
 
 [Plugin installation and seven skill instructions](plugin/README.md) use the same el.py and controller as the web application. Plugin installation is optional. These examples use the local book and no new model calls.

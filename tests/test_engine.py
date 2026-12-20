@@ -119,7 +119,11 @@ os._exit(31 if len(r['results'])==3 else 2)"""
 
     def test_09_linked_update_rechecks_guidance(self):
         r = self.d.start("policy", full=True)
-        self.d.command(r["id"], "approve")
+        # Rules mode now proposes a second-order adjustment: the run holds at
+        # the PM gate with the forecast untouched until the PM decides.
+        self.assertEqual(r["stage"], "proposed")
+        self.assertEqual(r["numbers"]["forecast"], 9700)
+        self.d.command(r["id"], "reject")
         u = self.d.start("update")
         self.assertEqual(u["parent"], r["id"])
         self.assertEqual(
@@ -129,7 +133,8 @@ os._exit(31 if len(r['results'])==3 else 2)"""
         self.assertEqual(
             u["roles"], ["director", "guidance", "cross", "impact", "reviewer"]
         )
-        self.assertEqual(self.read(r)["stage"], "approved")
+        self.assertEqual(self.read(r)["stage"], "review")
+        self.assertEqual(self.read(r)["rejected"]["rejected_by"], "pm")
         self.b["nav"] *= 2
         self.d.set_book(self.b)
         with self.assertRaisesRegex(ValueError, "Stale"):
@@ -224,7 +229,7 @@ os._exit(31 if len(r['results'])==3 else 2)"""
         with patch("engine.harness.act", side_effect=TimeoutError):
             r = self.d.start()
         self.assertEqual(r["stage"], "blocked")
-        self.assertEqual(self.d.resume(r["id"])["stage"], "review")
+        self.assertEqual(self.d.resume(r["id"])["stage"], "proposed")
 
     def test_18_live_lease_and_terminal_cancel(self):
         r = self.d.start(pause_after=1)
@@ -336,6 +341,38 @@ os._exit(31 if len(r['results'])==3 else 2)"""
             [t["action"] for t in self.d.summary()["trace"][:2]],
             ["reopen", "close-review"],
         )
+
+    def test_29_structured_adjustment_pm_gate(self):
+        # Rules mode proposes from the packet's second_order field; the run
+        # must hold at "proposed" with the forecast unchanged until the PM
+        # adopts, and adopting must reprice through bridge() and be audited.
+        r = self.d.start("policy", full=True)
+        self.assertEqual(r["stage"], "proposed")
+        self.assertEqual(r["numbers"]["forecast"], 9700)
+        a = r["results"]["impact"]["adjustment"]
+        self.assertEqual(
+            (a["mechanism"], a["amount"], a["evidence_id"], a["confidence"]),
+            ("Customer capex pushout on exposed hyperscalers", -150, "LAB-01", 0.4),
+        )
+        with self.assertRaisesRegex(ValueError, "eligible"):
+            self.d.command(r["id"], "approve")  # can't approve past the gate
+        self.d.command(r["id"], "adopt")
+        r = self.read(r)
+        self.assertEqual(r["stage"], "review")
+        self.assertEqual(r["adopted"]["adopted_by"], "pm")
+        # Bridge: 9700 base + the adopted -150 row.
+        self.assertEqual(r["numbers"]["forecast"], 9550)
+        self.assertEqual(r["numbers"]["pre_adopt_forecast"], 9700)
+        # Adopted decision feeds verify()'s bridge recompute and the manifest:
+        # tampering with it breaks approve on both layers.
+        with self.d.db() as c:
+            r["adopted"]["amount"] = -999
+            self.d.write(c, r, "fault", {})
+        with self.assertRaisesRegex(ValueError, "Forecast mismatch"):
+            self.d.command(r["id"], "approve")
+        # The update packet carries no second_order: no proposal, no gate.
+        u = self.d.start("update")
+        self.assertNotIn("adjustment", u["results"]["impact"])
 
 
 if __name__ == "__main__":
