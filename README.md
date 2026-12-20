@@ -2,7 +2,9 @@
 
 **朱高阳 · Gaoyang Zhu · 26210660100**  
 AI Coding in Finance · Fall 2026 · Individual final project  
-Local Git repository. No remote repository is required or configured.
+GitHub · [Ethan-gaoyang/ExecutiveLens](https://github.com/Ethan-gaoyang/ExecutiveLens)
+
+Agents to measure how reliable the management is in delivering the company's expected future performance under changing internal and external conditions?
 
 **Which management commitments deserve attention today, and how much portfolio risk depends on them?**
 
