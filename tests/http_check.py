@@ -49,29 +49,36 @@ def smoke(port, home):
     ).json()
     assert len(rows) == 11 and rows[0]["weight"] == 8
     post("book", nav=1e9, budget=100, rows=rows)
-    assert post("ask", q="NVDA 仓位风险")["answer"] == cli("ask", "NVDA 仓位风险")
-    print("PASS   CSV preview, PM save and Chinese risk lookup agree with CLI.")
+    assert post("ask", q="NVDA risk")["answer"] == cli("ask", "NVDA risk")
+    print("PASS   CSV preview, PM save and risk lookup agree with CLI.")
     first = post("review", key="policy", mode="rules", full=True, pause=3)
     assert first["stage"] == "paused" and len(first["results"]) == 3
     done = cli("resume", first["id"])
     assert (
         done["id"] == first["id"]
-        and done["stage"] == "review"
+        and done["stage"] == "proposed"
         and len(done["results"]) == 8
     )
+    post("adopt", id=done["id"])
     post("approve", id=done["id"])
     assert cli("review")[0]["stage"] == "approved"
     print(
         "PASS   Web pause at 3, CLI resume to 8, web simulation approval and CLI audit."
     )
     revised = post("review", key="update")
-    assert revised["parent"] == done["id"] and revised["numbers"]["forecast"] == 9765
+    assert revised["parent"] == done["id"] and revised["numbers"]["forecast"] == 9615
     held = post("review", key="policy", mode="recorded", full=True)
     assert held["stage"] == "escalated"
     assert state()["runs"][0]["manifest"] == cli("review")[0]["manifest"]
     print(
-        "PASS   Linked forecast 9700 to 9765 USDm. Held recording manifest is identical across entry points."
+        "PASS   Linked forecast 9700 to 9550 to 9615 USDm. Held recording manifest is identical across entry points."
     )
+    tsla = post("review",key="case:TSLA",issuer="TSLA",full=True)
+    assert tsla["stage"]=="review" and tsla["event"]["ticker"]=="TSLA"
+    mismatch=requests.post(url+"/action/review",headers={"X-Lens":"desk"},
+                           json={"key":"policy","issuer":"TSLA"},timeout=5)
+    assert 400 <= mismatch.status_code < 500
+    print("PASS   Tesla case, no substitution of the NVDA simulation.")
     e = state()["feed"][0]
     routed = post("review", key=e["id"])
     assert routed["stage"] == "indexed"

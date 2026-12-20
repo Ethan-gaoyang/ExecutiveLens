@@ -69,13 +69,14 @@ harness.Desk(Path(sys.argv[1])).start('policy',full=True)
     # Simulate time passage, preserve the persisted lease and all outputs.
     with patch("engine.harness.time.time", return_value=time.time() + 181):
         new = d.resume(old["id"])
-    assert new["stage"] == "review" and len(new["results"]) == 8
+    assert new["stage"] == "proposed" and len(new["results"]) == 8
     assert all(new["results"][k] == v for k, v in old["results"].items())
     assert sum(new["attempt"].values()) == 9
+    d.command(new["id"], "adopt")
     approved = d.command(new["id"], "approve")
     u = d.start("update")
     held = d.start("policy", "recorded", True)
-    assert u["parent"] == new["id"] and u["numbers"]["forecast"] == 9765
+    assert u["parent"] == new["id"] and u["numbers"]["forecast"] == 9615
     assert held["stage"] == "escalated"
     before = d.summary()
     assert len([x for x in before["notes"] if "Export scope" in x["body"]]) == 1
@@ -148,7 +149,14 @@ if __name__ == "__main__":
         home = Path(tmp)
         state = crash_and_reopen(home / "a")
         rollback(home / "b")
+        case_desk = Desk(home / "cases")
+        state["caseRuns"] = {}
+        for ticker in state["cases"]:
+            r = case_desk.start("case:"+ticker, full=True, issuer=ticker)
+            assert r["stage"] == "review" and len(r["results"]) == 8
+            state["caseRuns"][ticker] = dict(id=r["id"], results=r["results"], manifest=r["manifest"])
+        save("leadership-runs.json", state["caseRuns"])
         stand_alone(state)
         print(
-            "Recovered after dispatch 4. Preserved outputs 1–3. Updated 9700 to 9765. Held dissent. Verified rollback."
+            "Recovered after dispatch 4. Preserved outputs 1–3. Updated 9700 to 9550 to 9615. Held dissent. Verified rollback."
         )

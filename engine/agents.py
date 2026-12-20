@@ -55,6 +55,9 @@ def route(kind):
 
 
 def offline(role, event, numbers, prior):
+    if "leadership" in event:
+        from .leadership import role_output
+        return role_output(role, event, prior)
     s = event["source"]
     amount = numbers.get("forecast")
     # Rule mode is deterministic: a proposal exists only when the packet itself

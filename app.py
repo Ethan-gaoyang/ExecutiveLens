@@ -122,9 +122,9 @@ def action(verb: str, x: dict):
                 mode != "codex" or os.getenv("EL_CODEX") == "1", "Live model disabled"
             )
             if mode == "codex":
-                job(desk.start, x["key"], mode, x.get("full", False))
+                job(desk.start, x["key"], mode, x.get("full", False), None, None, x.get("issuer"))
             else:
-                return desk.start(x["key"], mode, x.get("full", False), x.get("pause"))
+                return desk.start(x["key"], mode, x.get("full", False), x.get("pause"), issuer=x.get("issuer"))
         elif verb == "resume":
             require(
                 any(

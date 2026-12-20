@@ -52,6 +52,7 @@ def snapshot():
         ROOT / "engine/roles.json",
         ROOT / "examples/guidance.json",
         ROOT / "examples/smci.json",
+        ROOT / "examples/leadership.json",
     ]
     return digest({p.name: p.read_text() for p in paths})
 
@@ -112,6 +113,7 @@ def manifest(r):
     # Adopted adjustment participates in the manifest so any later edit to the
     # decision breaks the approve-time "Changed research" check.
     parts.append(dump(r["adopted"]) if r.get("adopted") else "")
+    parts.extend([r.get("rejected"), r.get("parent"), r.get("carry"), r.get("pm_check")])
     return digest(parts)
 
 
@@ -136,6 +138,8 @@ def verify(r):
     e = r["event"]
     if "mid" in e:
         rows = list(e["adjustments"])
+        if r.get("carry"):
+            rows.append(adjustment_row(r["carry"]))
         if r.get("adopted"):
             rows.append(adjustment_row(r["adopted"]))
         require(
@@ -309,7 +313,10 @@ class Desk:
         return self.start(e["id"])
 
     def packet(self, c, key):
-        if key in ("policy", "update"):
+        if key.startswith("case:"):
+            from .leadership import packet
+            e = packet(key[5:])
+        elif key in ("policy", "update"):
             e = load("examples/" + key + ".json")
         else:
             row = c.execute("select body from filings where id=?", (key,)).fetchone()
@@ -323,7 +330,7 @@ class Desk:
         return e
 
     def start(
-        self, key="policy", mode="rules", full=False, pause_after=None, limit=None
+        self, key="policy", mode="rules", full=False, pause_after=None, limit=None, issuer=None
     ):
         require(mode in ("rules", "codex", "recorded"), "Invalid run mode")
         require(
@@ -333,6 +340,8 @@ class Desk:
         try:
             with self.db() as c:
                 e = self.packet(c, key)
+                if issuer is not None:
+                    require(key not in ("policy","update") and e["ticker"] == issuer, "Company evidence mismatch")
         except ValueError as exc:
             with self.db() as c:
                 self.log(c, key, "source-rejected", str(exc))
@@ -344,7 +353,7 @@ class Desk:
             b = book(c)
             n = stress(b)
             require(
-                key in ("policy", "update")
+                key in ("policy", "update") or key.startswith("case:")
                 or e["ticker"] in [x["ticker"] for x in b["rows"]],
                 "Issuer outside mandate",
             )
@@ -362,6 +371,24 @@ class Desk:
                 release=active(c),
                 code=snapshot(),
             )
+            if key == "update":
+                # A new PM decision changes the child identity. Never pick up an
+                # older scenario from a different mandate or model release.
+                parents = [json.loads(row[0]) for row in c.execute(
+                    "select body from runs order by rowid desc")]
+                candidates = [z for z in parents if z["key"] == "policy"
+                              and z["mode"] == mode and z["portfolio"] == b
+                              and z["release"] == base["release"] and z["code"] == base["code"]
+                              and z["stage"] in ("approved", "review")]
+                parent = next((z for z in candidates if z["stage"] == "approved"),
+                              candidates[0] if candidates else None)
+                base["parent"] = parent["id"] if parent else None
+                base["carry"] = None
+                if parent:
+                    require(manifest(parent) == parent["manifest"], "Changed parent")
+                    if parent["stage"] == "approved" and parent.get("adopted"):
+                        base["carry"] = parent["adopted"]
+                        n["forecast"] = bridge(e["mid"], e["adjustments"] + [adjustment_row(base["carry"])])
             rid = digest(base)
             if c.execute("select 1 from runs where id=?", (rid,)).fetchone():
                 return self.read(c, rid)
@@ -380,21 +407,6 @@ class Desk:
                 attempt={},
                 limit=limit if limit is not None else (40 if kind == "full" else 12),
             )
-            if key == "update":
-                runs = [
-                    json.loads(t[0])
-                    for t in c.execute("select body from runs order by rowid desc")
-                ]
-                run["parent"] = next(
-                    (
-                        z["id"]
-                        for z in runs
-                        if z["key"] == "policy"
-                        and z["mode"] == mode
-                        and z["portfolio"] == b
-                    ),
-                    None,
-                )
             if not e.get("sensitive"):
                 notify(
                     c,
@@ -429,6 +441,10 @@ class Desk:
         permission(actor, "approve")
         with self.db() as c:
             r = self.read(c, rid)
+            if cmd in ("adopt", "reject"):
+                require(r["stage"] == "proposed", "No proposal pending")
+                require(manifest(r) == r["manifest"], "Changed proposal")
+                verify(r)
             if cmd == "adopt":
                 # PM gate for the structured adjustment proposal. Adopting
                 # recomputes the forecast with the proposal as an extra bridge
@@ -445,12 +461,16 @@ class Desk:
                     r["numbers"]["pre_adopt_forecast"] = bridge(
                         r["event"]["mid"], r["event"]["adjustments"]
                     )
+                verify(r)
+                r["pm_check"] = {"decision":cmd,"recomputed_USDm":r["numbers"]["forecast"]}
                 r["manifest"] = manifest(r)
                 r["stage"] = "review"
                 notify(c, "adopt" + rid, "Adjustment adopted · " + a["mechanism"])
             elif cmd == "reject":
                 require(r["stage"] == "proposed", "No proposal pending")
                 r["rejected"] = dict(pending_proposal(r) or {}, rejected_by=actor)
+                verify(r)
+                r["pm_check"] = {"decision":cmd,"recomputed_USDm":r["numbers"]["forecast"]}
                 r["manifest"] = manifest(r)
                 r["stage"] = "review"
                 notify(c, "reject" + rid, "Adjustment rejected · decision recorded")
@@ -530,6 +550,7 @@ class Desk:
                             "portfolio",
                             "release",
                             "code",
+                            *(("parent", "carry") if r["key"] == "update" else ()),
                         )
                     }
                 ),
@@ -711,7 +732,9 @@ class Desk:
             or "No adverse input"
         )
         report = f"Scenario {n['bp']:+g} bp · covered gross {n['coverage']:.1f}% · {headline}."
+        from .leadership import universe
         return dict(
+            cases=universe(),
             replay=[replay(day) for day in ("2024-08-28", "2024-10-30", "2025-02-25")],
             queue=queue,
             portfolio=n,

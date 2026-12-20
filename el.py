@@ -12,6 +12,7 @@ p.add_argument(
     choices=[
         "init",
         "research",
+        "assess",
         "monitor",
         "guidance",
         "stress",
@@ -39,6 +40,11 @@ if op == "init":
         b["rows"] = rows
         d.set_book(b)
     r = d.summary()["portfolio"]
+elif op == "assess":
+    t = x.strip().upper()
+    if t not in d.summary()["cases"]:
+        p.error("No dated case. Use the leadership skill with public evidence for a new issuer.")
+    r = d.start("case:"+t, "codex" if a.codex else "rules", True, a.pause_after, issuer=t)
 elif op == "research":
     if x and x not in ("policy", "update"):
         feed = d.summary()["feed"]

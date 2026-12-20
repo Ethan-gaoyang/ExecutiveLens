@@ -1,0 +1,98 @@
+"""Dated research cases. Public observations and editable teaching priors stay separate."""
+import json
+from statistics import mean
+from .finance import ROOT, history, require
+
+
+def read(file):
+    return json.loads((ROOT / "examples" / file).read_text())
+
+
+def calibration(rows):
+    if not rows:
+        return dict(n=0, score=None, note="No matched revenue range in this case. Leave guidance unscored.")
+    errors = [(r["actual"] / r["mid"] - 1) * 100 for r in rows]
+    misses = [max(0, r["mid"] - r["width"] - r["actual"]) for r in rows]
+    accuracy, bias = mean(map(abs, errors)), mean(errors)
+    below = sum(m > 0 for m in misses)
+    above = sum(r["actual"] > r["mid"] + r["width"] for r in rows)
+    n = len(rows)
+    # Teaching convention: cap absolute error penalty at 10% and require four periods.
+    score = round(60 * max(0, 1 - accuracy / 10) + 40 * (1 - below/n)) if n >= 4 else None
+    note = (f"{n} matched quarter{'s' if n != 1 else ''}. Mean absolute midpoint error "
+            f"{accuracy:.2f}%, signed bias {bias:+.2f}%, {below} below range. ")
+    note += ("Insufficient history for a recurring pattern." if n < 4 else
+             "Test conservative targets against demand surprises." if bias > 0 else
+             "Check for optimism and delivery slippage.")
+    return dict(n=n, score=score, note=note, accuracy=round(accuracy,2), bias=round(bias,2),
+                below=below, above=above, inside=n-above-below, worst=round(max(misses),2))
+
+
+def score(inputs, guide):
+    require(len(inputs) == 8 and all(type(x) is int and 1 <= x <= 5 for x in inputs), "Bad prior")
+    execution, capital, organization, structure, signals, resilience, exposure, response = [
+        (x - 1) * 25 for x in inputs]
+    # Response is part of organizational capability and moderates ONLY incremental shock risk.
+    components = [execution, capital, (organization + response)/2]
+    if guide is not None:
+        components.append(guide)
+    base = .4*structure + .4*signals + .2*(100-resilience)
+    multiplier = 1 + .5*(exposure/100)*(1-response/100)
+    return dict(quality=round(mean(components),2), base=round(base,2),
+                multiplier=multiplier, risk=round(min(100,base*multiplier),2))
+
+
+def universe():
+    cases = read("leadership.json")
+    raw = read("guidance.json")
+    for t, c in cases.items():
+        if "pair" in c:
+            issued, url, low, high, actual, end = c.pop("pair")
+            raw[t] = [dict(issued=issued, source=url, mid=(low+high)/2, width=(high-low)/2,
+                           actual=actual, end=end, unit="USDm", reported=c["date"], result=c["url"])]
+        rows = [r for r in raw.get(t, []) if r["reported"] <= c["date"]]
+        require(len({r["end"] for r in rows}) == len(rows), "Duplicate target")
+        for r in rows:
+            require(r["issued"] < r["end"] <= r["reported"] and r["width"] > 0
+                    and all(r[k].startswith("https://") for k in ("source","result")), "Bad pair")
+        pairs = history(records={t:rows})[t]
+        g = calibration(pairs)
+        c.update(ticker=t, guidance=g, rows=pairs, scores=score(c["assumptions"],g["score"]))
+    return cases
+
+
+def packet(ticker):
+    c = universe().get(ticker)
+    require(c, "No dated leadership case for this issuer")
+    return dict(id="BRIEF-"+ticker, ticker=ticker, source=c["url"], published=c["date"],
+                asof=c["date"], kind="full", status="confirmed", sensitive=False,
+                title=c["name"]+" · historical leadership exercise", text=c["fact"],
+                leadership=c, context="Illustrative priors. Only the dated observation and paired releases are facts.")
+
+
+def role_output(role, event, prior):
+    c = event["leadership"]
+    s = c["scores"]
+    require(c["ticker"] == event["ticker"] and c["url"] == event["source"], "Issuer mismatch")
+    if role == "reviewer":
+        require(all(k in prior and prior[k]["source"] == c["url"] for k in
+                    ("director","guidance","organization","governance","external","cross","impact")),
+                "Missing handoff")
+        require(calibration(c["rows"]) == c["guidance"]
+                and score(c["assumptions"], c["guidance"]["score"]) == s, "Recompute before release")
+    findings = {
+        "director": (c["question"], "Use only evidence available by "+c["date"]+"."),
+        "guidance": (c["guidance"]["note"], "Inspect original dates, range and actual in the ledger."),
+        "governance": ("Structural vulnerability is an analyst assumption. Board effectiveness is unverified.",
+                       "Check proxy, succession and delegated authority."),
+        "organization": (c["organization"], "Corroborate with operating outcomes and independent reporting."),
+        "external": (c["shock"]+" is a stress assumption.", c["response"]),
+        "cross": (c["counter"], "Challenge attribution. Multiple issuer releases still represent one issuer."),
+        "impact": (f"Illustration: quality {s['quality']:.1f}, risk {s['base']:.1f} → {s['risk']:.1f}.",
+                   c["capital"]),
+        "reviewer": ("Matched issuer, seven handoffs and recomputed indicators. Assumptions need PM review.",
+                     c["trigger"])
+    }
+    finding, check = findings[role]
+    return dict(finding=finding, check=check, decision="pass", source=c["url"])
+

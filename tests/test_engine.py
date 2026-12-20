@@ -370,9 +370,57 @@ os._exit(31 if len(r['results'])==3 else 2)"""
             self.d.write(c, r, "fault", {})
         with self.assertRaisesRegex(ValueError, "Forecast mismatch"):
             self.d.command(r["id"], "approve")
-        # The update packet carries no second_order: no proposal, no gate.
+        with self.assertRaisesRegex(ValueError, "Changed parent"):
+            self.d.start("update")
+
+    def test_approved_carry(self):
+        r = self.d.start("policy", full=True)
+        self.d.command(r["id"], "adopt")
+        before = self.d.start("update")
+        self.d.command(r["id"], "approve")
         u = self.d.start("update")
         self.assertNotIn("adjustment", u["results"]["impact"])
+        self.assertNotEqual(before["id"],u["id"])
+        self.assertEqual(u["numbers"]["forecast"],9615)
+        self.assertEqual(self.d.start("update")["id"],u["id"])
+
+    def test_rejected_tamper(self):
+        r = self.d.start("policy",full=True)
+        r = self.d.command(r["id"],"reject")
+        with self.d.db() as c:
+            r["rejected"]["amount"] = -300
+            self.d.write(c,r,"fault",{})
+        with self.assertRaisesRegex(ValueError,"Changed research"):
+            self.d.command(r["id"],"approve")
+
+    def test_cases(self):
+        cases=self.d.summary()["cases"]
+        self.assertEqual(len(cases),10)
+        for t,c in cases.items():
+            r=self.d.start("case:"+t,issuer=t)
+            self.assertEqual((r["stage"],len(r["results"])),("review",8))
+            self.assertTrue(all(v["source"]==c["url"] for v in r["results"].values()))
+            self.assertTrue(all(row["reported"]<=c["date"] for row in c["rows"]))
+        self.assertEqual(cases["NVDA"]["rows"][-1]["actual"],39331)
+        self.assertEqual(cases["META"]["guidance"]["above"],1)
+        self.assertIsNone(cases["TSLA"]["guidance"]["score"])
+        self.assertIsNone(cases["INTC"]["guidance"]["score"])
+
+    def test_no_fallback(self):
+        for key in ("policy","case:NVDA","case:UNKNOWN"):
+            with self.assertRaises(ValueError):
+                self.d.start(key,issuer="TSLA")
+
+    def test_sensitivity(self):
+        from engine.leadership import score
+        base=[3]*6
+        calm=score(base+[1,3],None)
+        shock=score(base+[5,3],None)
+        ready=score(base+[5,5],None)
+        self.assertEqual(calm["quality"],shock["quality"])
+        self.assertEqual(shock["risk"],62.5)
+        self.assertEqual(ready["risk"],calm["risk"])
+        self.assertGreater(ready["quality"],shock["quality"])
 
 
 if __name__ == "__main__":
